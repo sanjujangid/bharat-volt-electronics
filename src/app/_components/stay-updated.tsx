@@ -1,163 +1,119 @@
 'use client'
 
 import { useState } from 'react'
-import { Mail, Send, CheckCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Card, CardContent } from '@/components/ui/card'
+import { Mail, CheckCircle, ArrowRight, Tag, Zap, Gift, Bell } from 'lucide-react'
+
+const perks = [
+  { icon: Tag, text: 'Exclusive member-only discounts' },
+  { icon: Zap, text: 'First access to new product launches' },
+  { icon: Gift, text: 'Special festival & seasonal offers' },
+  { icon: Bell, text: 'Government subsidy update alerts' },
+]
 
 export default function StayUpdated() {
   const [email, setEmail] = useState('')
-  const [isSubscribed, setIsSubscribed] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
-  const handleSubscribe = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) return
-
-    setIsLoading(true)
-    
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubscribed(true)
-      setIsLoading(false)
-      setEmail('')
-      
-      // Reset success message after 3 seconds
-      setTimeout(() => {
-        setIsSubscribed(false)
-      }, 3000)
-    }, 1000)
+    if (!email || !email.includes('@')) return
+    setStatus('loading')
+    await new Promise(r => setTimeout(r, 1000))
+    setStatus('success')
+    setEmail('')
+    setTimeout(() => setStatus('idle'), 4000)
   }
 
-  const benefits = [
-    "Exclusive offers and discounts",
-    "New product launches",
-    "Expert tips and guides",
-    "Government subsidy updates",
-    "Priority customer support"
-  ]
-
   return (
-    <section className="py-20 bg-[var(--primary)] text-white">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-12">
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
-              Stay Updated
-            </h2>
-            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              Subscribe to our newsletter for exclusive offers, new product launches, and premium content
-            </p>
-          </div>
+    <section className="section-pad relative overflow-hidden" aria-labelledby="newsletter-heading">
+      {/* Background */}
+      <div className="absolute inset-0 gradient-hero" />
+      <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full opacity-[0.07]"
+        style={{ background: 'radial-gradient(circle, #C9A84C, transparent)' }} />
+      <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full opacity-[0.05]"
+        style={{ background: 'radial-gradient(circle, #C9A84C, transparent)' }} />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            {/* Newsletter Form */}
-            <Card className="bg-white/10 backdrop-blur-sm border-white/20">
-              <CardContent className="p-8">
-                <div className="flex items-center justify-center mb-6">
-                  <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
-                    <Mail className="h-8 w-8 text-white" />
-                  </div>
-                </div>
-                
-                <h3 className="text-2xl font-semibold mb-4">Get Exclusive Deals</h3>
-                <p className="text-white/80 mb-6">
-                  Join 50,000+ happy customers and never miss an offer
-                </p>
+      <div className="relative z-10 container">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
 
-                {!isSubscribed ? (
-                  <form onSubmit={handleSubscribe} className="space-y-4">
-                    <Input
-                      type="email"
-                      placeholder="Enter your email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="bg-white/20 backdrop-blur-sm border-white/30 text-white placeholder-white/60 focus:bg-white/30 h-12 rounded-xl"
-                      required
-                    />
-                    <Button 
-                      type="submit"
-                      disabled={isLoading}
-                      className="w-full bg-white text-[var(--primary)] hover:bg-gray-100 h-12 rounded-xl font-semibold"
-                    >
-                      {isLoading ? (
-                        <div className="flex items-center">
-                          <div className="w-4 h-4 border-2 border-[var(--primary)] border-t-transparent rounded-full animate-spin mr-2" />
-                          Subscribing...
-                        </div>
-                      ) : (
-                        <div className="flex items-center">
-                          Subscribe
-                          <Send className="ml-2 h-4 w-4" />
-                        </div>
-                      )}
-                    </Button>
-                  </form>
-                ) : (
-                  <div className="text-center py-8">
-                    <CheckCircle className="h-16 w-16 text-green-400 mx-auto mb-4" />
-                    <h4 className="text-xl font-semibold mb-2">Successfully Subscribed!</h4>
-                    <p className="text-white/80">
-                      Check your email for confirmation
-                    </p>
-                  </div>
-                )}
-
-                <p className="text-xs text-white/60 mt-4 text-center">
-                  We respect your privacy. Unsubscribe anytime.
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Benefits */}
-            <div>
-              <h3 className="text-2xl font-semibold mb-6">What You'll Get</h3>
-              <div className="space-y-4">
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                      <div className="w-2 h-2 bg-white rounded-full" />
+            {/* Left: copy */}
+            <div className="text-white">
+              <div className="badge-gold mb-5">Newsletter</div>
+              <h2 id="newsletter-heading" className="font-display text-display-md text-white mb-4">
+                Stay Ahead with<br />
+                <span className="text-gradient-gold">Exclusive Offers</span>
+              </h2>
+              <p className="text-white/70 text-base mb-8 leading-relaxed max-w-md">
+                Join 50,000+ smart shoppers who get the best deals, product launches, and expert tips delivered to their inbox.
+              </p>
+              <ul className="space-y-3">
+                {perks.map((p, i) => (
+                  <li key={i} className="flex items-center gap-3 text-white/80 text-sm">
+                    <div className="w-7 h-7 rounded-lg bg-[var(--accent)]/15 flex items-center justify-center shrink-0">
+                      <p.icon className="h-3.5 w-3.5 text-[var(--accent)]" />
                     </div>
-                    <span className="text-white/90">{benefit}</span>
-                  </div>
+                    {p.text}
+                  </li>
                 ))}
-              </div>
+              </ul>
+            </div>
 
-              {/* Social Proof */}
-              <div className="mt-8 p-4 bg-white/10 rounded-xl border border-white/20">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="text-2xl font-bold">50,000+</div>
-                    <div className="text-sm text-white/80">Happy Subscribers</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold">4.8★</div>
-                    <div className="text-sm text-white/80">Customer Rating</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold">95%</div>
-                    <div className="text-sm text-white/80">Open Rate</div>
-                  </div>
+            {/* Right: form card */}
+            <div className="glass-dark rounded-3xl p-8 border border-white/10 shadow-2xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--accent)]/15 flex items-center justify-center">
+                  <Mail className="h-6 w-6 text-[var(--accent)]" />
+                </div>
+                <div>
+                  <div className="text-white font-semibold text-lg leading-tight">Subscribe & Save</div>
+                  <div className="text-white/50 text-sm">No spam, unsubscribe anytime</div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Trust Badges */}
-          <div className="flex flex-wrap justify-center gap-6">
-            <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full">
-              <div className="w-4 h-4 bg-green-400 rounded-full" />
-              <span className="text-sm">No Spam</span>
+              {status === 'success' ? (
+                <div className="flex flex-col items-center py-6 text-center animate-fadeIn">
+                  <CheckCircle className="h-12 w-12 text-green-400 mb-3" />
+                  <div className="text-white font-semibold text-lg mb-1">You're subscribed! 🎉</div>
+                  <div className="text-white/60 text-sm">Check your inbox for a welcome discount.</div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate>
+                  <div className="space-y-3">
+                    <input
+                      type="text"
+                      placeholder="Your name"
+                      className="w-full bg-white/8 border border-white/15 rounded-xl px-4 py-3 text-white placeholder:text-white/40 text-sm outline-none focus:border-[var(--accent)] transition-colors font-body"
+                    />
+                    <div className="flex gap-2">
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        placeholder="your@email.com"
+                        required
+                        className="flex-1 bg-white/8 border border-white/15 rounded-xl px-4 py-3 text-white placeholder:text-white/40 text-sm outline-none focus:border-[var(--accent)] transition-colors font-body"
+                      />
+                      <button
+                        type="submit"
+                        disabled={status === 'loading'}
+                        className="px-5 py-3 rounded-xl bg-[var(--accent)] text-[var(--primary)] font-semibold text-sm hover:bg-[#b8913f] transition-colors disabled:opacity-60 flex items-center gap-2 shrink-0 shadow-[var(--shadow-gold)]"
+                      >
+                        {status === 'loading' ? (
+                          <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                        ) : (
+                          <ArrowRight className="h-4 w-4" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-white/40 text-xs">
+                    By subscribing you agree to our Privacy Policy. We never share your data.
+                  </p>
+                </form>
+              )}
             </div>
-            <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full">
-              <div className="w-4 h-4 bg-blue-400 rounded-full" />
-              <span className="text-sm">Weekly Updates</span>
-            </div>
-            <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full">
-              <div className="w-4 h-4 bg-purple-400 rounded-full" />
-              <span className="text-sm">Exclusive Content</span>
-            </div>
+
           </div>
         </div>
       </div>

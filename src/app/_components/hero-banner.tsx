@@ -2,257 +2,156 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowRight, Play, ChevronLeft, ChevronRight, Sparkles, Shield, Zap, Droplets, Sun, Wind } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ArrowRight, ChevronLeft, ChevronRight, Shield, Truck, Award } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
-interface HeroSlide {
-  title: string
-  subtitle: string
-  image: string
-  cta: string
-  href: string
-  features: string[]
-  badge: string
-}
+const SLIDES = [
+  {
+    eyebrow: 'Jaipur\'s Trusted Showroom',
+    title: 'Complete Home Electronics',
+    titleAccent: 'Solutions',
+    sub: 'Kitchen Chimneys • RO Systems • Coolers • Geysers • Fans • Installation Services',
+    cta: 'Shop Products',   ctaHref: '/products',
+    cta2: 'WhatsApp Now', cta2Href: 'https://wa.me/919876543210',
+    badge: 'Local Experts',
+    stats: [{ l: 'Happy Customers', v: '100+' }, { l: 'Delivery', v: 'Same Day' }, { l: 'Warranty', v: '5 Years' }],
+  }
+]
+
+const TRUST = [
+  { icon: Shield, text: '5-Year Warranty' },
+  { icon: Truck,  text: 'Free Installation' },
+  { icon: Award,  text: '4.8 / 5 Rated' },
+]
 
 export default function HeroBanner() {
-  const [currentSlide, setCurrentSlide] = useState(0)
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true)
-  const [isTransitioning, setIsTransitioning] = useState(false)
-  const [isHovering, setIsHovering] = useState(false)
-
-  const getFeatureIcon = (feature: string) => {
-    const iconMap: { [key: string]: React.ReactNode } = {
-      "Auto-Clean Technology": <Sparkles className="h-4 w-4" />,
-      "LED Lighting": <Zap className="h-4 w-4" />,
-      "Touch Controls": <Wind className="h-4 w-4" />,
-      "Low Noise 46dB": <Shield className="h-4 w-4" />,
-      "RO+UV+UF+Alkaline": <Droplets className="h-4 w-4" />,
-      "Mineral Retention": <Sparkles className="h-4 w-4" />,
-      "TDS Control": <Shield className="h-4 w-4" />,
-      "Copper Purification": <Droplets className="h-4 w-4" />,
-      "30% Govt. Subsidy": <Sun className="h-4 w-4" />,
-      "5-Year Warranty": <Shield className="h-4 w-4" />,
-      "Net Metering": <Zap className="h-4 w-4" />,
-      "Smart Monitoring": <Wind className="h-4 w-4" />
-    }
-    return iconMap[feature] || <Sparkles className="h-4 w-4" />
-  }
-
-  const getFeatureColor = (feature: string) => {
-    const colorMap: { [key: string]: string } = {
-      "Auto-Clean Technology": "bg-blue-500/20 text-blue-300 border-blue-400/30",
-      "LED Lighting": "bg-yellow-500/20 text-yellow-300 border-yellow-400/30",
-      "Touch Controls": "bg-purple-500/20 text-purple-300 border-purple-400/30",
-      "Low Noise 46dB": "bg-green-500/20 text-green-300 border-green-400/30",
-      "RO+UV+UF+Alkaline": "bg-cyan-500/20 text-cyan-300 border-cyan-400/30",
-      "Mineral Retention": "bg-blue-500/20 text-blue-300 border-blue-400/30",
-      "TDS Control": "bg-orange-500/20 text-orange-300 border-orange-400/30",
-      "Copper Purification": "bg-amber-500/20 text-amber-300 border-amber-400/30",
-      "30% Govt. Subsidy": "bg-emerald-500/20 text-emerald-300 border-emerald-400/30",
-      "5-Year Warranty": "bg-indigo-500/20 text-indigo-300 border-indigo-400/30",
-      "Net Metering": "bg-violet-500/20 text-violet-300 border-violet-400/30",
-      "Smart Monitoring": "bg-pink-500/20 text-pink-300 border-pink-400/30"
-    }
-    return colorMap[feature] || "bg-gray-500/20 text-gray-300 border-gray-400/30"
-  };
-
-  const heroSlides: HeroSlide[] = [
-    {
-      title: "Premium Kitchen Chimneys",
-      subtitle: "Transform your cooking experience with advanced auto-clean technology and powerful 1500m³/h suction",
-      image: "/images/chimney-hero.jpg",
-      cta: "Explore Chimneys",
-      href: "/categories/chimneys",
-      features: ["Auto-Clean Technology", "LED Lighting", "Touch Controls", "Low Noise 46dB"],
-      badge: "Best Seller"
-    },
-    {
-      title: "Advanced Water Purifiers",
-      subtitle: "Pure, healthy water with RO+UV+UF+Alkaline technology and essential mineral retention",
-      image: "/images/water-purifier-hero.jpg",
-      cta: "View Purifiers",
-      href: "/categories/ro",
-      features: ["RO+UV+UF+Alkaline", "Mineral Retention", "TDS Control", "Copper Purification"],
-      badge: "Health Choice"
-    },
-    {
-      title: "Solar Solutions with Govt. Subsidy",
-      subtitle: "Go green and save money with government-backed solar equipment featuring 30% subsidy",
-      image: "/images/solar-hero.jpg",
-      cta: "View Solar Products",
-      href: "/categories/solar",
-      features: ["30% Govt. Subsidy", "5-Year Warranty", "Net Metering", "Smart Monitoring"],
-      badge: "Eco Choice"
-    }
-  ];
+  const [cur,    setCur]    = useState(0)
+  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    if (!isAutoPlaying) return
-    
-    const timer = setInterval(() => {
-      setIsTransitioning(true)
-      setTimeout(() => {
-        setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-        setIsTransitioning(false)
-      }, 300)
-    }, 5000)
-    
-    return () => clearInterval(timer)
-  }, [heroSlides.length, isAutoPlaying])
+    if (paused) return
+    const t = setInterval(() => setCur(c => (c + 1) % SLIDES.length), 6000)
+    return () => clearInterval(t)
+  }, [paused])
 
-  const goToSlide = (index: number) => {
-    setIsAutoPlaying(false)
-    setIsTransitioning(true)
-    setTimeout(() => {
-      setCurrentSlide(index)
-      setIsTransitioning(false)
-    }, 300)
-  }
-
-  const nextSlide = () => {
-    setIsAutoPlaying(false)
-    setIsTransitioning(true)
-    setTimeout(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-      setIsTransitioning(false)
-    }, 300)
-  }
-
-  const prevSlide = () => {
-    setIsAutoPlaying(false)
-    setIsTransitioning(true)
-    setTimeout(() => {
-      setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
-      setIsTransitioning(false)
-    }, 300)
-  }
+  const s = SLIDES[cur]
 
   return (
-    <section 
-      className="relative h-[700px] overflow-hidden bg-black"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-    >
-      <div className="absolute inset-0">
-        {/* Dynamic Background */}
-        <div className="absolute inset-0 bg-[var(--primary)]/10 z-10" />
-        
-        {/* Slide Backgrounds */}
-        {heroSlides.map((slide, index) => (
-          <div
-            key={index}
-            className={cn(
-              "absolute inset-0 transition-opacity duration-1000",
-              index === currentSlide ? "opacity-100" : "opacity-0"
-            )}
-          >
-            <div className="w-full h-full bg-black" />
-            <div className="absolute inset-0 bg-black/70" />
-            <div className="absolute inset-0 bg-[var(--primary)]/20" />
-            {/* Placeholder for actual images */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-white/20 text-6xl font-bold">Hero Image {index + 1}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-      
-      <div className="relative z-20 container mx-auto px-4 h-full flex items-center">
-        <div className="max-w-3xl">
-          <div className={`transition-all duration-700 ${isTransitioning ? 'opacity-0 translate-y-8' : 'opacity-100 translate-y-0'}`}>
-            {/* Badge */}
-            <div className="inline-flex items-center space-x-2 bg-[var(--primary)] rounded-full px-4 py-2 mb-6">
-              <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
-              <span className="text-white text-sm font-medium">{heroSlides[currentSlide].badge}</span>
-            </div>
-            
-            <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight text-white">
-              {heroSlides[currentSlide].title}
-            </h1>
-            <p className="text-xl md:text-2xl mb-8 text-white/90 max-w-2xl">
-              {heroSlides[currentSlide].subtitle}
-            </p>
-            
-            {/* Features */}
-            <div className="flex flex-wrap gap-3 mb-8">
-              {heroSlides[currentSlide].features.map((feature, index) => (
-                <div key={index} className={`backdrop-blur-sm rounded-full px-6 py-3 border min-w-fit ${getFeatureColor(feature)}`}>
-                  <div className="flex items-center">
-                    <span className="text-base mr-2">{getFeatureIcon(feature)}</span>
-                    <span className="text-sm font-medium">{feature}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href={heroSlides[currentSlide].href}>
-                <Button className="bg-white text-black hover:bg-gray-100 h-14 px-8 rounded-xl font-semibold">
-                  {heroSlides[currentSlide].cta}
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-              <Button 
-                variant="outline" 
-                className="border-white/30 text-white hover:bg-white/10 h-14 px-8 rounded-xl backdrop-blur-sm bg-white/5"
+    <section className="relative overflow-hidden gradient-hero bg-[var(--primary)]"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+
+      {/* Subtle dot-grid texture */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
+        style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 0)', backgroundSize: '28px 28px' }} />
+
+      {/* Glow effect */}
+      <div className="absolute right-0 top-0 bottom-0 w-1/2 pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse at 75% 40%, var(--accent-muted) 0%, transparent 60%)' }} />
+
+      <div className="container relative z-10">
+        <div className="flex flex-col justify-center min-h-[640px] sm:min-h-[700px] py-24 sm:py-32">
+          <AnimatePresence mode="wait">
+            <motion.div 
+              key={cur}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5, staggerChildren: 0.1 }}
+              className="max-w-[640px]"
+            >
+
+              {/* Badge */}
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+                className="inline-flex items-center gap-2 mb-5"
               >
-                <Play className="mr-2 h-5 w-5" />
-                Watch Demo
-              </Button>
-            </div>
-          </div>
+                <span className="badge badge-gold">{s.badge}</span>
+                <span className="text-white/85 text-xs font-medium">{s.eyebrow}</span>
+              </motion.div>
+
+              {/* H1 */}
+              <motion.h1 
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+                className="mb-5 text-white"
+                style={{ fontFamily: 'Manrope, sans-serif', fontSize: 'clamp(3rem, 6vw, 4.5rem)', fontWeight: 800, lineHeight: 1.06, letterSpacing: '-0.025em' }}
+              >
+                {s.title}{' '}
+                <span style={{ color: 'var(--accent)' }}>{s.titleAccent}</span>
+              </motion.h1>
+
+              {/* Body */}
+              <motion.p 
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+                className="text-white/65 text-lg sm:text-xl leading-relaxed mb-10 max-w-[540px]"
+              >
+                {s.sub}
+              </motion.p>
+
+              {/* CTAs */}
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+                className="flex flex-wrap gap-3 mb-10"
+              >
+                <Link href={s.ctaHref} className="btn-gold rounded-lg">{s.cta} <ArrowRight className="h-4 w-4" /></Link>
+                <Link href={s.cta2Href}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--accent)]/40 text-white/80 hover:border-[var(--accent)] hover:text-white text-sm font-semibold transition-all"
+                >
+                  {s.cta2}
+                </Link>
+              </motion.div>
+
+              {/* Stats */}
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
+                className="flex items-center gap-8"
+              >
+                {s.stats.map((st, i) => (
+                  <div key={i}>
+                    <p className="font-bold text-2xl sm:text-3xl" style={{ color: 'var(--accent)', fontFamily: 'Manrope, sans-serif', fontWeight: 800, letterSpacing: '-0.01em' }}>{st.v}</p>
+                    <p className="text-white/40 text-xs mt-0.5" style={{ letterSpacing: '0.05em' }}>{st.l}</p>
+                  </div>
+                ))}
+              </motion.div>
+
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Navigation Controls */}
-      <button
-        onClick={prevSlide}
-        className={cn(
-          "absolute left-8 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300",
-          !isHovering && "opacity-0 pointer-events-none"
-        )}
-      >
-        <ChevronLeft className="h-6 w-6" />
-      </button>
-      <button
-        onClick={nextSlide}
-        className={cn(
-          "absolute right-8 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300",
-          !isHovering && "opacity-0 pointer-events-none"
-        )}
-      >
-        <ChevronRight className="h-6 w-6" />
-      </button>
+      {/* Slide controls */}
+      {SLIDES.length > 1 && (
+        <div className="absolute bottom-8 left-0 right-0 z-20">
+          <div className="container flex items-center justify-between">
+            <div className="flex gap-2">
+              {SLIDES.map((_, i) => (
+                <button key={i} onClick={() => setCur(i)}
+                  className={cn('h-1.5 rounded-full transition-all duration-300', i === cur ? 'w-8 bg-[var(--accent)]' : 'w-4 bg-white/25 hover:bg-white/45')} />
+              ))}
+            </div>
+            <div className="flex gap-2">
+              {[{ fn: () => setCur(c => (c - 1 + SLIDES.length) % SLIDES.length), Icon: ChevronLeft },
+                { fn: () => setCur(c => (c + 1) % SLIDES.length), Icon: ChevronRight }].map(({ fn, Icon }, i) => (
+                <button key={i} onClick={fn}
+                  className="w-9 h-9 rounded-lg border border-white/15 text-white/55 hover:bg-white/10 hover:text-white flex items-center justify-center transition-all">
+                  <Icon className="h-4 w-4" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
-      {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
-        <div className="flex items-center space-x-3">
-          {heroSlides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={cn(
-                "h-2 rounded-full transition-all duration-300",
-                index === currentSlide 
-                  ? "w-8 bg-white" 
-                  : "w-2 bg-white/50 hover:bg-white/70"
-              )}
-            />
+      {/* Trust strip */}
+      <div className="absolute bottom-0 left-0 right-0 border-t border-white/8 bg-black/10 backdrop-blur-sm hidden sm:block">
+        <div className="container py-3 flex items-center justify-center gap-8">
+          {TRUST.map(t => (
+            <div key={t.text} className="flex items-center gap-2 text-white/50 text-xs font-medium">
+              <t.icon className="h-3.5 w-3.5 text-[var(--accent)]" /> {t.text}
+            </div>
           ))}
         </div>
       </div>
-      
-      {/* Auto-play Toggle */}
-      <button
-        onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-        className="absolute bottom-8 right-8 z-20 w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors"
-      >
-        <div className={cn("w-4 h-4 rounded-full border-2 border-white", isAutoPlaying ? "bg-white" : "bg-transparent")} />
-      </button>
     </section>
   )
 }

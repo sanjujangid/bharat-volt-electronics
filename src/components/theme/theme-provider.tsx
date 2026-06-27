@@ -1,143 +1,69 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState } from 'react'
-import { Theme, ColorPalette, colorPalettes, getPaletteForTheme, getSystemTheme, generateCSSVariables } from '@/lib/theme'
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 
-interface ThemeContextType {
+export type Theme = 'light' | 'dark' | 'auto'
+
+interface ThemeCtx {
   theme: Theme
-  palette: string
-  setTheme: (theme: Theme) => void
-  setPalette: (palette: string) => void
-  currentPalette: ColorPalette
-  availablePalettes: typeof colorPalettes
+  resolved: 'light' | 'dark'
+  setTheme: (t: Theme) => void
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
+const Ctx = createContext<ThemeCtx>({
+  theme: 'light', resolved: 'light', setTheme: () => {},
+})
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark')
-  const [palette, setPaletteState] = useState<string>('dark-theme')
-  const [mounted, setMounted] = useState(false)
+export function useTheme() { return useContext(Ctx) }
 
-  // Initialize theme from localStorage or system preference
-  useEffect(() => {
-    setMounted(true)
-    if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('theme') as Theme
-      const savedPalette = localStorage.getItem('palette')
-      
-      if (savedTheme && ['light', 'dark', 'auto'].includes(savedTheme)) {
-        setThemeState(savedTheme)
-      }
-      
-      if (savedPalette && colorPalettes[savedPalette]) {
-        setPaletteState(savedPalette)
-      } else {
-        const autoPalette = getPaletteForTheme(savedTheme || 'dark')
-        setPaletteState(autoPalette)
-      }
-    }
-  }, [])
+const KEY = 'bv-theme'
 
-  // Apply CSS variables when palette changes
-  useEffect(() => {
-    if (!mounted) return
-    
-    // Add transition class for smooth theme switching
-    document.body.classList.add('theme-transitioning')
-    
-    const currentColors = colorPalettes[palette]
-    if (currentColors) {
-      const root = document.documentElement
-      const cssVars = generateCSSVariables(currentColors)
-      
-      // Create style element for theme variables
-      let styleEl = document.getElementById('theme-variables')
-      if (!styleEl) {
-        styleEl = document.createElement('style')
-        styleEl.id = 'theme-variables'
-        document.head.appendChild(styleEl)
-      }
-      
-      styleEl.textContent = `:root {\n${cssVars}\n}`
-      
-      // Add theme class to body
-      document.body.className = document.body.className.replace(/theme-\w+/g, '')
-      document.body.classList.add(`theme-${palette}`)
-      
-      // Set data-theme attribute for CSS targeting
-      document.documentElement.setAttribute('data-theme', theme === 'auto' ? 'auto' : theme)
-    }
-    
-    // Remove transition class after animation completes
-    const timeout = setTimeout(() => {
-      document.body.classList.remove('theme-transitioning')
-    }, 400)
-    
-    return () => clearTimeout(timeout)
-  }, [palette, mounted, theme])
+function getSystem(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'light'
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
 
-  // Listen for system theme changes
-  useEffect(() => {
-    if (theme !== 'auto' || typeof window === 'undefined') return
-    
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-    const handleChange = () => {
-      const autoPalette = getPaletteForTheme('auto')
-      setPaletteState(autoPalette)
-    }
-    
-    mediaQuery.addEventListener('change', handleChange)
-    return () => mediaQuery.removeEventListener('change', handleChange)
-  }, [theme])
+function apply(t: Theme): 'light' | 'dark' {
+  const r = t === 'auto' ? getSystem() : t
+  document.documentElement.setAttribute('data-theme', r)
+  document.documentElement.style.colorScheme = r
+  return r
+}
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme)
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('theme', newTheme)
-    }
-    
-    // Auto-switch palette for system/light/dark themes
-    if (newTheme === 'auto' || newTheme === 'light' || newTheme === 'dark') {
-      const autoPalette = getPaletteForTheme(newTheme)
-      setPaletteState(autoPalette)
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('palette', autoPalette)
-      }
-    }
-  }
-
-  const setPalette = (newPalette: string) => {
-    if (colorPalettes[newPalette]) {
-      setPaletteState(newPalette)
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('palette', newPalette)
-      }
-    }
-  }
-
-  const currentPalette = colorPalettes[palette] || colorPalettes['dark-theme']
-
-  return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        palette,
-        setTheme,
-        setPalette,
-        currentPalette,
-        availablePalettes: colorPalettes,
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
+export function ThemeProvider({
+  children,
+  defaultTheme = 'light',
+}: {
+  children: ReactNode
+  defaultTheme?: Theme
+}) {
+  const [theme, setThemeState] = useState<Theme>(defaultTheme)
+  const [resolved, setResolved] = useState<'light' | 'dark'>(
+    defaultTheme === 'dark' ? 'dark' : 'light'
   )
-}
 
-export function useTheme() {
-  const context = useContext(ThemeContext)
-  if (context === undefined) {
-    throw new Error('useTheme must be used within a ThemeProvider')
+  useEffect(() => {
+    // Pick up stored preference on client
+    const stored = localStorage.getItem(KEY) as Theme | null
+    const active = stored ?? defaultTheme
+    setThemeState(active)
+    setResolved(apply(active))
+
+    // Watch system for 'auto' mode
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = () => {
+      const cur = (localStorage.getItem(KEY) as Theme | null) ?? defaultTheme
+      if (cur === 'auto') setResolved(apply('auto'))
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [defaultTheme])
+
+  const setTheme = (t: Theme) => {
+    localStorage.setItem(KEY, t)
+    setThemeState(t)
+    setResolved(apply(t))
   }
-  return context
+
+  return <Ctx.Provider value={{ theme, resolved, setTheme }}>{children}</Ctx.Provider>
 }

@@ -1,43 +1,46 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { ok, created, withErrorHandler, requireAdmin, toSlug, ApiError } from '@/lib/api'
 
-export async function GET() {
-  try {
-    const categories = await prisma.category.findMany({
-      orderBy: { name: 'asc' },
-      include: {
-        _count: {
-          select: { products: true }
-        }
-      }
-    })
+export const GET = withErrorHandler(async () => {
+  const categories = await prisma.category.findMany({
+    where: { isActive: true },
+    orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+    include: {
+      _count: { select: { products: { where: { isActive: true, inStock: true } } } },
+    },
+  })
 
-    return NextResponse.json(categories)
-  } catch (error) {
-    console.error('Error fetching categories:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch categories' },
-      { status: 500 }
-    )
-  }
-}
+  return ok(categories.map(c => ({
+    ...c,
+    productCount: c._count.products,
+  })))
+})
 
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json()
-    const category = await prisma.category.create({
-      data: {
-        ...body,
-        slug: body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-      }
-    })
-    
-    return NextResponse.json(category, { status: 201 })
-  } catch (error) {
-    console.error('Error creating category:', error)
-    return NextResponse.json(
-      { error: 'Failed to create category' },
-      { status: 500 }
-    )
-  }
-}
+export const POST = withErrorHandler(async (request: NextRequest) => {
+  await requireAdmin(request)
+
+  const { name, description, image, icon, metaTitle, metaDesc, sortOrder } =
+    await request.json()
+
+  if (!name?.trim()) throw new ApiError(400, 'Category name is required')
+
+  const slug = toSlug(name)
+  const existing = await prisma.category.findUnique({ where: { slug } })
+  if (existing) throw new ApiError(409, 'Category with this name already exists')
+
+  const category = await prisma.category.create({
+    data: {
+      name: name.trim(),
+      slug,
+      description,
+      image,
+      icon,
+      metaTitle,
+      metaDesc,
+      sortOrder: sortOrder ?? 0,
+    },
+  })
+
+  return created(category)
+})

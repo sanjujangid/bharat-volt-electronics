@@ -33,18 +33,7 @@ export default function TestimonialsPage() {
       verified: true,
       content: 'The water purifier has made a huge difference in our family\'s health. The installation was quick and the customer service team answered all our questions patiently.',
       category: 'ro'
-    },
-    {
-      id: 3,
-      name: 'Amit Patel',
-      location: 'Bangalore',
-      rating: 4,
-      product: 'Solar Panel System',
-      image: '/api/placeholder/100/100',
-      date: '3 months ago',
-      verified: true,
-      content: 'Great investment! The solar panels have significantly reduced our electricity bills. The team helped us with government subsidy paperwork. Very satisfied with the purchase.',
-      category: 'solar'
+
     },
     {
       id: 4,
@@ -88,7 +77,7 @@ export default function TestimonialsPage() {
     { id: 'all', name: 'All Reviews' },
     { id: 'chimney', name: 'Kitchen Chimneys' },
     { id: 'ro', name: 'Water Purifiers' },
-    { id: 'solar', name: 'Solar Equipment' },
+
     { id: 'gadgets', name: 'Smart Gadgets' },
     { id: 'lighting', name: 'Lighting Solutions' }
   ]
@@ -122,13 +111,13 @@ export default function TestimonialsPage() {
 
   const stats = [
     { number: '4.8', label: 'Average Rating' },
-    { number: '10,000+', label: 'Happy Customers' },
+    { number: '100+', label: 'Happy Customers' },
     { number: '95%', label: 'Satisfaction Rate' },
     { number: '24/7', label: 'Customer Support' }
   ]
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="min-h-screen bg-[var(--bg)]">
       {/* Header */}
       <section className="gradient-primary text-white py-20">
         <div className="container mx-auto px-4 text-center">
@@ -142,7 +131,7 @@ export default function TestimonialsPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-gradient-to-br from-[var(--secondary)] to-[var(--muted)]">
+      <section className="py-16 bg-gradient-to-br from-[var(--surface-container)] to-[var(--surface-container-low)]">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -150,7 +139,7 @@ export default function TestimonialsPage() {
                 <div className="text-4xl md:text-5xl font-display font-bold text-[var(--primary)] mb-2">
                   {stat.number}
                 </div>
-                <div className="text-[var(--muted-foreground)] font-medium">
+                <div className="text-[var(--fg-muted)] font-medium">
                   {stat.label}
                 </div>
               </div>
@@ -188,7 +177,7 @@ export default function TestimonialsPage() {
                   </div>
                   
                   <div className="text-center mb-8">
-                    <p className="text-xl md:text-2xl text-[var(--foreground)] leading-relaxed italic mb-8">
+                    <p className="text-xl md:text-2xl text-[var(--fg)] leading-relaxed italic mb-8">
                       "{filteredTestimonials[currentTestimonial].content}"
                     </p>
                     
@@ -199,11 +188,11 @@ export default function TestimonialsPage() {
 
                   <div className="flex items-center justify-center space-x-6">
                     <div className="text-center">
-                      <div className="w-20 h-20 bg-gradient-to-br from-[var(--secondary)] to-[var(--muted)] rounded-full mx-auto mb-3 animate-float" />
-                      <div className="font-semibold text-[var(--foreground)] text-lg">
+                      <div className="w-20 h-20 bg-gradient-to-br from-[var(--surface-container)] to-[var(--surface-container-low)] rounded-full mx-auto mb-3 animate-float" />
+                      <div className="font-semibold text-[var(--fg)] text-lg">
                         {filteredTestimonials[currentTestimonial].name}
                       </div>
-                      <div className="text-[var(--muted-foreground)]">
+                      <div className="text-[var(--fg-muted)]">
                         {filteredTestimonials[currentTestimonial].location}
                       </div>
                       <div className="text-xs text-[var(--primary)] mt-1 font-medium">
@@ -233,7 +222,7 @@ export default function TestimonialsPage() {
                           key={index}
                           onClick={() => setCurrentTestimonial(index)}
                           className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                            index === currentTestimonial ? 'bg-[var(--primary)] w-8' : 'bg-[var(--muted-foreground)]'
+                            index === currentTestimonial ? 'bg-[var(--primary)] w-8' : 'bg-[var(--fg-muted)]'
                           }`}
                         />
                       ))}
@@ -256,7 +245,7 @@ export default function TestimonialsPage() {
 
         {/* All Testimonials Grid */}
         <div>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-12 text-center text-[var(--foreground)]">
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-12 text-center text-[var(--fg)]">
             All Reviews
           </h2>
           
@@ -266,12 +255,12 @@ export default function TestimonialsPage() {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center space-x-3">
-                      <div className="w-12 h-12 bg-gradient-to-br from-[var(--secondary)] to-[var(--muted)] rounded-full" />
+                      <div className="w-12 h-12 bg-gradient-to-br from-[var(--surface-container)] to-[var(--surface-container-low)] rounded-full" />
                       <div>
-                        <div className="font-semibold text-[var(--foreground)]">
+                        <div className="font-semibold text-[var(--fg)]">
                           {testimonial.name}
                         </div>
-                        <div className="text-[var(--muted-foreground)] text-sm">
+                        <div className="text-[var(--fg-muted)] text-sm">
                           {testimonial.location}
                         </div>
                         {testimonial.verified && (
@@ -281,7 +270,7 @@ export default function TestimonialsPage() {
                         )}
                       </div>
                     </div>
-                    <div className="text-xs text-[var(--muted-foreground)]">
+                    <div className="text-xs text-[var(--fg-muted)]">
                       {testimonial.date}
                     </div>
                   </div>
@@ -290,7 +279,7 @@ export default function TestimonialsPage() {
                     {renderStars(testimonial.rating)}
                   </div>
 
-                  <p className="text-[var(--muted-foreground)] mb-4 line-clamp-4">
+                  <p className="text-[var(--fg-muted)] mb-4 line-clamp-4">
                     {testimonial.content}
                   </p>
 
@@ -313,7 +302,7 @@ export default function TestimonialsPage() {
               <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
                 Have you purchased from Bharat Volt? We'd love to hear about your experience!
               </p>
-              <Button className="bg-white text-[var(--foreground)] hover:bg-gray-100 h-12 px-8">
+              <Button className="bg-white text-[var(--fg)] hover:bg-gray-100 h-12 px-8">
                 Write a Review
               </Button>
             </CardContent>

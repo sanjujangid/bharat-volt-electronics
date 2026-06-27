@@ -1,160 +1,142 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
-import { ShoppingCart, X, Plus, Minus, Trash2 } from 'lucide-react'
+import { ShoppingBag, ShoppingCart, Trash2, Plus, Minus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
 import { useCartStore } from '@/lib/store'
 import { formatPrice } from '@/lib/utils'
+import { useState } from 'react'
 
 export default function CartButton() {
-  const [isOpen, setIsOpen] = useState(false)
-  const { items, removeItem, updateQuantity, getTotalItems, getTotalPrice } = useCartStore()
+  const { items, removeItem, updateQuantity, count, total } = useCartStore()
+  const [open, setOpen] = useState(false)
 
-  const totalItems = getTotalItems()
-  const totalPrice = getTotalPrice()
+  const totalItems = count()
+  const totalPrice = total()
 
   return (
-    <div className="relative">
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={() => setIsOpen(!isOpen)}
-        className="relative"
-      >
-        <ShoppingCart className="h-5 w-5" />
-        {totalItems > 0 && (
-          <span className="absolute -top-2 -right-2 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-            {totalItems}
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <button
+          className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-fg)] font-semibold text-sm transition-all shadow-[var(--shadow-md)]"
+        >
+          <ShoppingBag className="h-4 w-4" />
+          <span className="hidden sm:block">Cart</span>
+          <span className="flex items-center justify-center min-w-[20px] h-5 rounded-full bg-[var(--accent)] text-[var(--primary)] text-[0.6rem] font-black px-1">
+            {totalItems > 99 ? '99+' : totalItems}
           </span>
-        )}
-      </Button>
+        </button>
+      </SheetTrigger>
+      
+      <SheetContent className="flex flex-col w-full sm:max-w-lg bg-[var(--bg)] border-[var(--border)] p-0">
+        <SheetHeader className="p-6 border-b border-[var(--border)]">
+          <SheetTitle className="text-[var(--fg)] flex items-center gap-2">
+            <ShoppingCart className="h-5 w-5" /> Shopping Cart ({totalItems})
+          </SheetTitle>
+        </SheetHeader>
 
-      {/* Cart Dropdown */}
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <div 
-            className="fixed inset-0 bg-black/50 z-40" 
-            onClick={() => setIsOpen(false)}
-          />
-          
-          {/* Cart Panel */}
-          <div className="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl z-50 overflow-hidden">
-            <div className="flex flex-col h-full">
-              {/* Header */}
-              <div className="flex items-center justify-between p-4 border-b">
-                <h2 className="text-lg font-semibold">Shopping Cart ({totalItems})</h2>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-
-              {/* Cart Items */}
-              <div className="flex-1 overflow-y-auto p-4">
-                {items.length === 0 ? (
-                  <div className="text-center py-8">
-                    <ShoppingCart className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-gray-500">Your cart is empty</p>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {items.map((item) => (
-                      <Card key={item.id} className="overflow-hidden">
-                        <CardContent className="p-4">
-                          <div className="flex items-start space-x-4">
-                            <div className="w-16 h-16 bg-gray-100 rounded-lg flex-shrink-0">
-                              <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg" />
-                            </div>
+        <div className="flex-1 overflow-y-auto p-6">
+          {items.length === 0 ? (
+            <div className="text-center py-12">
+              <ShoppingBag className="h-12 w-12 text-[var(--outline)] mx-auto mb-4" />
+              <p className="text-[var(--fg-muted)] font-medium">Your cart is empty</p>
+              <Button className="mt-6 bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]" onClick={() => setOpen(false)}>
+                Continue Shopping
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {items.map((item) => (
+                <Card key={item.id} className="overflow-hidden bg-[var(--surface)] border-[var(--border)]">
+                  <CardContent className="p-4">
+                    <div className="flex items-start space-x-4">
+                      <div className="w-20 h-20 bg-[var(--surface-container-low)] rounded-lg flex items-center justify-center flex-shrink-0 border border-[var(--border-2)]">
+                        {/* Placeholder for item image */}
+                        <ShoppingBag className="h-6 w-6 text-[var(--outline)]" />
+                      </div>
+                      
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-[var(--fg)] truncate">
+                          {item.name}
+                        </h3>
+                        <p className="text-xs text-[var(--fg-subtle)] mb-3">{item.category}</p>
+                        
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1 bg-[var(--surface-container)] rounded-lg p-0.5 border border-[var(--border)]">
+                            <button
+                              className="h-7 w-7 flex items-center justify-center rounded-md hover:bg-[var(--bg)] transition-colors text-[var(--fg)]"
+                              onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            >
+                              <Minus className="h-3 w-3" />
+                            </button>
                             
-                            <div className="flex-1 min-w-0">
-                              <h3 className="font-medium text-gray-900 truncate">
-                                {item.name}
-                              </h3>
-                              <p className="text-sm text-gray-500 mb-2">{item.category}</p>
-                              
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center space-x-2">
-                                  <Button
-                                    variant="outline"
-                                    size="icon"
-                                    className="h-8 w-8"
-                                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                  >
-                                    <Minus className="h-3 w-3" />
-                                  </Button>
-                                  
-                                  <span className="w-8 text-center font-medium">
-                                    {item.quantity}
-                                  </span>
-                                  
-                                  <Button
-                                    variant="outline"
-                                    size="icon"
-                                    className="h-8 w-8"
-                                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                  >
-                                    <Plus className="h-3 w-3" />
-                                  </Button>
-                                </div>
-                                
-                                <div className="flex items-center space-x-2">
-                                  <span className="font-semibold">
-                                    {formatPrice(item.price * item.quantity)}
-                                  </span>
-                                  <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="h-8 w-8 text-red-500 hover:text-red-600"
-                                    onClick={() => removeItem(item.id)}
-                                  >
-                                    <Trash2 className="h-3 w-3" />
-                                  </Button>
-                                </div>
-                              </div>
-                            </div>
+                            <span className="w-6 text-center font-semibold text-sm text-[var(--fg)]">
+                              {item.quantity}
+                            </span>
+                            
+                            <button
+                              className="h-7 w-7 flex items-center justify-center rounded-md hover:bg-[var(--bg)] transition-colors text-[var(--fg)]"
+                              onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            >
+                              <Plus className="h-3 w-3" />
+                            </button>
                           </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                )}
-              </div>
+                          
+                          <div className="flex items-center gap-4">
+                            <span className="font-bold text-[var(--fg)] text-sm">
+                              ₹{(item.price * item.quantity).toLocaleString('en-IN')}
+                            </span>
+                            <button
+                              className="text-[var(--fg-subtle)] hover:text-red-500 transition-colors"
+                              onClick={() => removeItem(item.id)}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
 
-              {/* Footer */}
-              {items.length > 0 && (
-                <div className="border-t p-4 space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="font-semibold">Total:</span>
-                    <span className="text-xl font-bold text-blue-600">
-                      {formatPrice(totalPrice)}
-                    </span>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <Link href="/cart" onClick={() => setIsOpen(false)}>
-                      <Button className="w-full bg-blue-600 hover:bg-blue-700">
-                        View Cart
-                      </Button>
-                    </Link>
-                    
-                    <Link href="/checkout" onClick={() => setIsOpen(false)}>
-                      <Button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800">
-                        Checkout
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              )}
+        {/* Footer */}
+        {items.length > 0 && (
+          <div className="border-t border-[var(--border)] p-6 bg-[var(--surface-dim)]">
+            <div className="flex justify-between items-center mb-6">
+              <span className="font-semibold text-[var(--fg-muted)]">Subtotal</span>
+              <span className="text-xl font-bold text-[var(--fg)]">
+                ₹{totalPrice.toLocaleString('en-IN')}
+              </span>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-3">
+              <Link href="/cart" onClick={() => setOpen(false)} className="block">
+                <Button variant="outline" className="w-full border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-fg)]">
+                  View Cart
+                </Button>
+              </Link>
+              
+              <Link href="/checkout" onClick={() => setOpen(false)} className="block">
+                <Button className="w-full bg-[var(--accent)] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] shadow-[var(--shadow-accent)] border-none">
+                  Checkout
+                </Button>
+              </Link>
             </div>
           </div>
-        </>
-      )}
-    </div>
+        )}
+      </SheetContent>
+    </Sheet>
   )
 }
