@@ -4,11 +4,11 @@ import { Check, X, Star, Trash2 } from 'lucide-react'
 import { PageHeader, SearchBar, StatusBadge, AdminSelect, Pagination, Tabs, Btn, Toast, ConfirmDialog } from '../_components/ui'
 
 const INIT_REVIEWS = [
-  { id:'1', product:'KENT Supreme RO', reviewer:'Rahul K.', email:'rahul@ex.com', rating:5, title:'Excellent water quality!', body:'TDS dropped from 340 to 22. The family loves it. Installation done in under an hour.', isApproved:true, isVerified:true, date:'Mar 2025', helpful:12 },
-  { id:'2', product:'Faber 60cm Chimney', reviewer:'Priya M.', email:'priya@ex.com', rating:5, title:'Best chimney I have owned', body:'The auto-clean function works perfectly. My kitchen stays smoke-free.', isApproved:true, isVerified:true, date:'Mar 2025', helpful:8 },
-  { id:'3', product:'Luminous 3kW Solar', reviewer:'Anil G.', email:'anil@ex.com', rating:5, title:'Electricity bill down 85%!', body:'The 30% government subsidy was handled entirely by Bharat Volt. First month savings visible.', isApproved:false, isVerified:true, date:'Apr 2025', helpful:0 },
-  { id:'4', product:'Smart Home Kit', reviewer:'Sunita R.', email:'sunita@ex.com', rating:4, title:'Great starter kit', body:'Setup took 30 minutes and the app is intuitive.', isApproved:false, isVerified:false, date:'Apr 2025', helpful:0 },
-  { id:'5', product:'LED Panel 24W', reviewer:'Vikram S.', email:'vikram@ex.com', rating:3, title:'Good but delivery was slow', body:'Product is good. Energy savings are real. But delivery took 8 days instead of 5.', isApproved:false, isVerified:true, date:'Apr 2025', helpful:0 },
+  { id: 1, product:'KENT Supreme RO', reviewer:'Rahul K.', email:'rahul@ex.com', rating:5, title:'Excellent water quality!', body:'TDS dropped from 340 to 22. The family loves it. Installation done in under an hour.', isApproved:true, isVerified:true, date:'Mar 2025', helpful:12 },
+  { id: 2, product:'Faber 60cm Chimney', reviewer:'Priya M.', email:'priya@ex.com', rating:5, title:'Best chimney I have owned', body:'The auto-clean function works perfectly. My kitchen stays smoke-free.', isApproved:true, isVerified:true, date:'Mar 2025', helpful:8 },
+  { id: 3, product:'Luminous 3kW Solar', reviewer:'Anil G.', email:'anil@ex.com', rating:5, title:'Electricity bill down 85%!', body:'The 30% government subsidy was handled entirely by Bharat Volt. First month savings visible.', isApproved:false, isVerified:true, date:'Apr 2025', helpful:0 },
+  { id: 4, product:'Smart Home Kit', reviewer:'Sunita R.', email:'sunita@ex.com', rating:4, title:'Great starter kit', body:'Setup took 30 minutes and the app is intuitive.', isApproved:false, isVerified:false, date:'Apr 2025', helpful:0 },
+  { id: 5, product:'LED Panel 24W', reviewer:'Vikram S.', email:'vikram@ex.com', rating:3, title:'Good but delivery was slow', body:'Product is good. Energy savings are real. But delivery took 8 days instead of 5.', isApproved:false, isVerified:true, date:'Apr 2025', helpful:0 },
 ]
 
 export default function ReviewsPage() {
@@ -22,9 +22,9 @@ export default function ReviewsPage() {
   const LIMIT = 10
 
   const showToast = (msg: string) => { setToast(msg); setTimeout(()=>setToast(''), 3000) }
-  const approve = (id: string) => { setReviews(prev => prev.map(r => r.id===id ? { ...r, isApproved:true } : r)); showToast('Review approved') }
-  const reject = (id: string) => { setReviews(prev => prev.map(r => r.id===id ? { ...r, isApproved:false } : r)); showToast('Review rejected') }
-  const deleteReview = (id: string) => { setReviews(prev => prev.filter(r => r.id!==id)); showToast('Review deleted') }
+  const approve = (id: number) => { setReviews(prev => prev.map(r => r.id===id ? { ...r, isApproved:true } : r)); showToast('Review approved') }
+  const reject = (id: number) => { setReviews(prev => prev.map(r => r.id===id ? { ...r, isApproved:false } : r)); showToast('Review rejected') }
+  const deleteReview = (id: number) => { setReviews(prev => prev.filter(r => r.id!==id)); showToast('Review deleted') }
 
   const filtered = reviews
     .filter(r => activeTab === 'pending' ? !r.isApproved : r.isApproved)

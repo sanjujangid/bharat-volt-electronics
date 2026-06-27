@@ -4,11 +4,11 @@ import { Plus, Edit, Trash2, Copy, Check } from 'lucide-react'
 import { PageHeader, StatusBadge, Btn, Modal, AdminInput, AdminTextarea, AdminSelect, Toggle, Toast, ConfirmDialog } from '../_components/ui'
 
 const INIT = [
-  { id:'1', code:'BV10', type:'PERCENTAGE', value:10, minOrder:2000, maxDiscount:5000, usageLimit:1000, usedCount:47, isActive:true, expiresAt:'2025-12-31', desc:'10% off all orders' },
-  { id:'2', code:'FIRST15', type:'PERCENTAGE', value:15, minOrder:1000, maxDiscount:3000, usageLimit:500, usedCount:123, isActive:true, expiresAt:'2025-12-31', desc:'15% off first order' },
-  { id:'3', code:'SOLAR20', type:'FLAT', value:20000, minOrder:80000, maxDiscount:0, usageLimit:50, usedCount:8, isActive:true, expiresAt:'2025-06-30', desc:'Rs 20,000 flat off solar' },
-  { id:'4', code:'FREESHIP', type:'FREE_SHIPPING', value:0, minOrder:0, maxDiscount:0, usageLimit:100, usedCount:34, isActive:true, expiresAt:'2025-04-30', desc:'Free shipping any order' },
-  { id:'5', code:'DIWALI25', type:'PERCENTAGE', value:25, minOrder:5000, maxDiscount:8000, usageLimit:200, usedCount:0, isActive:false, expiresAt:'2025-11-15', desc:'Diwali special 25% off' },
+  { id:1, code:'BV10', type:'PERCENTAGE', value:10, minOrder:2000, maxDiscount:5000, usageLimit:1000, usedCount:47, isActive:true, expiresAt:'2025-12-31', desc:'10% off all orders' },
+  { id:2, code:'FIRST15', type:'PERCENTAGE', value:15, minOrder:1000, maxDiscount:3000, usageLimit:500, usedCount:123, isActive:true, expiresAt:'2025-12-31', desc:'15% off first order' },
+  { id:3, code:'SOLAR20', type:'FLAT', value:20000, minOrder:80000, maxDiscount:0, usageLimit:50, usedCount:8, isActive:true, expiresAt:'2025-06-30', desc:'Rs 20,000 flat off solar' },
+  { id:4, code:'FREESHIP', type:'FREE_SHIPPING', value:0, minOrder:0, maxDiscount:0, usageLimit:100, usedCount:34, isActive:true, expiresAt:'2025-04-30', desc:'Free shipping any order' },
+  { id:5, code:'DIWALI25', type:'PERCENTAGE', value:25, minOrder:5000, maxDiscount:8000, usageLimit:200, usedCount:0, isActive:false, expiresAt:'2025-11-15', desc:'Diwali special 25% off' },
 ]
 
 const EMPTY = { code:'', type:'PERCENTAGE', value:'', minOrder:'0', maxDiscount:'', usageLimit:'', isActive:true, expiresAt:'', desc:'' }
@@ -30,11 +30,11 @@ export default function CouponsPage() {
   const handleSave = () => {
     if (!form.code.trim() || !form.value) return
     if (editing) { setCoupons(prev => prev.map(c => c.id===editing.id ? { ...c, ...form, value:Number(form.value), minOrder:Number(form.minOrder), maxDiscount:Number(form.maxDiscount), usageLimit:Number(form.usageLimit) } : c)); showToast('Coupon updated!') }
-    else { setCoupons(prev => [...prev, { id:Date.now().toString(), ...form, value:Number(form.value), minOrder:Number(form.minOrder), maxDiscount:Number(form.maxDiscount), usageLimit:Number(form.usageLimit), usedCount:0 }]); showToast('Coupon created!') }
+    else { setCoupons(prev => [...prev, { id:Date.now(), ...form, value:Number(form.value), minOrder:Number(form.minOrder), maxDiscount:Number(form.maxDiscount), usageLimit:Number(form.usageLimit), usedCount:0 }]); showToast('Coupon created!') }
     setModal(false)
   }
   const copyCode = (code: string) => { navigator.clipboard.writeText(code).catch(()=>{}); setCopied(code); setTimeout(()=>setCopied(''), 2000) }
-  const deleteCoupon = (id: string) => { setCoupons(prev => prev.filter(c => c.id!==id)); showToast('Coupon deleted') }
+  const deleteCoupon = (id: number) => { setCoupons(prev => prev.filter(c => c.id!==id)); showToast('Coupon deleted') }
 
   return (
     <div>

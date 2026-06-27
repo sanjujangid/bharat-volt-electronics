@@ -205,7 +205,7 @@ export default async function AdminDashboard() {
                 <div key={p.id} className="px-4 py-3">
                   <div className="font-medium text-xs text-[var(--fg)] mb-0.5 truncate">{p.name}</div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-[var(--fg-muted)] font-mono">{p.sku || p.id.slice(-6)}</span>
+                    <span className="text-xs text-[var(--fg-muted)] font-mono">{p.sku || p.id.toString()}</span>
                     <span className={cn('text-xs font-bold', p.stockQty === 0 ? 'text-red-500' : 'text-amber-500')}>
                       {p.stockQty === 0 ? 'OUT' : `${p.stockQty} left`}
                     </span>

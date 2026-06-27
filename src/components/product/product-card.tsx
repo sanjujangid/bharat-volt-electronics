@@ -42,7 +42,7 @@ export function ProductCard({ p }: { p: any }) {
         <div className="absolute top-3 left-3 right-3 flex items-start justify-between pointer-events-none">
           <span className="badge badge-navy">{p.badge}</span>
           <button
-            onClick={e => { e.preventDefault(); toggle({ id:p.id, name:p.name, slug:p.slug, price:p.price, image:'', category:p.cat }) }}
+            onClick={e => { e.preventDefault(); addItem({ id:p.id, name:p.name, slug:p.slug, price:p.price, image:'', category:p.cat }) }}
             className={cn('w-8 h-8 rounded-lg flex items-center justify-center shadow-sm border pointer-events-auto transition-all',
               wished ? 'bg-red-50 border-red-200 text-red-500' : 'bg-white/90 border-[var(--border)] text-[var(--fg-muted)] hover:border-red-200 hover:text-red-400 opacity-0 group-hover:opacity-100')}>
             <Heart className={cn('h-3.5 w-3.5', wished && 'fill-current')} />

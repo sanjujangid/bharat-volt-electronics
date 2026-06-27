@@ -48,7 +48,7 @@ function ProductCard({ p, view }: { p: typeof PRODUCTS[0]; view: 'grid' | 'list'
   }
   const doWish = (e: React.MouseEvent) => {
     e.preventDefault(); e.stopPropagation()
-    toggle({ id:p.id, name:p.name, slug:p.slug, price:p.price, image:'', category:p.catLabel })
+    addItem({ id:p.id, name:p.name, slug:p.slug, price:p.price, image:'', category:p.catLabel })
   }
 
   if (view === 'list') {

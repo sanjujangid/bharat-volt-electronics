@@ -9,7 +9,7 @@ import { useState } from 'react'
 export default function WishlistPage() {
   const { items, removeItem } = useWishlistStore()
   const addItem = useCartStore(s => s.addItem)
-  const [added, setAdded] = useState<Set<string>>(new Set())
+  const [added, setAdded] = useState<Set<number>>(new Set())
 
   const handleCart = (item: typeof items[0]) => {
     addItem({ id:item.id, name:item.name, slug:item.slug, price:item.price, image:item.image, category:item.category })
@@ -51,7 +51,7 @@ export default function WishlistPage() {
             <div key={item.id} className="card-product group flex flex-col">
               <div className="aspect-square bg-[var(--surface-container-low)] flex items-center justify-center text-6xl relative overflow-hidden">
                 <span className="opacity-[0.18] select-none group-hover:scale-110 transition-transform duration-300">
-                  {catEmoji(item.category)}
+                  {catEmoji(item.category || '')}
                 </span>
                 <button onClick={() => removeItem(item.id)}
                   className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[var(--card-bg)]/90 border border-[var(--border)] flex items-center justify-center text-[var(--fg-muted)] hover:border-red-200 hover:text-red-500 transition-all opacity-0 group-hover:opacity-100">

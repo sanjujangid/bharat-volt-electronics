@@ -111,9 +111,18 @@ export default function AdminLoginPage() {
           </form>
 
           <div className="mt-6 pt-4 border-t border-[var(--border)] text-center">
-            <p className="text-xs text-[var(--fg-subtle)] font-medium mb-1">Demo Super Admin</p>
-            <p className="text-xs text-[var(--fg-muted)]">Email: <code className="bg-[var(--surface-container-low)] px-1 py-0.5 rounded font-mono">sanjay@bharatvolt.com</code></p>
-            <p className="text-xs text-[var(--fg-muted)]">Password: <code className="bg-[var(--surface-container-low)] px-1 py-0.5 rounded font-mono">Admin@BV2025!</code></p>
+            <p className="text-xs text-[var(--fg-subtle)] font-medium mb-1">Demo Accounts</p>
+            <div className="grid grid-cols-2 gap-2 text-left">
+              <div>
+                <p className="text-xs font-semibold text-[var(--fg)]">Super Admin (Sanjay)</p>
+                <p className="text-[10px] text-[var(--fg-muted)]"><code className="bg-[var(--surface-container-low)] px-1 rounded">sanjay@bharatvolt.com</code></p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-[var(--fg)]">Admin (Mukesh)</p>
+                <p className="text-[10px] text-[var(--fg-muted)]"><code className="bg-[var(--surface-container-low)] px-1 rounded">mukesh@bharatvolt.com</code></p>
+              </div>
+            </div>
+            <p className="text-xs text-[var(--fg-muted)] mt-2">Password for both: <code className="bg-[var(--surface-container-low)] px-1 py-0.5 rounded font-mono">Admin@BV2025!</code></p>
           </div>
         </div>
 

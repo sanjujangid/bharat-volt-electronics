@@ -10,7 +10,7 @@ export const CATEGORIES = [
 export const AERIXA_PRODUCTS = [
   // ── Kitchen Chimneys ──────────────────────────────────────────────
   {
-    id: 'aerixa-ik-60',
+    id: 1001,
     name: 'Aerixa IK-60 Kitchen Chimney',
     slug: 'aerixa-ik-60',
     cat: 'chimneys',
@@ -36,7 +36,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-ather-60',
+    id: 1002,
     name: 'Aerixa Ather - 60 Kitchen Chimney',
     slug: 'aerixa-ather-60',
     cat: 'chimneys',
@@ -62,7 +62,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-osmos',
+    id: 1003,
     name: 'Aerixa OSMOS Kitchen Chimney',
     slug: 'aerixa-osmos',
     cat: 'chimneys',
@@ -87,7 +87,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-kagu-60',
+    id: 1004,
     name: 'Aerixa KAGU-60 Kitchen Chimney',
     slug: 'aerixa-kagu-60',
     cat: 'chimneys',
@@ -112,7 +112,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-ather-75',
+    id: 1005,
     name: 'Aerixa Ather-75 Kitchen Chimney',
     slug: 'aerixa-ather-75',
     cat: 'chimneys',
@@ -137,7 +137,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-ather-90',
+    id: 1006,
     name: 'Aerixa Ather - 90 Kitchen Chimney',
     slug: 'aerixa-ather-90',
     cat: 'chimneys',
@@ -162,7 +162,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-oya-bldc',
+    id: 1007,
     name: 'Aerixa Oya (BLDC) Kitchen Chimney',
     slug: 'aerixa-oya-bldc',
     cat: 'chimneys',
@@ -187,7 +187,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-oya-60',
+    id: 1008,
     name: 'Aerixa OYA - 60 Kitchen Chimney',
     slug: 'aerixa-oya-60',
     cat: 'chimneys',
@@ -212,7 +212,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-nova-t-bldc-75',
+    id: 1009,
     name: 'Aerixa NOVA-T 75cm (BLDC)',
     slug: 'aerixa-nova-t-bldc-75',
     cat: 'chimneys',
@@ -237,7 +237,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-nova-t-bldc-90',
+    id: 1010,
     name: 'Aerixa NOVA-T 90cm (BLDC)',
     slug: 'aerixa-nova-t-bldc-90',
     cat: 'chimneys',
@@ -262,7 +262,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-vayu-bldc',
+    id: 1011,
     name: 'Aerixa Vayu (BLDC) Kitchen Chimney',
     slug: 'aerixa-vayu-bldc',
     cat: 'chimneys',
@@ -288,7 +288,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-vento-bldc',
+    id: 1012,
     name: 'Aerixa Vento (BLDC) Kitchen Chimney',
     slug: 'aerixa-vento-bldc',
     cat: 'chimneys',
@@ -316,7 +316,7 @@ export const AERIXA_PRODUCTS = [
 
   // ── Gas Stoves ──────────────────────────────────────────────────
   {
-    id: 'aerixa-pyros-duo',
+    id: 10121,
     name: 'Aerixa Pyros Duo Burner',
     slug: 'aerixa-pyros-duo',
     cat: 'stoves',
@@ -341,7 +341,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-magmus-trio',
+    id: 1013,
     name: 'Aerixa Magmus Trio Burner',
     slug: 'aerixa-magmus-trio',
     cat: 'stoves',
@@ -366,7 +366,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-glasstop-trio',
+    id: 1014,
     name: 'Aerixa Glass Top Trio Burner',
     slug: 'aerixa-glasstop-trio',
     cat: 'stoves',
@@ -391,7 +391,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-glasstop-quad',
+    id: 1015,
     name: 'Aerixa Glass Top Quad Burner',
     slug: 'aerixa-glasstop-quad',
     cat: 'stoves',
@@ -416,7 +416,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-ss-trio',
+    id: 1016,
     name: 'Aerixa Stainless Steel Trio Burner',
     slug: 'aerixa-ss-trio',
     cat: 'stoves',
@@ -441,7 +441,7 @@ export const AERIXA_PRODUCTS = [
     ]
   },
   {
-    id: 'aerixa-ss-quad',
+    id: 1017,
     name: 'Aerixa Stainless Steel Quad Burner',
     slug: 'aerixa-ss-quad',
     cat: 'stoves',

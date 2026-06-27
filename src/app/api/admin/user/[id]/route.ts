@@ -6,7 +6,8 @@ type Ctx = { params: Promise<{ id: string }> }
 
 export const GET = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
   await requireAdmin(request)
-  const { id } = await ctx.params
+  const { id: idStr } = await ctx.params
+  const id = Number(idStr)
 
   const user = await prisma.user.findUnique({
     where: { id },
@@ -29,7 +30,8 @@ export const GET = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
 
 export const PATCH = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
   const admin = await requireAdmin(request)
-  const { id } = await ctx.params
+  const { id: idStr } = await ctx.params
+  const id = Number(idStr)
   const { role, isActive } = await request.json()
 
   // Super admin guard

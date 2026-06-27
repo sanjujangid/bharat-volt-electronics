@@ -3,15 +3,19 @@ import { persist } from 'zustand/middleware'
 
 /* ── Cart ─────────────────────────────────────────────── */
 export interface CartItem {
-  id: string; name: string; slug: string
-  price: number; image: string; quantity: number; category: string
+  id: number; name: string; slug: string;
+  price: number; quantity: number; image: string;
+  maxQty?: number;
+  category?: string;
 }
 
 interface CartStore {
   items: CartItem[]
-  addItem: (item: Omit<CartItem, 'quantity'>) => void
-  removeItem: (id: string) => void
-  updateQuantity: (id: string, qty: number) => void
+  isOpen: boolean
+  setOpen: (open: boolean) => void
+  addItem: (item: Omit<CartItem, 'quantity'> & { quantity?: number }) => void
+  removeItem: (id: number) => void
+  updateQuantity: (id: number, qty: number) => void
   clearCart: () => void
   total: () => number
   count: () => number
@@ -24,16 +28,15 @@ export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
       items: [],
+      isOpen: false,
+      setOpen: (open) => set({ isOpen: open }),
       addItem: (item) => set(s => {
         const exists = s.items.find(i => i.id === item.id)
-        if (exists) return { items: s.items.map(i => i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i) }
-        return { items: [...s.items, { ...item, quantity: 1 }] }
+        if (exists) return { items: s.items.map(i => i.id === item.id ? { ...i, quantity: i.quantity + (item.quantity || 1) } : i) }
+        return { items: [...s.items, { ...item, quantity: item.quantity || 1 }] }
       }),
       removeItem: (id) => set(s => ({ items: s.items.filter(i => i.id !== id) })),
-      updateQuantity: (id, qty) => {
-        if (qty <= 0) { get().removeItem(id); return }
-        set(s => ({ items: s.items.map(i => i.id === id ? { ...i, quantity: qty } : i) }))
-      },
+      updateQuantity: (id, qty) => set(s => ({ items: s.items.map(i => i.id === id ? { ...i, quantity: Math.max(1, qty) } : i) })),
       clearCart: () => set({ items: [] }),
       count: () => get().items.reduce((s, i) => s + i.quantity, 0),
       total: () => get().items.reduce((s, i) => s + i.price * i.quantity, 0),
@@ -46,16 +49,19 @@ export const useCartStore = create<CartStore>()(
 
 /* ── Wishlist ──────────────────────────────────────────── */
 export interface WishlistItem {
-  id: string; name: string; slug: string
-  price: number; image: string; category: string
+  id: number; name: string; slug: string;
+  price: number; image: string;
+  inStock: boolean;
+  category?: string;
 }
 
 interface WishlistStore {
   items: WishlistItem[]
   addItem: (item: WishlistItem) => void
-  removeItem: (id: string) => void
+  removeItem: (id: number) => void
+  clearWishlist: () => void
+  isInWishlist: (id: number) => boolean
   toggle: (item: WishlistItem) => void
-  isInWishlist: (id: string) => boolean
 }
 
 export const useWishlistStore = create<WishlistStore>()(
@@ -67,20 +73,24 @@ export const useWishlistStore = create<WishlistStore>()(
           set(s => ({ items: [...s.items, item] }))
       },
       removeItem: (id) => set(s => ({ items: s.items.filter(i => i.id !== id) })),
-      toggle: (item) => {
-        if (get().isInWishlist(item.id)) get().removeItem(item.id)
-        else get().addItem(item)
-      },
+      clearWishlist: () => set({ items: [] }),
       isInWishlist: (id) => get().items.some(i => i.id === id),
+      toggle: (item) => set(s => {
+        if (s.items.some(i => i.id === item.id)) {
+          return { items: s.items.filter(i => i.id !== item.id) }
+        }
+        return { items: [...s.items, item] }
+      }),
     }),
     { name: 'bv-wishlist' }
   )
 )
 
 /* ── User ─────────────────────────────────────────────── */
-interface User { id: string; name: string; email: string; phone?: string; role?: string }
-interface UserStore { user: User | null; setUser: (u: User | null) => void; logout: () => void }
-export const useUserStore = create<UserStore>(set => ({
+interface User { id: number; name: string; email: string; phone?: string; role?: string }
+interface AuthState {
+  user: User | null; setUser: (u: User | null) => void; logout: () => void }
+export const useUserStore = create<AuthState>(set => ({
   user: null,
   setUser: u => set({ user: u }),
   logout: () => set({ user: null }),

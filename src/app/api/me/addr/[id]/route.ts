@@ -5,7 +5,8 @@ import { ok, withErrorHandler, requireAuth, ApiError } from '@/lib/api'
 type Ctx = { params: Promise<{ id: string }> }
 
 export const PUT = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
-  const { id } = await ctx.params
+  const { id: idStr } = await ctx.params
+  const id = Number(idStr)
   const user = await requireAuth(request)
 
   const address = await prisma.address.findFirst({ where: { id, userId: user.id } })
@@ -29,7 +30,8 @@ export const PUT = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
 })
 
 export const DELETE = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
-  const { id } = await ctx.params
+  const { id: idStr } = await ctx.params
+  const id = Number(idStr)
   const user = await requireAuth(request)
 
   const address = await prisma.address.findFirst({ where: { id, userId: user.id } })

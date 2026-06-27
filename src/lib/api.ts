@@ -33,7 +33,7 @@ const SESSION_DURATION_DAYS = 30
 
 // ── Auth helpers ───────────────────────────────────
 export async function createSession(
-  userId: string,
+  userId: number,
   ipAddress?: string,
   userAgent?: string
 ) {

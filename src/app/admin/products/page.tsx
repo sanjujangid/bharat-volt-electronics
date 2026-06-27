@@ -14,14 +14,14 @@ import {
 } from '../_components/ui'
 
 const MOCK_PRODUCTS = [
-  { id:'1', name:'KENT Supreme Alkaline RO', slug:'kent-supreme-alkaline-ro', category:'Water Purifiers', price:18999, originalPrice:24999, stock:67, sales:567, badge:'Best Seller', isActive:true, featured:true, image:'/images/products/water-purifier.jpg', sku:'KNT-SUP-ALK-001', brand:'KENT' },
-  { id:'2', name:'Faber 60cm Auto-Clean Chimney', slug:'faber-60cm-auto-clean', category:'Kitchen Chimneys', price:15999, originalPrice:19999, stock:45, sales:234, badge:'Top Rated', isActive:true, featured:true, image:'/images/products/chimney.jpg', sku:'FAB-60-AC-001', brand:'Faber' },
-  { id:'3', name:'Luminous 3kW On-Grid Solar', slug:'luminous-3kw-solar', category:'Solar Equipment', price:89999, originalPrice:119999, stock:20, sales:78, badge:'30% Subsidy', isActive:true, featured:true, image:'/images/products/solar-panel.jpg', sku:'LUM-3KW-SOL-001', brand:'Luminous' },
-  { id:'4', name:'ILIV Smart RO+UV+Copper', slug:'iliv-smart-ro-copper', category:'Water Purifiers', price:12999, originalPrice:16999, stock:42, sales:234, badge:'Health Choice', isActive:true, featured:false, image:'/images/products/water-purifier.jpg', sku:'ILV-COP-RO-001', brand:'ILIV' },
-  { id:'5', name:'Smart LED Panel 24W (4-Pack)', slug:'smart-led-panel-24w-4pack', category:'LED Lighting', price:3499, originalPrice:4999, stock:145, sales:389, badge:'Save Energy', isActive:true, featured:true, image:'/images/products/led-light.jpg', sku:'LED-PNL-24W-4', brand:'Syska' },
-  { id:'6', name:'Crompton QuietPro 90cm', slug:'crompton-quietpro-90cm', category:'Kitchen Chimneys', price:21999, originalPrice:28999, stock:28, sales:89, badge:'New Arrival', isActive:true, featured:false, image:'/images/products/chimney.jpg', sku:'CRO-90-QP-001', brand:'Crompton' },
-  { id:'7', name:'Smart Home Automation Kit', slug:'smart-home-automation-kit', category:'Smart Gadgets', price:7999, originalPrice:11999, stock:56, sales:145, badge:'IoT Ready', isActive:true, featured:true, image:'/images/products/smart-gadget.jpg', sku:'SHK-AUT-001', brand:'Bharat Volt' },
-  { id:'8', name:'Havells 5kW Monocrystalline', slug:'havells-5kw-solar', category:'Solar Equipment', price:134999, originalPrice:174999, stock:0, sales:23, badge:'Premium', isActive:false, featured:false, image:'/images/products/solar-panel.jpg', sku:'HVL-5KW-SOL-001', brand:'Havells' },
+  { id: 1, name:'KENT Supreme Alkaline RO', slug:'kent-supreme-alkaline-ro', category:'Water Purifiers', price:18999, originalPrice:24999, stock:67, sales:567, badge:'Best Seller', isActive:true, featured:true, image:'/images/products/water-purifier.jpg', sku:'KNT-SUP-ALK-001', brand:'KENT' },
+  { id: 2, name:'Faber 60cm Auto-Clean Chimney', slug:'faber-60cm-auto-clean', category:'Kitchen Chimneys', price:15999, originalPrice:19999, stock:45, sales:234, badge:'Top Rated', isActive:true, featured:true, image:'/images/products/chimney.jpg', sku:'FAB-60-AC-001', brand:'Faber' },
+  { id: 3, name:'Luminous 3kW On-Grid Solar', slug:'luminous-3kw-solar', category:'Solar Equipment', price:89999, originalPrice:119999, stock:20, sales:78, badge:'30% Subsidy', isActive:true, featured:true, image:'/images/products/solar-panel.jpg', sku:'LUM-3KW-SOL-001', brand:'Luminous' },
+  { id: 4, name:'ILIV Smart RO+UV+Copper', slug:'iliv-smart-ro-copper', category:'Water Purifiers', price:12999, originalPrice:16999, stock:42, sales:234, badge:'Health Choice', isActive:true, featured:false, image:'/images/products/water-purifier.jpg', sku:'ILV-COP-RO-001', brand:'ILIV' },
+  { id: 5, name:'Smart LED Panel 24W (4-Pack)', slug:'smart-led-panel-24w-4pack', category:'LED Lighting', price:3499, originalPrice:4999, stock:145, sales:389, badge:'Save Energy', isActive:true, featured:true, image:'/images/products/led-light.jpg', sku:'LED-PNL-24W-4', brand:'Syska' },
+  { id: 6, name:'Crompton QuietPro 90cm', slug:'crompton-quietpro-90cm', category:'Kitchen Chimneys', price:21999, originalPrice:28999, stock:28, sales:89, badge:'New Arrival', isActive:true, featured:false, image:'/images/products/chimney.jpg', sku:'CRO-90-QP-001', brand:'Crompton' },
+  { id: 7, name:'Smart Home Automation Kit', slug:'smart-home-automation-kit', category:'Smart Gadgets', price:7999, originalPrice:11999, stock:56, sales:145, badge:'IoT Ready', isActive:true, featured:true, image:'/images/products/smart-gadget.jpg', sku:'SHK-AUT-001', brand:'Bharat Volt' },
+  { id: 8, name:'Havells 5kW Monocrystalline', slug:'havells-5kw-solar', category:'Solar Equipment', price:134999, originalPrice:174999, stock:0, sales:23, badge:'Premium', isActive:false, featured:false, image:'/images/products/solar-panel.jpg', sku:'HVL-5KW-SOL-001', brand:'Havells' },
 ]
 
 type Product = typeof MOCK_PRODUCTS[0]
@@ -31,10 +31,10 @@ export default function AdminProductsPage() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
   const [status, setStatus] = useState('')
-  const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [selected, setSelected] = useState<Set<number>>(new Set())
   const [page, setPage] = useState(1)
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table')
-  const [deleting, setDeleting] = useState<string | null>(null)
+  const [deleting, setDeleting] = useState<number | null>(null)
   const [toastMsg, setToastMsg] = useState('')
   const limit = 10
 
@@ -48,7 +48,7 @@ export default function AdminProductsPage() {
   const paginated = filtered.slice((page - 1) * limit, page * limit)
   const pages = Math.ceil(filtered.length / limit)
 
-  const toggleSelect = (id: string) => {
+  const toggleSelect = (id: number) => {
     setSelected(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n })
   }
   const toggleAll = () => {
@@ -71,7 +71,7 @@ export default function AdminProductsPage() {
     toast(`Bulk ${action}: ${ids.length} product(s) updated`)
   }
 
-  const deleteProduct = async (id: string, name: string) => {
+  const deleteProduct = async (id: number, name: string) => {
     if (!confirm(`Delete "${name}"? This action cannot be undone.`)) return
     setDeleting(id)
     await new Promise(r => setTimeout(r, 600))
@@ -80,12 +80,12 @@ export default function AdminProductsPage() {
     toast(`"${name}" deleted`)
   }
 
-  const toggleActive = (id: string) => {
+  const toggleActive = (id: number) => {
     setProducts(prev => prev.map(p => p.id === id ? { ...p, isActive: !p.isActive } : p))
     toast('Product status updated')
   }
 
-  const toggleFeatured = (id: string) => {
+  const toggleFeatured = (id: number) => {
     setProducts(prev => prev.map(p => p.id === id ? { ...p, featured: !p.featured } : p))
     toast('Featured status updated')
   }

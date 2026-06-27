@@ -90,7 +90,7 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
     if (status === 'CANCELLED')       updateData.cancelledAt = new Date()
 
     for (const orderId of orderIds) {
-      await prisma.order.update({ where: { id: orderId }, data: updateData })
+      await prisma.order.update({ where: { id: Number(orderId) }, data: updateData })
       await prisma.orderHistory.create({
         data: { orderId, status, note: note ?? `Bulk status update to ${status}` },
       })
@@ -108,7 +108,7 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
               to: email,
               name: order.shippingName,
               orderNumber: order.orderNumber,
-              orderId: order.id,
+              orderId: order.id.toString(),
               trackingNumber: data.trackingNumber,
               trackingUrl: data.trackingUrl,
               shippingPartner: data.shippingPartner ?? 'Our Delivery Partner',
