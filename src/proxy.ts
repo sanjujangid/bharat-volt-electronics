@@ -14,7 +14,7 @@ const ADMIN_ROUTES = ['/admin']
 // Pages customers should never need (redirect away)
 const DEAD_ROUTES = ['/auth/signup', '/auth/register']
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Security headers on every response
