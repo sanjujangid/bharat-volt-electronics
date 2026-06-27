@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
-  eslint: { ignoreDuringBuilds: true },
+
 
   // ── Performance ──────────────────────────────────
   compress: true,
