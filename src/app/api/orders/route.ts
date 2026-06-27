@@ -96,7 +96,7 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
   if (!shippingPincode)   throw new ApiError(400, 'PIN code is required')
 
   // Get authenticated user if available
-  let userId: string | null = null
+  let userId: number | null = null
   try {
     const user = await requireAuth(request)
     userId = user.id

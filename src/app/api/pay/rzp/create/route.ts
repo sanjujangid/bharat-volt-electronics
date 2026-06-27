@@ -11,13 +11,13 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
   if (!orderId) throw new ApiError(400, 'Order ID is required')
 
   // Get user (optional — guest checkout allowed)
-  let userId: string | null = null
+  let userId: number | null = null
   try {
     const user = await requireAuth(request)
     userId = user.id
   } catch { /* guest */ }
 
-  const order = await prisma.order.findUnique({ where: { id: orderId } })
+  const order = await prisma.order.findUnique({ where: { id: Number(orderId) } })
   if (!order) throw new ApiError(404, 'Order not found')
   if (userId && order.userId !== userId) throw new ApiError(403, 'Access denied')
   if (order.paymentStatus === 'PAID') throw new ApiError(400, 'Order is already paid')
@@ -41,7 +41,7 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
       currency: 'INR',
       receipt: order.orderNumber,
       notes: {
-        orderId: order.id,
+        orderId: order.id.toString(),
         orderNumber: order.orderNumber,
       },
     }),

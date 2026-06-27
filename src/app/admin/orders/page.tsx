@@ -7,14 +7,14 @@ import { cn } from '@/lib/utils'
 import { PageHeader, SearchBar, StatusBadge, Pagination, AdminSelect } from '../_components/ui'
 
 const MOCK_ORDERS = [
-  { id: 'BV-2025-00041', customer: 'Rahul Kumar', email: 'rahul@ex.com', total: 18999, items: 1, status: 'PENDING', payment: 'PENDING', method: 'UPI', date: '2025-04-09 09:32', city: 'Jaipur' },
-  { id: 'BV-2025-00040', customer: 'Priya Mehta', email: 'priya@ex.com', total: 15999, items: 1, status: 'CONFIRMED', payment: 'PAID', method: 'CARD', date: '2025-04-09 08:15', city: 'Mumbai' },
-  { id: 'BV-2025-00039', customer: 'Anil Gupta', email: 'anil@ex.com', total: 89999, items: 1, status: 'PROCESSING', payment: 'PAID', method: 'NET_BANKING', date: '2025-04-08 16:48', city: 'Bengaluru' },
-  { id: 'BV-2025-00038', customer: 'Sunita Rao', email: 'sunita@ex.com', total: 11498, items: 2, status: 'SHIPPED', payment: 'PAID', method: 'UPI', date: '2025-04-08 11:20', city: 'Hyderabad' },
-  { id: 'BV-2025-00037', customer: 'Vikram Singh', email: 'vikram@ex.com', total: 3499, items: 1, status: 'DELIVERED', payment: 'PAID', method: 'COD', date: '2025-04-07 14:05', city: 'Delhi' },
-  { id: 'BV-2025-00036', customer: 'Kavitha Nair', email: 'kavitha@ex.com', total: 12999, items: 1, status: 'CANCELLED', payment: 'FAILED', method: 'CARD', date: '2025-04-07 10:30', city: 'Chennai' },
-  { id: 'BV-2025-00035', customer: 'Rohan Das', email: 'rohan@ex.com', total: 7999, items: 1, status: 'CONFIRMED', payment: 'PAID', method: 'UPI', date: '2025-04-07 09:00', city: 'Kolkata' },
-  { id: 'BV-2025-00034', customer: 'Meera Shah', email: 'meera@ex.com', total: 54999, items: 1, status: 'DELIVERED', payment: 'PAID', method: 'NET_BANKING', date: '2025-04-06 15:22', city: 'Ahmedabad' },
+  { id: 1, orderNumber: 'BV-2025-00041', customer: 'Rahul Kumar', email: 'rahul@ex.com', total: 18999, items: 1, status: 'PENDING', payment: 'PENDING', method: 'UPI', date: '2025-04-09 09:32', city: 'Jaipur' },
+  { id: 2, orderNumber: 'BV-2025-00040', customer: 'Priya Mehta', email: 'priya@ex.com', total: 15999, items: 1, status: 'CONFIRMED', payment: 'PAID', method: 'CARD', date: '2025-04-09 08:15', city: 'Mumbai' },
+  { id: 3, orderNumber: 'BV-2025-00039', customer: 'Anil Gupta', email: 'anil@ex.com', total: 89999, items: 1, status: 'PROCESSING', payment: 'PAID', method: 'NET_BANKING', date: '2025-04-08 16:48', city: 'Bengaluru' },
+  { id: 4, orderNumber: 'BV-2025-00038', customer: 'Sunita Rao', email: 'sunita@ex.com', total: 11498, items: 2, status: 'SHIPPED', payment: 'PAID', method: 'UPI', date: '2025-04-08 11:20', city: 'Hyderabad' },
+  { id: 5, orderNumber: 'BV-2025-00037', customer: 'Vikram Singh', email: 'vikram@ex.com', total: 3499, items: 1, status: 'DELIVERED', payment: 'PAID', method: 'COD', date: '2025-04-07 14:05', city: 'Delhi' },
+  { id: 6, orderNumber: 'BV-2025-00036', customer: 'Kavitha Nair', email: 'kavitha@ex.com', total: 12999, items: 1, status: 'CANCELLED', payment: 'FAILED', method: 'CARD', date: '2025-04-07 10:30', city: 'Chennai' },
+  { id: 7, orderNumber: 'BV-2025-00035', customer: 'Rohan Das', email: 'rohan@ex.com', total: 7999, items: 1, status: 'CONFIRMED', payment: 'PAID', method: 'UPI', date: '2025-04-07 09:00', city: 'Kolkata' },
+  { id: 8, orderNumber: 'BV-2025-00034', customer: 'Meera Shah', email: 'meera@ex.com', total: 54999, items: 1, status: 'DELIVERED', payment: 'PAID', method: 'NET_BANKING', date: '2025-04-06 15:22', city: 'Ahmedabad' },
 ]
 
 type Order = typeof MOCK_ORDERS[0]
@@ -27,22 +27,22 @@ export default function AdminOrdersPage() {
   const [statusFilter, setStatusFilter] = useState('')
   const [paymentFilter, setPaymentFilter] = useState('')
   const [page, setPage] = useState(1)
-  const [selected, setSelected] = useState<Set<string>>(new Set())
-  const [expandedOrder, setExpandedOrder] = useState<string | null>(null)
+  const [selected, setSelected] = useState<Set<number>>(new Set())
+  const [expandedOrder, setExpandedOrder] = useState<number | null>(null)
   const [toastMsg, setToastMsg] = useState('')
   const limit = 10
 
   const toast = (m: string) => { setToastMsg(m); setTimeout(() => setToastMsg(''), 3000) }
 
   const filtered = orders.filter(o =>
-    (!search || o.id.includes(search) || o.customer.toLowerCase().includes(search.toLowerCase()) || o.email.includes(search)) &&
+    (!search || o.orderNumber.includes(search) || o.customer.toLowerCase().includes(search.toLowerCase()) || o.email.includes(search)) &&
     (!statusFilter || o.status === statusFilter) &&
     (!paymentFilter || o.payment === paymentFilter)
   )
   const paginated = filtered.slice((page-1)*limit, page*limit)
   const pages = Math.ceil(filtered.length / limit)
 
-  const updateStatus = (id: string, status: string) => {
+  const updateStatus = (id: number, status: string) => {
     setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o))
     toast(`Order ${id} → ${status}`)
   }
@@ -132,7 +132,7 @@ export default function AdminOrdersPage() {
                     className="bg-[var(--surface)] hover:bg-[var(--surface-container-low)] transition-colors cursor-pointer"
                   >
                     <td className="px-4 py-3">
-                      <div className="font-mono text-xs font-bold text-[var(--fg)]">{order.id}</div>
+                      <div className="font-mono text-xs font-bold text-[var(--fg)]">{order.orderNumber}</div>
                       <div className="text-xs text-[var(--fg-muted)]">{order.items} item{order.items > 1 ? 's' : ''}</div>
                     </td>
                     <td className="px-4 py-3">

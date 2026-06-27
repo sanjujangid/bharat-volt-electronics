@@ -75,7 +75,7 @@ export default function CartPage() {
             {items.map(item => (
               <div key={item.id} className="card-base p-5 flex gap-5">
                 <div className="w-24 h-24 rounded-xl bg-[var(--surface-container-low)] flex items-center justify-center text-3xl shrink-0 select-none">
-                  {catEmoji(item.category)}
+                  {catEmoji(item.category || '')}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="bv-label text-[var(--accent)] mb-0.5">{item.category}</p>

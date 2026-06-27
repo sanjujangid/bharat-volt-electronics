@@ -60,7 +60,7 @@ async function main() {
   const categoryMap = createdCategories.reduce((acc, cat) => {
     acc[cat.slug] = cat.id
     return acc
-  }, {} as Record<string, string>)
+  }, {} as Record<string, number>)
 
   // ── Products ──────────────────────────────────────
   const createdProducts = await Promise.all(
@@ -87,7 +87,7 @@ async function main() {
           metaTitle: `${p.name} | Best Price India`,
           sortOrder: idx + 1,
           salesCount: p.reviews * 3, // Mock sales count based on reviews
-          categoryId: categoryMap[p.cat],
+          categoryId: categoryMap[p.cat] || categoryMap['accessories'] || Object.values(categoryMap)[0],
         }
       })
     )
@@ -109,16 +109,16 @@ async function main() {
     }),
     prisma.user.create({
       data: {
-        name: 'Mukesh Jangir', email: 'vicky@bharatvolt.com',
+        name: 'Mukesh Jangir', email: 'mukesh@bharatvolt.com',
         passwordHash: adminPwd, role: UserRole.ADMIN,
         emailVerified: true, phone: '9800000002',
       }
     }),
     prisma.user.create({
       data: {
-        name: 'Sanjay Jangid', email: 'sanjay@example.com',
+        name: 'Manish Jangir', email: 'manish@example.com',
         passwordHash: userPwd, role: UserRole.CUSTOMER,
-        emailVerified: true, phone: '8796303322',
+        emailVerified: true, phone: '9876543210',
       }
     }),
   ])

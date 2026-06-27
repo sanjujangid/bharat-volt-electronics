@@ -5,7 +5,8 @@ import { ok, withErrorHandler, requireAuth, requireAdmin, ApiError } from '@/lib
 type Ctx = { params: Promise<{ id: string }> }
 
 export const GET = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
-  const { id } = await ctx.params
+  const { id: idStr } = await ctx.params
+  const id = Number(idStr)
   const user = await requireAuth(request)
 
   const where: any = { id }
@@ -32,7 +33,8 @@ export const GET = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
 })
 
 export const PATCH = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
-  const { id } = await ctx.params
+  const { id: idStr } = await ctx.params
+  const id = Number(idStr)
   const body = await request.json()
 
   let isAdmin = false

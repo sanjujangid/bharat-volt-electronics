@@ -4,12 +4,12 @@ import { Eye, UserX, UserCheck, Mail } from 'lucide-react'
 import { PageHeader, SearchBar, StatusBadge, AdminSelect, Pagination, DataTable, Btn, Toast } from '../_components/ui'
 
 const CUSTOMERS = [
-  { id:'1', name:'Rahul Kumar', email:'rahul@example.com', phone:'9876543210', role:'CUSTOMER', orders:2, spent:29997, isActive:true, joined:'Mar 2025', city:'Jaipur' },
-  { id:'2', name:'Priya Mehta', email:'priya@example.com', phone:'9876543211', role:'CUSTOMER', orders:1, spent:15999, isActive:true, joined:'Mar 2025', city:'Mumbai' },
-  { id:'3', name:'Anil Gupta', email:'anil@example.com', phone:'9876543212', role:'CUSTOMER', orders:1, spent:89999, isActive:true, joined:'Apr 2025', city:'Bengaluru' },
-  { id:'4', name:'Sunita Rao', email:'sunita@example.com', phone:'9876543213', role:'CUSTOMER', orders:3, spent:34496, isActive:true, joined:'Feb 2025', city:'Hyderabad' },
-  { id:'5', name:'Vikram Singh', email:'vikram@example.com', phone:'9876543214', role:'CUSTOMER', orders:1, spent:3499, isActive:false, joined:'Jan 2025', city:'Delhi' },
-  { id:'6', name:'Kavitha Nair', email:'kavitha@example.com', phone:'9876543215', role:'CUSTOMER', orders:2, spent:17498, isActive:true, joined:'Apr 2025', city:'Chennai' },
+  { id: 1, name:'Rahul Kumar', email:'rahul@example.com', phone:'9876543210', role:'CUSTOMER', orders:2, spent:29997, isActive:true, joined:'Mar 2025', city:'Jaipur' },
+  { id: 2, name:'Priya Mehta', email:'priya@example.com', phone:'9876543211', role:'CUSTOMER', orders:1, spent:15999, isActive:true, joined:'Mar 2025', city:'Mumbai' },
+  { id: 3, name:'Anil Gupta', email:'anil@example.com', phone:'9876543212', role:'CUSTOMER', orders:1, spent:89999, isActive:true, joined:'Apr 2025', city:'Bengaluru' },
+  { id: 4, name:'Sunita Rao', email:'sunita@example.com', phone:'9876543213', role:'CUSTOMER', orders:3, spent:34496, isActive:true, joined:'Feb 2025', city:'Hyderabad' },
+  { id: 5, name:'Vikram Singh', email:'vikram@example.com', phone:'9876543214', role:'CUSTOMER', orders:1, spent:3499, isActive:false, joined:'Jan 2025', city:'Delhi' },
+  { id: 6, name:'Kavitha Nair', email:'kavitha@example.com', phone:'9876543215', role:'CUSTOMER', orders:2, spent:17498, isActive:true, joined:'Apr 2025', city:'Chennai' },
 ]
 
 export default function CustomersPage() {
@@ -28,7 +28,7 @@ export default function CustomersPage() {
   const paginated = filtered.slice((page-1)*LIMIT, page*LIMIT)
   const pages = Math.ceil(filtered.length / LIMIT)
 
-  const toggleActive = (id: string) => {
+  const toggleActive = (id: number) => {
     setCustomers(prev => prev.map(c => c.id === id ? { ...c, isActive: !c.isActive } : c))
     showToast('Customer status updated')
   }

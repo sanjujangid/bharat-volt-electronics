@@ -15,7 +15,7 @@ datasource db {
 // ── Users & Auth ────────────────────────────────────
 
 model User {
-  id            String    @id @default(cuid())
+  id Int @id @default(autoincrement())
   name          String
   email         String    @unique
   emailVerified Boolean   @default(false)
@@ -48,8 +48,8 @@ enum UserRole {
 }
 
 model Session {
-  id        String   @id @default(cuid())
-  userId    String
+  id Int @id @default(autoincrement())
+  userId    Int
   token     String   @unique
   expiresAt DateTime
   ipAddress String?
@@ -64,8 +64,8 @@ model Session {
 }
 
 model Address {
-  id        String      @id @default(cuid())
-  userId    String
+  id Int @id @default(autoincrement())
+  userId    Int
   label     String      @default("Home") // Home, Work, Other
   name      String
   phone     String
@@ -90,7 +90,7 @@ model Address {
 // ── Catalogue ───────────────────────────────────────
 
 model Category {
-  id          String    @id @default(cuid())
+  id Int @id @default(autoincrement())
   name        String
   slug        String    @unique
   description String?
@@ -111,7 +111,7 @@ model Category {
 }
 
 model Product {
-  id            String   @id @default(cuid())
+  id Int @id @default(autoincrement())
   name          String
   slug          String   @unique
   description   String
@@ -137,7 +137,7 @@ model Product {
   tags          String[]
   metaTitle     String?
   metaDesc      String?
-  categoryId    String
+  categoryId    Int
   sortOrder     Int      @default(0)
   viewCount     Int      @default(0)
   salesCount    Int      @default(0)
@@ -160,10 +160,10 @@ model Product {
 // ── Orders ──────────────────────────────────────────
 
 model Order {
-  id              String        @id @default(cuid())
+  id Int @id @default(autoincrement())
   orderNumber     String        @unique // BV-2025-00001
-  userId          String?
-  addressId       String?
+  userId          Int?
+  addressId       Int?
   guestEmail      String?
   guestPhone      String?
 
@@ -218,9 +218,9 @@ model Order {
 }
 
 model OrderItem {
-  id         String  @id @default(cuid())
-  orderId    String
-  productId  String
+  id Int @id @default(autoincrement())
+  orderId    Int
+  productId  Int
   name       String  // snapshot
   image      String? // snapshot
   quantity   Int
@@ -235,8 +235,8 @@ model OrderItem {
 }
 
 model OrderHistory {
-  id        String      @id @default(cuid())
-  orderId   String
+  id Int @id @default(autoincrement())
+  orderId   Int
   status    OrderStatus
   note      String?
   createdAt DateTime    @default(now())
@@ -279,9 +279,9 @@ enum PaymentMethod {
 // ── Reviews ─────────────────────────────────────────
 
 model Review {
-  id         String        @id @default(cuid())
-  productId  String
-  userId     String
+  id Int @id @default(autoincrement())
+  productId  Int
+  userId     Int
   rating     Int           // 1-5
   title      String?
   body       String        @db.Text
@@ -303,9 +303,9 @@ model Review {
 // ── Wishlist ────────────────────────────────────────
 
 model WishlistItem {
-  id        String   @id @default(cuid())
-  userId    String
-  productId String
+  id Int @id @default(autoincrement())
+  userId    Int
+  productId Int
   createdAt DateTime @default(now())
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -319,7 +319,7 @@ model WishlistItem {
 // ── Coupons ─────────────────────────────────────────
 
 model Coupon {
-  id              String       @id @default(cuid())
+  id Int @id @default(autoincrement())
   code            String       @unique
   description     String?
   type            CouponType
@@ -350,10 +350,10 @@ enum CouponType {
 // ── Newsletter ──────────────────────────────────────
 
 model Newsletter {
-  id          String   @id @default(cuid())
+  id Int @id @default(autoincrement())
   email       String   @unique
   name        String?
-  userId      String?
+  userId      Int?
   isActive    Boolean  @default(true)
   source      String?  // homepage, checkout, footer
   subscribedAt DateTime @default(now())
@@ -381,8 +381,8 @@ model Setting {
 // ── Cart / Fast Billing ─────────────────────────────
 
 model Cart {
-  id        String   @id @default(cuid())
-  userId    String?  // Optional for guest checkout
+  id Int @id @default(autoincrement())
+  userId    Int?  // Optional for guest checkout
   status    CartStatus @default(ACTIVE)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -396,9 +396,9 @@ model Cart {
 }
 
 model CartItem {
-  id        String   @id @default(cuid())
-  cartId    String
-  productId String
+  id Int @id @default(autoincrement())
+  cartId    Int
+  productId Int
   quantity  Int      @default(1)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

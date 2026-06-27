@@ -38,7 +38,7 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
 
   // Update order
   const order = await prisma.order.update({
-    where: { id: orderId },
+    where: { id: Number(orderId) },
     data: {
       paymentStatus: 'PAID',
       paymentId: razorpayPaymentId,
@@ -74,7 +74,7 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
       to: email,
       name: order.shippingName,
       orderNumber: order.orderNumber,
-      orderId: order.id,
+      orderId: order.id.toString(),
       items: order.items.map(i => ({
         name: i.name,
         quantity: i.quantity,

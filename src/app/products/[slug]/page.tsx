@@ -44,7 +44,7 @@ export default function ProductDetailPage() {
   )
 
   const handleCart = () => {
-    addItem({ id: slug, name: product.name, slug, price: product.price, image: '', category: product.cat })
+    addItem({ id: product.id || Math.floor(Math.random() * 1000000), name: product.name, slug, price: product.price, image: '', category: product.cat })
     setCartAdded(true); setTimeout(() => setCartAdded(false), 2500)
   }
 

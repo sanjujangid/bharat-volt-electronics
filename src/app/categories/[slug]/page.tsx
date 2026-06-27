@@ -9,28 +9,28 @@ import { useCartStore, useWishlistStore } from '@/lib/store'
 
 const CAT_DATA: Record<string, { name: string; desc: string; products: any[] }> = {
   chimneys: { name:'Kitchen Chimneys', desc:'Auto-clean technology, powerful suction, whisper-quiet operation', products:[
-    { id:'2', name:'Faber 60cm Auto-Clean',   slug:'faber-60cm-auto-clean',  price:15999, orig:19999, rating:4.7, reviews:1856, discount:20, emoji:'🪭', badge:'Top Rated' },
-    { id:'6', name:'Crompton QuietPro 90cm',  slug:'crompton-quietpro-90cm', price:21999, orig:28999, rating:4.5, reviews:612,  discount:24, emoji:'🪭', badge:'New Arrival' },
-    { id:'10',name:'Faber Latakia 90cm',      slug:'faber-latakia-90cm',     price:25999, orig:32999, rating:4.6, reviews:378,  discount:21, emoji:'🪭', badge:'Gesture' },
+    { id: 2, name:'Faber 60cm Auto-Clean',   slug:'faber-60cm-auto-clean',  price:15999, orig:19999, rating:4.7, reviews:1856, discount:20, emoji:'🪭', badge:'Top Rated' },
+    { id: 6, name:'Crompton QuietPro 90cm',  slug:'crompton-quietpro-90cm', price:21999, orig:28999, rating:4.5, reviews:612,  discount:24, emoji:'🪭', badge:'New Arrival' },
+    { id: 10,name:'Faber Latakia 90cm',      slug:'faber-latakia-90cm',     price:25999, orig:32999, rating:4.6, reviews:378,  discount:21, emoji:'🪭', badge:'Gesture' },
   ]},
   ro: { name:'Water Purifiers', desc:'RO+UV+UF+Alkaline purification with mineral retention', products:[
-    { id:'1', name:'KENT Supreme Alkaline RO', slug:'kent-supreme-alkaline-ro', price:18999, orig:24999, rating:4.8, reviews:2341, discount:24, emoji:'💧', badge:'Best Seller' },
-    { id:'4', name:'ILIV Smart RO+UV+Copper',  slug:'iliv-smart-ro-copper',     price:12999, orig:16999, rating:4.6, reviews:987,  discount:24, emoji:'💧', badge:'Health Choice' },
-    { id:'9', name:'KENT Pearl RO Purifier',   slug:'kent-pearl-ro',            price:8999,  orig:11999, rating:4.2, reviews:1890, discount:25, emoji:'💧', badge:'Value Pick' },
+    { id: 1, name:'KENT Supreme Alkaline RO', slug:'kent-supreme-alkaline-ro', price:18999, orig:24999, rating:4.8, reviews:2341, discount:24, emoji:'💧', badge:'Best Seller' },
+    { id: 4, name:'ILIV Smart RO+UV+Copper',  slug:'iliv-smart-ro-copper',     price:12999, orig:16999, rating:4.6, reviews:987,  discount:24, emoji:'💧', badge:'Health Choice' },
+    { id: 9, name:'KENT Pearl RO Purifier',   slug:'kent-pearl-ro',            price:8999,  orig:11999, rating:4.2, reviews:1890, discount:25, emoji:'💧', badge:'Value Pick' },
   ]},
 //   solar: { name:'Solar Equipment', desc:'Government-subsidised solar solutions with free installation', products:[
-//     { id:'3', name:'Luminous 3kW Solar System',  slug:'luminous-3kw-solar',     price:89999,  orig:119999, rating:4.9, reviews:743, discount:25, emoji:'☀️', badge:'30% Subsidy' },
-//     { id:'8', name:'Havells 5kW Solar System',   slug:'havells-5kw-solar',      price:134999, orig:174999, rating:4.9, reviews:289, discount:23, emoji:'☀️', badge:'Premium' },
-//     { id:'14',name:'Luminous 1kW Solar Starter', slug:'luminous-1kw-solar',     price:54999,  orig:69999,  rating:4.5, reviews:112, discount:21, emoji:'☀️', badge:'Entry Level' },
+//     { id: , name:'Luminous 3kW Solar System',  slug:'luminous-3kw-solar',     price:89999,  orig:119999, rating:4.9, reviews:743, discount:25, emoji:'☀️', badge:'30% Subsidy' },
+//     { id: , name:'Havells 5kW Solar System',   slug:'havells-5kw-solar',      price:134999, orig:174999, rating:4.9, reviews:289, discount:23, emoji:'☀️', badge:'Premium' },
+//     { id: ,name:'Luminous 1kW Solar Starter', slug:'luminous-1kw-solar',     price:54999,  orig:69999,  rating:4.5, reviews:112, discount:21, emoji:'☀️', badge:'Entry Level' },
 //   ]},
   gadgets: { name:'Smart Gadgets', desc:'AI-powered home automation, Alexa and Google Home compatible', products:[
-    { id:'7', name:'Smart Home Automation Kit', slug:'smart-home-kit',        price:7999, orig:11999, rating:4.3, reviews:456, discount:33, emoji:'⚡', badge:'IoT Ready' },
-    { id:'12',name:'Smart Video Doorbell AI',   slug:'smart-video-doorbell', price:4999, orig:7499,  rating:4.4, reviews:567, discount:33, emoji:'⚡', badge:'AI Powered' },
+    { id: 7, name:'Smart Home Automation Kit', slug:'smart-home-kit',        price:7999, orig:11999, rating:4.3, reviews:456, discount:33, emoji:'⚡', badge:'IoT Ready' },
+    { id: 12,name:'Smart Video Doorbell AI',   slug:'smart-video-doorbell', price:4999, orig:7499,  rating:4.4, reviews:567, discount:33, emoji:'⚡', badge:'AI Powered' },
   ]},
   lighting: { name:'LED Lighting', desc:'BEE 5-star rated energy-efficient LED solutions', products:[
-    { id:'5', name:'Smart LED Panel 24W (4-Pack)',    slug:'smart-led-panel-24w',  price:3499, orig:4999, rating:4.4, reviews:1234, discount:30, emoji:'💡', badge:'Save Energy' },
-    { id:'11',name:'Syska LED Strip 5m RGB',          slug:'syska-led-strip-5m',   price:1299, orig:1999, rating:4.1, reviews:2341, discount:35, emoji:'💡', badge:'Party Mode' },
-    { id:'13',name:'Havells Smart LED Bulb (4-Pack)', slug:'havells-smart-bulb',   price:1899, orig:2799, rating:4.3, reviews:892,  discount:32, emoji:'💡', badge:'Smart' },
+    { id: 5, name:'Smart LED Panel 24W (4-Pack)',    slug:'smart-led-panel-24w',  price:3499, orig:4999, rating:4.4, reviews:1234, discount:30, emoji:'💡', badge:'Save Energy' },
+    { id: 11,name:'Syska LED Strip 5m RGB',          slug:'syska-led-strip-5m',   price:1299, orig:1999, rating:4.1, reviews:2341, discount:35, emoji:'💡', badge:'Party Mode' },
+    { id: 13,name:'Havells Smart LED Bulb (4-Pack)', slug:'havells-smart-bulb',   price:1899, orig:2799, rating:4.3, reviews:892,  discount:32, emoji:'💡', badge:'Smart' },
   ]},
 }
 
@@ -89,7 +89,7 @@ export default function CategorySlugPage() {
                 <span className="text-7xl opacity-[0.15] select-none group-hover:scale-110 transition-transform duration-300">{p.emoji}</span>
                 <div className="absolute top-3 left-3 right-3 flex justify-between items-start pointer-events-none">
                   {p.badge && <span className="badge badge-navy">{p.badge}</span>}
-                  <button onClick={e=>{e.preventDefault();toggle({id:p.id,name:p.name,slug:p.slug,price:p.price,image:'',category:data.name})}}
+                  <button onClick={e=>{e.preventDefault();addItem({id:p.id,name:p.name,slug:p.slug,price:p.price,image:'',category:data.name})}}
                     className={cn('w-8 h-8 rounded-lg flex items-center justify-center shadow-sm border pointer-events-auto transition-all',isInWishlist(p.id)?'bg-red-50 border-red-200 text-red-500':'bg-white/90 border-[var(--border)] text-[var(--fg-muted)] opacity-0 group-hover:opacity-100')}>
                     <Heart className={cn('h-3.5 w-3.5',isInWishlist(p.id)&&'fill-current')} />
                   </button>
