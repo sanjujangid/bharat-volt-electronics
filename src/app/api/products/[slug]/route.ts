@@ -1,73 +1,81 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { ok, err, withErrorHandler, requireAdmin, ApiError } from '@/lib/api'
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
-) {
-  try {
-    const { slug } = await params
-    const product = await prisma.product.findUnique({
-      where: { slug },
-      include: { category: true }
-    })
+type Ctx = { params: Promise<{ slug: string }> }
 
-    if (!product) {
-      return NextResponse.json(
-        { error: 'Product not found' },
-        { status: 404 }
-      )
-    }
+export const GET = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
+  const { slug } = await ctx.params
 
-    return NextResponse.json(product)
-  } catch (error) {
-    console.error('Error fetching product:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch product' },
-      { status: 500 }
-    )
-  }
-}
+  const product = await prisma.product.findUnique({
+    where: { slug, isActive: true },
+    include: {
+      category: { select: { id: true, name: true, slug: true } },
+      reviews: {
+        where: { isApproved: true },
+        include: { user: { select: { name: true, avatar: true } } },
+        orderBy: { createdAt: 'desc' },
+        take: 10,
+      },
+    },
+  })
 
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
-) {
-  try {
-    const { slug } = await params
-    const body = await request.json()
-    const product = await prisma.product.update({
-      where: { slug },
-      data: body,
-      include: { category: true }
-    })
+  if (!product) throw new ApiError(404, 'Product not found')
 
-    return NextResponse.json(product)
-  } catch (error) {
-    console.error('Error updating product:', error)
-    return NextResponse.json(
-      { error: 'Failed to update product' },
-      { status: 500 }
-    )
-  }
-}
+  // Increment view count (fire and forget)
+  prisma.product.update({ where: { slug }, data: { viewCount: { increment: 1 } } }).catch(() => {})
 
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
-) {
-  try {
-    const { slug } = await params
-    await prisma.product.delete({
-      where: { slug }
-    })
+  // Compute avg rating
+  const avgRating = product.reviews.length > 0
+    ? product.reviews.reduce((sum, r) => sum + r.rating, 0) / product.reviews.length
+    : 0
 
-    return NextResponse.json({ message: 'Product deleted successfully' })
-  } catch (error) {
-    console.error('Error deleting product:', error)
-    return NextResponse.json(
-      { error: 'Failed to delete product' },
-      { status: 500 }
-    )
-  }
-}
+  return ok({ ...product, avgRating: Math.round(avgRating * 10) / 10 })
+})
+
+export const PUT = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
+  await requireAdmin(request)
+  const { slug } = await ctx.params
+  const body = await request.json()
+
+  const product = await prisma.product.update({
+    where: { slug },
+    data: { ...body, updatedAt: new Date() },
+    include: { category: true },
+  })
+
+  return ok(product)
+})
+
+export const PATCH = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
+  await requireAdmin(request)
+  const { slug } = await ctx.params
+  const { inStock, stockQty, featured, isActive, price, badge } = await request.json()
+
+  const product = await prisma.product.update({
+    where: { slug },
+    data: {
+      ...(inStock !== undefined && { inStock }),
+      ...(stockQty !== undefined && { stockQty }),
+      ...(featured !== undefined && { featured }),
+      ...(isActive !== undefined && { isActive }),
+      ...(price !== undefined && { price }),
+      ...(badge !== undefined && { badge }),
+    },
+  })
+
+  return ok(product)
+})
+
+export const DELETE = withErrorHandler(async (request: NextRequest, ctx: Ctx) => {
+  await requireAdmin(request)
+  const { slug } = await ctx.params
+
+  // Soft delete
+  await prisma.product.update({
+    where: { slug },
+    data: { isActive: false },
+  })
+
+  return ok({ message: 'Product deactivated' })
+})

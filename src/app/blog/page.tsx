@@ -1,280 +1,61 @@
-'use client'
-
-import { useState } from 'react'
+import { Metadata } from 'next'
 import Link from 'next/link'
-import { Search, Calendar, Clock, User, ArrowRight, Tag } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-
+import { ArrowRight, Clock } from 'lucide-react'
+export const metadata: Metadata = { title: 'Blog — Bharat Volt Electronics', description: 'Expert guides, product tips, and buying advice for premium home electronics.' }
+const POSTS = [
+  {slug:'ro-vs-uv', title:'RO vs UV vs UF: Which Water Purifier Do You Really Need?', excerpt:'A detailed comparison of purification technologies to help you choose the right system for your water quality and budget.', cat:'Water Purifiers', read:'8 min', date:'Apr 10, 2025'},
+  // {slug:'solar-subsidy-guide', title:'Complete Guide to PM Surya Ghar Solar Subsidy 2025', excerpt:'Step-by-step guide to claiming your 30% government subsidy on solar panels — eligibility, documents, and timelines.', cat:'Solar', read:'12 min', date:'Mar 22, 2025'},
+  {slug:'chimney-buying-guide', title:'How to Choose the Right Kitchen Chimney for Your Home', excerpt:'Suction power, filter types, auto-clean vs manual — everything you need to know before buying.', cat:'Kitchen', read:'6 min', date:'Mar 15, 2025'},
+  {slug:'smart-home-beginners', title:'Smart Home Automation for Beginners: Where to Start', excerpt:'A practical guide to building your first smart home setup without breaking the bank.', cat:'Smart Gadgets', read:'7 min', date:'Feb 28, 2025'},
+  {slug:'led-buying-guide', title:'LED Lighting Buying Guide: Lumens, Color Temperature & More', excerpt:'Stop guessing at the hardware store. Here\'s exactly what to look for when buying LED lights.', cat:'LED Lighting', read:'5 min', date:'Feb 15, 2025'},
+  {slug:'water-tds-guide', title:'What is TDS in Water and Why Does It Matter?', excerpt:'Understanding Total Dissolved Solids — how to measure, ideal levels, and how RO purifiers help.', cat:'Water Purifiers', read:'5 min', date:'Jan 30, 2025'},
+]
+const CAT_COLORS: Record<string,string> = { 'Water Purifiers':'bg-blue-50 text-blue-700 border-blue-200', 'Solar':'bg-amber-50 text-amber-700 border-amber-200', 'Kitchen':'bg-slate-50 text-slate-700 border-slate-200', 'Smart Gadgets':'bg-violet-50 text-violet-700 border-violet-200', 'LED Lighting':'bg-emerald-50 text-emerald-700 border-emerald-200' }
 export default function BlogPage() {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('all')
-
-  const blogPosts = [
-    {
-      id: 1,
-      title: 'Complete Guide to Choosing the Right Kitchen Chimney',
-      slug: 'guide-kitchen-chimney',
-      excerpt: 'Learn how to select the perfect kitchen chimney for your home with our comprehensive guide covering suction power, filters, and installation.',
-      image: '/api/placeholder/400/250',
-      author: 'Rajesh Kumar',
-      date: '2024-03-15',
-      readTime: '8 min read',
-      category: 'Kitchen Appliances',
-      tags: ['chimney', 'kitchen', 'guide']
-    },
-    {
-      id: 2,
-      title: 'Solar Energy: How to Maximize Government Subsidies in 2024',
-      slug: 'solar-subsidies-2024',
-      excerpt: 'Everything you need to know about solar equipment subsidies, eligibility criteria, and how to apply for maximum benefits.',
-      image: '/api/placeholder/400/250',
-      author: 'Priya Sharma',
-      date: '2024-03-12',
-      readTime: '12 min read',
-      category: 'Solar Energy',
-      tags: ['solar', 'subsidy', 'government']
-    },
-    {
-      id: 3,
-      title: 'Smart Home Gadgets: Top 10 Must-Have Devices for 2024',
-      slug: 'smart-home-gadgets-2024',
-      excerpt: 'Discover the latest smart home gadgets that can transform your living space into a modern, connected home.',
-      image: '/api/placeholder/400/250',
-      author: 'Amit Patel',
-      date: '2024-03-10',
-      readTime: '6 min read',
-      category: 'Smart Technology',
-      tags: ['smart home', 'gadgets', 'automation']
-    },
-    {
-      id: 4,
-      title: 'Water Purifier Maintenance Tips for Long-Lasting Performance',
-      slug: 'water-purifier-maintenance',
-      excerpt: 'Essential maintenance tips to keep your water purifier running efficiently and ensure clean drinking water for your family.',
-      image: '/api/placeholder/400/250',
-      author: 'Neha Gupta',
-      date: '2024-03-08',
-      readTime: '5 min read',
-      category: 'Water Purifiers',
-      tags: ['water purifier', 'maintenance', 'health']
-    },
-    {
-      id: 5,
-      title: 'LED Lighting Solutions: Energy Efficiency Meets Style',
-      slug: 'led-lighting-solutions',
-      excerpt: 'Explore how modern LED lighting can reduce your electricity bills while enhancing your home\'s aesthetic appeal.',
-      image: '/api/placeholder/400/250',
-      author: 'Vikram Singh',
-      date: '2024-03-05',
-      readTime: '7 min read',
-      category: 'Lighting',
-      tags: ['LED', 'lighting', 'energy efficiency']
-    },
-    {
-      id: 6,
-      title: 'The Future of Home Electronics: Trends to Watch in 2024',
-      slug: 'future-home-electronics',
-      excerpt: 'Discover the emerging trends in home electronics that will shape how we live and interact with our devices.',
-      image: '/api/placeholder/400/250',
-      author: 'Anita Desai',
-      date: '2024-03-01',
-      readTime: '10 min read',
-      category: 'Technology',
-      tags: ['future', 'trends', 'electronics']
-    }
-  ]
-
-  const categories = [
-    { id: 'all', name: 'All Posts' },
-    { id: 'kitchen', name: 'Kitchen Appliances' },
-    { id: 'solar', name: 'Solar Energy' },
-    { id: 'smart', name: 'Smart Technology' },
-    { id: 'water', name: 'Water Purifiers' },
-    { id: 'lighting', name: 'Lighting' }
-  ]
-
-  const filteredPosts = blogPosts.filter(post => {
-    const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         post.excerpt.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = selectedCategory === 'all' || 
-                           post.category.toLowerCase().includes(selectedCategory.toLowerCase())
-    return matchesSearch && matchesCategory
-  })
-
   return (
-    <div className="min-h-screen bg-[var(--background)]">
-      {/* Header */}
-      <section className="gradient-primary text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 animate-slide-up">
-            Blog & Resources
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl mx-auto animate-slide-in" style={{ animationDelay: '0.2s' }}>
-            Expert tips, guides, and insights to help you make informed decisions about home electronics
-          </p>
+    <div className="min-h-screen bg-[var(--bg)]">
+      <div className="gradient-hero py-16">
+        <div className="container text-center">
+          <p className="bv-label text-[var(--accent)] mb-3">EXPERT GUIDES</p>
+          <h1 className="bv-h1 text-white mb-3">The Bharat Volt Blog</h1>
+          <p className="text-white/60 text-lg max-w-lg mx-auto">Buying guides, product comparisons, and expert advice to help you make smarter decisions.</p>
         </div>
-      </section>
-
-      <div className="container mx-auto px-4 py-12">
-        {/* Search and Filter */}
-        <div className="glass bg-white/10 backdrop-blur-sm rounded-2xl shadow-luxury p-6 mb-8">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[var(--muted-foreground)] h-5 w-5" />
-              <Input
-                placeholder="Search articles..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 h-11 bg-white/20 border-white/20 text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:bg-white transition-colors rounded-xl"
-              />
+      </div>
+      <div className="container py-12">
+        {/* Featured */}
+        <div className="card-base overflow-hidden mb-10 group hover:shadow-[var(--shadow-lg)] hover:-translate-y-1 transition-all duration-250">
+          <div className="grid lg:grid-cols-2">
+            <div className="aspect-video lg:aspect-auto bg-[var(--surface-container-low)] flex items-center justify-center text-8xl opacity-[0.15]">
+              {POSTS[1].cat==='Water Purifiers'?'💧':POSTS[1].cat==='Kitchen'?'🪭':POSTS[1].cat==='Smart Gadgets'?'⚡':'💡'}
             </div>
-            
-            <div className="flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <Button
-                  key={category.id}
-                  variant={selectedCategory === category.id ? 'default' : 'outline'}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className="h-11 px-6 rounded-xl"
-                >
-                  {category.name}
-                </Button>
-              ))}
+            <div className="p-8 flex flex-col justify-center">
+              <span className={`badge border mb-3 inline-flex ${CAT_COLORS[POSTS[1].cat]}`}>{POSTS[1].cat}</span>
+              <h2 className="bv-h2 text-[var(--fg)] mb-3 group-hover:text-[var(--primary)] transition-colors">{POSTS[1].title}</h2>
+              <p className="text-[var(--fg-muted)] leading-relaxed mb-5">{POSTS[1].excerpt}</p>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5 text-xs text-[var(--fg-subtle)]"><Clock className="h-3.5 w-3.5"/>{POSTS[1].read} read · {POSTS[1].date}</div>
+                <Link href={'/blog/'+POSTS[1].slug} className="text-sm font-semibold text-[var(--accent)] flex items-center gap-1 hover:underline">
+                  Read More <ArrowRight className="h-4 w-4"/>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
-
-        {/* Featured Post */}
-        {filteredPosts.length > 0 && (
-          <div className="mb-16">
-            <Card className="card-premium overflow-hidden animate-slide-in">
-              <div className="md:flex">
-                <div className="md:w-1/2">
-                  <div className="aspect-video bg-gradient-to-br from-[var(--secondary)] to-[var(--muted)] relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--primary)]/20 to-transparent" />
-                    <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900" />
-                  </div>
-                </div>
-                <div className="md:w-1/2 p-8">
-                  <div className="flex items-center space-x-2 mb-4">
-                    <span className="bg-white/20 backdrop-blur-sm text-[var(--primary)] text-xs font-medium px-3 py-1 rounded-full">
-                      Featured
-                    </span>
-                    <span className="text-[var(--muted-foreground)] text-sm">
-                      {filteredPosts[0].category}
-                    </span>
-                  </div>
-                  
-                  <h2 className="text-2xl md:text-3xl font-bold mb-4 text-[var(--foreground)]">
-                    <Link href={`/blog/${filteredPosts[0].slug}`} className="hover:text-[var(--primary)] transition-colors">
-                      {filteredPosts[0].title}
-                    </Link>
-                  </h2>
-                  
-                  <p className="text-[var(--muted-foreground)] mb-6 leading-relaxed">
-                    {filteredPosts[0].excerpt}
-                  </p>
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4 text-[var(--muted-foreground)] text-sm">
-                      <div className="flex items-center space-x-1">
-                        <User className="h-4 w-4" />
-                        <span>{filteredPosts[0].author}</span>
-                      </div>
-                      <div className="flex items-center space-x-1">
-                        <Calendar className="h-4 w-4" />
-                        <span>{new Date(filteredPosts[0].date).toLocaleDateString()}</span>
-                      </div>
-                      <div className="flex items-center space-x-1">
-                        <Clock className="h-4 w-4" />
-                        <span>{filteredPosts[0].readTime}</span>
-                      </div>
-                    </div>
-                    
-                    <Link href={`/blog/${filteredPosts[0].slug}`}>
-                      <Button className="btn-premium">
-                        Read Full Article
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
+        {/* Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {POSTS.filter((_,i)=>i!==1).map(post=>(
+            <Link key={post.slug} href={'/blog/'+post.slug} className="card-base overflow-hidden group hover:shadow-[var(--shadow-md)] hover:-translate-y-1 transition-all duration-250 flex flex-col">
+              <div className="aspect-video bg-[var(--surface-container-low)] flex items-center justify-center text-6xl opacity-[0.15]">
+                {post.cat==='Water Purifiers'?'💧':post.cat==='Kitchen'?'🪭':post.cat==='Smart Gadgets'?'⚡':'💡'}
               </div>
-            </Card>
-          </div>
-        )}
-
-        {/* Blog Posts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredPosts.slice(1).map((post, index) => (
-            <Card key={post.id} className="card-premium hover-lift animate-scale-in" style={{ animationDelay: `${index * 0.1}s` }}>
-              <div className="aspect-video bg-gradient-to-br from-[var(--secondary)] to-[var(--muted)] relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--primary)]/20 to-transparent" />
-                <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900" />
+              <div className="p-5 flex flex-col flex-1">
+                <span className={`badge border mb-3 inline-flex ${CAT_COLORS[post.cat]||'bg-gray-50 text-gray-700 border-gray-200'}`}>{post.cat}</span>
+                <h3 className="font-bold text-base text-[var(--fg)] leading-snug mb-2 group-hover:text-[var(--primary)] transition-colors flex-1" style={{fontFamily:'Manrope,sans-serif',fontWeight:700}}>{post.title}</h3>
+                <p className="text-sm text-[var(--fg-muted)] leading-relaxed mb-4 line-clamp-2">{post.excerpt}</p>
+                <div className="flex items-center gap-1.5 text-xs text-[var(--fg-subtle)]"><Clock className="h-3.5 w-3.5"/>{post.read} read · {post.date}</div>
               </div>
-              
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-2 mb-3">
-                  <span className="bg-white/20 backdrop-blur-sm text-[var(--primary)] text-xs font-medium px-3 py-1 rounded-full">
-                    {post.category}
-                  </span>
-                  <div className="flex items-center space-x-1 text-[var(--muted-foreground)] text-sm">
-                    <Clock className="h-3 w-3" />
-                    <span>{post.readTime}</span>
-                  </div>
-                </div>
-                
-                <h3 className="font-semibold text-lg mb-2 line-clamp-2 group-hover:text-[var(--primary)] transition-colors text-[var(--foreground)]">
-                  <Link href={`/blog/${post.slug}`}>
-                    {post.title}
-                  </Link>
-                </h3>
-                
-                <p className="text-[var(--muted-foreground)] mb-4 line-clamp-2">
-                  {post.excerpt}
-                </p>
-                
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2 text-[var(--muted-foreground)] text-sm">
-                    <User className="h-3 w-3" />
-                    <span>{post.author}</span>
-                  </div>
-                  <Link href={`/blog/${post.slug}`}>
-                    <Button variant="ghost" size="sm" className="hover:bg-[var(--secondary)]">
-                      Read More
-                      <ArrowRight className="h-3 w-3 ml-1" />
-                    </Button>
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
+            </Link>
           ))}
-        </div>
-
-        {/* Newsletter Signup */}
-        <div className="mt-16">
-          <Card className="gradient-primary text-white overflow-hidden">
-            <CardContent className="p-8 md:p-12 text-center">
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-                Stay Updated
-              </h2>
-              <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
-                Get the latest articles, tips, and exclusive offers delivered straight to your inbox
-              </p>
-              <div className="max-w-md mx-auto flex gap-4">
-                <Input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="bg-white/20 backdrop-blur-sm border-white/30 text-white placeholder-white/70 focus:bg-white/30 h-12 rounded-xl"
-                />
-                <Button className="bg-white text-[var(--foreground)] hover:bg-gray-100 h-12 px-8">
-                  Subscribe
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </div>

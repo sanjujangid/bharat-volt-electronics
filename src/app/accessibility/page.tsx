@@ -1,38 +1,38 @@
 export default function Accessibility() {
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] py-12">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] py-12">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-display font-bold mb-4 text-[var(--foreground)]">
+            <h1 className="text-4xl font-display font-bold mb-4 text-[var(--fg)]">
               Accessibility Statement
             </h1>
-            <p className="text-lg text-[var(--muted-foreground)]">
+            <p className="text-lg text-[var(--fg-muted)]">
               EVER GREEN Tech is committed to making our website accessible to everyone
             </p>
           </div>
 
           <div className="space-y-8">
             <div className="card-premium p-8">
-              <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">
+              <h2 className="text-2xl font-semibold mb-4 text-[var(--fg)]">
                 Our Commitment
               </h2>
-              <p className="text-[var(--muted-foreground)] leading-relaxed mb-4">
+              <p className="text-[var(--fg-muted)] leading-relaxed mb-4">
                 At EVER GREEN Tech, we are committed to ensuring digital accessibility for people with disabilities. 
                 We are continually improving the user experience for everyone and applying the relevant accessibility 
                 standards to ensure we provide equal access to all our users.
               </p>
-              <p className="text-[var(--muted-foreground)] leading-relaxed">
+              <p className="text-[var(--fg-muted)] leading-relaxed">
                 Our website follows the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA standards and 
                 strives to provide an inclusive shopping experience for all customers.
               </p>
             </div>
 
             <div className="card-premium p-8">
-              <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">
+              <h2 className="text-2xl font-semibold mb-4 text-[var(--fg)]">
                 Accessibility Features
               </h2>
-              <ul className="space-y-3 text-[var(--muted-foreground)]">
+              <ul className="space-y-3 text-[var(--fg-muted)]">
                 <li className="flex items-start">
                   <span className="text-[var(--primary)] mr-3">✓</span>
                   <span>High contrast color schemes with customizable themes</span>
@@ -61,22 +61,22 @@ export default function Accessibility() {
             </div>
 
             <div className="card-premium p-8">
-              <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">
+              <h2 className="text-2xl font-semibold mb-4 text-[var(--fg)]">
                 Theme Accessibility
               </h2>
-              <p className="text-[var(--muted-foreground)] leading-relaxed mb-4">
+              <p className="text-[var(--fg-muted)] leading-relaxed mb-4">
                 Our website offers multiple theme options designed with accessibility in mind:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-[var(--secondary)] p-4 rounded-lg">
-                  <h3 className="font-semibold text-[var(--foreground)] mb-2">Dark Themes</h3>
-                  <p className="text-sm text-[var(--muted-foreground)]">
+                <div className="bg-[var(--surface-container)] p-4 rounded-lg">
+                  <h3 className="font-semibold text-[var(--fg)] mb-2">Dark Themes</h3>
+                  <p className="text-sm text-[var(--fg-muted)]">
                     Reduced eye strain for users with light sensitivity and better contrast ratios
                   </p>
                 </div>
-                <div className="bg-[var(--secondary)] p-4 rounded-lg">
-                  <h3 className="font-semibold text-[var(--foreground)] mb-2">Light Themes</h3>
-                  <p className="text-sm text-[var(--muted-foreground)]">
+                <div className="bg-[var(--surface-container)] p-4 rounded-lg">
+                  <h3 className="font-semibold text-[var(--fg)] mb-2">Light Themes</h3>
+                  <p className="text-sm text-[var(--fg-muted)]">
                     High contrast options for users with low vision or reading difficulties
                   </p>
                 </div>
@@ -84,13 +84,13 @@ export default function Accessibility() {
             </div>
 
             <div className="card-premium p-8">
-              <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">
+              <h2 className="text-2xl font-semibold mb-4 text-[var(--fg)]">
                 Assistive Technology Support
               </h2>
-              <p className="text-[var(--muted-foreground)] leading-relaxed mb-4">
+              <p className="text-[var(--fg-muted)] leading-relaxed mb-4">
                 Our website is designed to work with a wide range of assistive technologies:
               </p>
-              <ul className="space-y-2 text-[var(--muted-foreground)]">
+              <ul className="space-y-2 text-[var(--fg-muted)]">
                 <li>• Screen readers (NVDA, JAWS, VoiceOver, TalkBack)</li>
                 <li>• Screen magnifiers</li>
                 <li>• Voice recognition software</li>
@@ -100,26 +100,26 @@ export default function Accessibility() {
             </div>
 
             <div className="card-premium p-8">
-              <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">
+              <h2 className="text-2xl font-semibold mb-4 text-[var(--fg)]">
                 Feedback and Support
               </h2>
-              <p className="text-[var(--muted-foreground)] leading-relaxed mb-4">
+              <p className="text-[var(--fg-muted)] leading-relaxed mb-4">
                 We welcome feedback on the accessibility of our website. If you encounter any accessibility 
                 barriers or have suggestions for improvement, please contact us:
               </p>
-              <div className="bg-[var(--secondary)] p-4 rounded-lg">
-                <p className="text-[var(--foreground)] font-medium">Email:</p>
+              <div className="bg-[var(--surface-container)] p-4 rounded-lg">
+                <p className="text-[var(--fg)] font-medium">Email:</p>
                 <p className="text-[var(--primary)]">accessibility@evergreen.tech</p>
-                <p className="text-[var(--foreground)] font-medium mt-3">Phone:</p>
+                <p className="text-[var(--fg)] font-medium mt-3">Phone:</p>
                 <p className="text-[var(--primary)]">1800-XXX-XXXX</p>
               </div>
             </div>
 
             <div className="card-premium p-8">
-              <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">
+              <h2 className="text-2xl font-semibold mb-4 text-[var(--fg)]">
                 Ongoing Efforts
               </h2>
-              <p className="text-[var(--muted-foreground)] leading-relaxed">
+              <p className="text-[var(--fg-muted)] leading-relaxed">
                 We are continuously working to improve the accessibility of our website. This includes regular 
                 accessibility audits, user testing with people with disabilities, and staying updated with the 
                 latest accessibility guidelines and best practices.
@@ -128,7 +128,7 @@ export default function Accessibility() {
           </div>
 
           <div className="mt-12 text-center">
-            <p className="text-sm text-[var(--muted-foreground)]">
+            <p className="text-sm text-[var(--fg-muted)]">
               Last updated: {new Date().toLocaleDateString()}
             </p>
           </div>

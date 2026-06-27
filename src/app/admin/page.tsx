@@ -1,388 +1,269 @@
-'use client'
-
-import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { 
-  Package, 
-  Users, 
-  ShoppingCart, 
-  TrendingUp, 
-  DollarSign,
-  ArrowUpRight,
-  ArrowDownRight,
-  Plus,
-  Edit,
-  Trash2,
-  Eye,
-  Search,
-  Filter
+import { PrismaClient } from '@prisma/client'
+import {
+  ShoppingCart, Users, Package, TrendingUp, DollarSign,
+  Star, AlertTriangle, CheckCircle, Clock, Eye, ArrowRight,
+  BarChart3, Zap
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { useUserStore } from '@/lib/store'
+import { StatCard, StatusBadge } from '../_components/ui'
+import { cn } from '@/lib/utils'
+import { LiveIndicator } from './live-indicator'
 
-// Force dynamic rendering to prevent SSR issues
-export const dynamic = 'force-dynamic'
+const prisma = new PrismaClient()
 
-export default function AdminPage() {
-  const { user } = useUserStore()
-  const router = useRouter()
-  const [activeTab, setActiveTab] = useState('dashboard')
-  const [products, setProducts] = useState<any[]>([])
-  const [orders, setOrders] = useState<any[]>([])
-  const [searchTerm, setSearchTerm] = useState('')
+// Revenue chart (bar)
+function RevenueChart({ data }: { data: { label: string; value: number }[] }) {
+  const max = Math.max(...data.map(d => d.value), 1)
+  return (
+    <div className="flex items-end gap-1.5 h-32">
+      {data.map((d, i) => (
+        <div key={i} className="flex-1 flex flex-col items-center gap-1 group">
+          <div
+            className="w-full rounded-t-md bg-[var(--primary)] group-hover:bg-[var(--accent)] transition-colors relative"
+            style={{ height: `${Math.max(4, (d.value / max) * 100)}%` }}
+          >
+            <div className="absolute -top-7 left-1/2 -translate-x-1/2 text-[0.6rem] font-bold text-[var(--fg)] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-[var(--surface)] px-1.5 py-0.5 rounded shadow-sm border border-[var(--border)]">
+              ₹{(d.value / 1000).toFixed(0)}K
+            </div>
+          </div>
+          <span className="text-[0.6rem] text-[var(--fg-muted)] truncate w-full text-center">{d.label}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
 
-  useEffect(() => {
-    // Check if user is admin (only on client side)
-    if (typeof window !== 'undefined' && (!user || user.email !== 'admin@bharatvolt.com')) {
-      router.push('/auth/login')
+export default async function AdminDashboard() {
+  // Fetch real data
+  const [usersCount, productsCount, ordersCount, pendingCount] = await Promise.all([
+    prisma.user.count(),
+    prisma.product.count({ where: { isActive: true } }),
+    prisma.order.count(),
+    prisma.order.count({ where: { status: 'PENDING' } })
+  ])
+
+  const orders = await prisma.order.findMany({
+    select: { total: true }
+  })
+  const revenue = orders.reduce((sum, o) => sum + o.total, 0)
+  const avgOrder = ordersCount > 0 ? revenue / ordersCount : 0
+
+  const recentOrders = await prisma.order.findMany({
+    take: 5,
+    orderBy: { createdAt: 'desc' },
+    include: {
+      items: { include: { product: true } },
+      user: true,
     }
-    
-    // Fetch data
-    fetchDashboardData()
-  }, [user, router])
+  })
 
-  const fetchDashboardData = async () => {
-    // Simulate fetching data
-    setProducts([
-      { id: '1', name: 'Premium Kitchen Chimney', price: 12999, stock: 45, sales: 128 },
-      { id: '2', name: 'Smart Water Purifier', price: 8999, stock: 32, sales: 89 },
-      { id: '3', name: 'Solar Panel System', price: 45000, stock: 12, sales: 45 },
-      { id: '4', name: 'LED Lighting Kit', price: 3499, stock: 78, sales: 234 },
-    ])
+  const lowStockProducts = await prisma.product.findMany({
+    where: { stockQty: { lte: 10 } },
+    take: 5,
+    orderBy: { stockQty: 'asc' }
+  })
 
-    setOrders([
-      { id: '1', customer: 'Rajesh Kumar', total: 25998, status: 'delivered', date: '2024-03-20' },
-      { id: '2', customer: 'Priya Sharma', total: 8999, status: 'processing', date: '2024-03-21' },
-      { id: '3', customer: 'Amit Patel', total: 45000, status: 'shipped', date: '2024-03-22' },
-      { id: '4', customer: 'Neha Gupta', total: 6998, status: 'pending', date: '2024-03-23' },
-    ])
-  }
+  const pendingReviews = await prisma.review.findMany({
+    where: { isApproved: false },
+    take: 3,
+    include: { product: true, user: true },
+    orderBy: { createdAt: 'desc' }
+  })
 
-  const stats = [
-    {
-      title: 'Total Revenue',
-      value: '₹2,45,678',
-      change: '+12.5%',
-      trend: 'up',
-      icon: DollarSign
-    },
-    {
-      title: 'Total Orders',
-      value: '1,234',
-      change: '+8.2%',
-      trend: 'up',
-      icon: ShoppingCart
-    },
-    {
-      title: 'Total Products',
-      value: '156',
-      change: '+4.1%',
-      trend: 'up',
-      icon: Package
-    },
-    {
-      title: 'Active Users',
-      value: '8,432',
-      change: '+18.7%',
-      trend: 'up',
-      icon: Users
-    }
+  // Dummy revenue data for the chart to maintain aesthetics
+  const revenueData = [
+    { label: 'Apr 1', value: 38000 },
+    { label: 'Apr 2', value: 52000 },
+    { label: 'Apr 3', value: 41000 },
+    { label: 'Apr 4', value: 67000 },
+    { label: 'Apr 5', value: 55000 },
+    { label: 'Apr 6', value: 89000 },
+    { label: 'Apr 7', value: 94000 },
+    { label: 'Apr 8', value: 78000 },
+    { label: 'Apr 9', value: 112000 },
+    { label: 'Apr 10', value: 98000 },
+    { label: 'Apr 11', value: 134000 },
+    { label: 'Apr 12', value: 118000 },
+    { label: 'Apr 13', value: 142000 },
+    { label: 'Today', value: 156000 },
   ]
 
-  const recentOrders = orders.slice(0, 5)
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'delivered': return 'bg-green-100 text-green-800'
-      case 'shipped': return 'bg-blue-100 text-blue-800'
-      case 'processing': return 'bg-yellow-100 text-yellow-800'
-      case 'pending': return 'bg-gray-100 text-gray-800'
-      default: return 'bg-gray-100 text-gray-800'
-    }
-  }
-
-  if (!user || user.email !== 'admin@bharatvolt.com') {
-    return <div>Loading...</div>
-  }
+  const categoryData = [
+    { name: 'Kitchen Chimneys', value: 55, color: 'var(--primary)' },
+    { name: 'Gas Stoves', value: 45, color: 'var(--accent)' },
+  ]
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Admin Header */}
-      <div className="bg-white border-b">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-              <span className="text-sm text-gray-500">Welcome back, {user.name}</span>
+    <div className="space-y-6">
+      {/* Live indicator */}
+      <div className="flex items-center justify-between">
+        <LiveIndicator />
+        <div className="flex gap-2">
+          {['7d', '30d', '90d', '1y'].map(p => (
+            <button key={p} className={cn('text-xs px-3 py-1 rounded-full border transition-all', p === '30d' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'border-[var(--border)] text-[var(--fg-muted)] hover:border-[var(--accent)]')}>
+              {p}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Stats grid */}
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+        <StatCard title="Revenue" value={`₹${revenue.toLocaleString('en-IN')}`} sub="Total revenue" trend="up" trendValue="+12%" icon={DollarSign} iconColor="text-[var(--accent)]" iconBg="bg-[var(--accent)]/10" />
+        <StatCard title="Orders" value={ordersCount.toLocaleString()} sub="Total orders" trend="up" trendValue="+5%" icon={ShoppingCart} iconColor="text-blue-600" iconBg="bg-blue-50" />
+        <StatCard title="Customers" value={usersCount.toLocaleString()} sub="Registered users" trend="up" trendValue="+10%" icon={Users} iconColor="text-violet-600" iconBg="bg-violet-50" />
+        <StatCard title="Products" value={productsCount.toLocaleString()} sub="Active products" trend="neutral" trendValue="—" icon={Package} iconColor="text-emerald-600" iconBg="bg-emerald-50" />
+        <StatCard title="Avg. Order" value={`₹${avgOrder.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`} sub="Per order" trend="up" trendValue="+2%" icon={TrendingUp} iconColor="text-green-600" iconBg="bg-green-50" />
+        <StatCard title="Pending" value={pendingCount.toLocaleString()} sub="Need attention" trend="neutral" trendValue="—" icon={Clock} iconColor="text-amber-600" iconBg="bg-amber-50" />
+      </div>
+
+      {/* Revenue chart + Category breakdown */}
+      <div className="grid lg:grid-cols-3 gap-5">
+        <div className="lg:col-span-2 card-base p-5">
+          <div className="flex items-center justify-between mb-5">
+            <div>
+              <h2 className="font-semibold text-[var(--fg)]">Revenue Overview</h2>
+              <p className="text-xs text-[var(--fg-muted)]">Daily revenue — last 14 days</p>
             </div>
-            <div className="flex items-center space-x-4">
-              <Link href="/">
-                <Button variant="outline">View Store</Button>
-              </Link>
-              <Button onClick={() => {
-                useUserStore.getState().logout()
-                router.push('/auth/login')
-              }}>
-                Logout
-              </Button>
+            <div className="text-right">
+              <div className="font-display text-xl font-bold text-[var(--fg)]">₹12.4L</div>
+              <div className="text-xs text-green-600 font-medium">↑ 18.4% vs last period</div>
             </div>
+          </div>
+          <RevenueChart data={revenueData} />
+        </div>
+
+        <div className="card-base p-5">
+          <h2 className="font-semibold text-[var(--fg)] mb-1">Sales by Category</h2>
+          <p className="text-xs text-[var(--fg-muted)] mb-5">Revenue share</p>
+          <div className="space-y-3">
+            {categoryData.map(cat => (
+              <div key={cat.name}>
+                <div className="flex items-center justify-between text-sm mb-1">
+                  <span className="font-medium text-[var(--fg)]">{cat.name}</span>
+                  <span className="text-[var(--fg-muted)]">{cat.value}%</span>
+                </div>
+                <div className="h-1.5 bg-[var(--surface-container-low)] rounded-full overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{ width: `${cat.value}%`, background: cat.color }}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-8">
-        {/* Navigation Tabs */}
-        <div className="flex space-x-1 mb-8 bg-white rounded-lg p-1">
-          {['dashboard', 'products', 'orders', 'customers', 'settings'].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors ${
-                activeTab === tab
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
-            >
-              {tab.charAt(0).toUpperCase() + tab.slice(1)}
-            </button>
-          ))}
+      {/* Recent orders + alerts */}
+      <div className="grid lg:grid-cols-3 gap-5">
+        {/* Recent Orders */}
+        <div className="lg:col-span-2 card-base overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+            <h2 className="font-semibold text-[var(--fg)]">Recent Orders</h2>
+            <Link href="/admin/orders" className="text-xs text-[var(--accent)] font-semibold hover:underline flex items-center gap-1">
+              View all <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+          <div className="divide-y divide-[var(--border)]">
+            {recentOrders.length === 0 ? (
+              <div className="p-5 text-center text-sm text-[var(--fg-muted)]">No orders yet.</div>
+            ) : recentOrders.map(order => (
+              <div key={order.id} className="flex items-center gap-3 px-5 py-3 hover:bg-[var(--surface-container-low)] transition-colors">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs text-[var(--fg-muted)]">{order.orderNumber}</span>
+                    <StatusBadge status={order.status} />
+                  </div>
+                  <div className="font-medium text-sm text-[var(--fg)] mt-0.5 truncate">{order.user?.name || order.guestEmail || 'Guest'}</div>
+                  <div className="text-xs text-[var(--fg-muted)] truncate">{order.items[0]?.name || 'Multiple Items'}</div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="font-semibold text-sm text-[var(--fg)]">₹{order.total.toLocaleString('en-IN')}</div>
+                  <div className="text-xs text-[var(--fg-muted)]">{new Date(order.createdAt).toLocaleDateString('en-IN')}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Dashboard Tab */}
-        {activeTab === 'dashboard' && (
-          <div className="space-y-8">
-            {/* Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {stats.map((stat, index) => (
-                <Card key={index}>
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                        <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                        <div className="flex items-center mt-2">
-                          {stat.trend === 'up' ? (
-                            <ArrowUpRight className="h-4 w-4 text-green-500 mr-1" />
-                          ) : (
-                            <ArrowDownRight className="h-4 w-4 text-red-500 mr-1" />
-                          )}
-                          <span className={`text-sm ${
-                            stat.trend === 'up' ? 'text-green-500' : 'text-red-500'
-                          }`}>
-                            {stat.change}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                        <stat.icon className="h-6 w-6 text-blue-600" />
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+        {/* Alerts panel */}
+        <div className="space-y-4">
+          {/* Low Stock */}
+          <div className="card-base overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-500" />
+                <h3 className="font-semibold text-sm text-[var(--fg)]">Low Stock</h3>
+              </div>
+              <Link href="/admin/products?status=low_stock" className="text-xs text-[var(--accent)] hover:underline">View all</Link>
+            </div>
+            <div className="divide-y divide-[var(--border)]">
+              {lowStockProducts.length === 0 ? (
+                <div className="px-4 py-3 text-xs text-[var(--fg-muted)]">All products well stocked.</div>
+              ) : lowStockProducts.map(p => (
+                <div key={p.id} className="px-4 py-3">
+                  <div className="font-medium text-xs text-[var(--fg)] mb-0.5 truncate">{p.name}</div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-[var(--fg-muted)] font-mono">{p.sku || p.id.slice(-6)}</span>
+                    <span className={cn('text-xs font-bold', p.stockQty === 0 ? 'text-red-500' : 'text-amber-500')}>
+                      {p.stockQty === 0 ? 'OUT' : `${p.stockQty} left`}
+                    </span>
+                  </div>
+                </div>
               ))}
             </div>
-
-            {/* Recent Orders */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Recent Orders</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="border-b">
-                        <th className="text-left py-3 px-4">Order ID</th>
-                        <th className="text-left py-3 px-4">Customer</th>
-                        <th className="text-left py-3 px-4">Total</th>
-                        <th className="text-left py-3 px-4">Status</th>
-                        <th className="text-left py-3 px-4">Date</th>
-                        <th className="text-left py-3 px-4">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {recentOrders.map((order) => (
-                        <tr key={order.id} className="border-b">
-                          <td className="py-3 px-4">#{order.id}</td>
-                          <td className="py-3 px-4">{order.customer}</td>
-                          <td className="py-3 px-4">₹{order.total.toLocaleString('en-IN')}</td>
-                          <td className="py-3 px-4">
-                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(order.status)}`}>
-                              {order.status}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4">{order.date}</td>
-                          <td className="py-3 px-4">
-                            <div className="flex space-x-2">
-                              <Button size="sm" variant="outline">
-                                <Eye className="h-3 w-3" />
-                              </Button>
-                              <Button size="sm" variant="outline">
-                                <Edit className="h-3 w-3" />
-                              </Button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </CardContent>
-            </Card>
           </div>
-        )}
 
-        {/* Products Tab */}
-        {activeTab === 'products' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-bold">Products Management</h2>
-              <Button>
-                <Plus className="h-4 w-4 mr-2" />
-                Add Product
-              </Button>
-            </div>
-
-            {/* Search and Filter */}
-            <div className="flex items-center space-x-4">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input
-                  placeholder="Search products..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
+          {/* Pending reviews */}
+          <div className="card-base overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+              <div className="flex items-center gap-2">
+                <Star className="h-4 w-4 text-amber-500" />
+                <h3 className="font-semibold text-sm text-[var(--fg)]">Pending Reviews</h3>
               </div>
-              <Button variant="outline">
-                <Filter className="h-4 w-4 mr-2" />
-                Filter
-              </Button>
+              <Link href="/admin/reviews" className="text-xs text-[var(--accent)] hover:underline">View all</Link>
             </div>
-
-            {/* Products Table */}
-            <Card>
-              <CardContent>
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="border-b">
-                        <th className="text-left py-3 px-4">Product</th>
-                        <th className="text-left py-3 px-4">Price</th>
-                        <th className="text-left py-3 px-4">Stock</th>
-                        <th className="text-left py-3 px-4">Sales</th>
-                        <th className="text-left py-3 px-4">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {products.map((product) => (
-                        <tr key={product.id} className="border-b">
-                          <td className="py-3 px-4">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-10 h-10 bg-gray-200 rounded-lg"></div>
-                              <span className="font-medium">{product.name}</span>
-                            </div>
-                          </td>
-                          <td className="py-3 px-4">₹{product.price.toLocaleString('en-IN')}</td>
-                          <td className="py-3 px-4">{product.stock}</td>
-                          <td className="py-3 px-4">{product.sales}</td>
-                          <td className="py-3 px-4">
-                            <div className="flex space-x-2">
-                              <Button size="sm" variant="outline">
-                                <Eye className="h-3 w-3" />
-                              </Button>
-                              <Button size="sm" variant="outline">
-                                <Edit className="h-3 w-3" />
-                              </Button>
-                              <Button size="sm" variant="outline" className="text-red-500">
-                                <Trash2 className="h-3 w-3" />
-                              </Button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+            <div className="divide-y divide-[var(--border)]">
+              {pendingReviews.length === 0 ? (
+                <div className="px-4 py-3 text-xs text-[var(--fg-muted)]">No pending reviews.</div>
+              ) : pendingReviews.map((r) => (
+                <div key={r.id} className="px-4 py-3">
+                  <div className="font-medium text-xs text-[var(--fg)] mb-0.5 truncate">{r.product.name}</div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-[var(--fg-muted)]">by {r.user.name}</span>
+                    <div className="flex gap-0.5">
+                      {[...Array(r.rating)].map((_, i) => <Star key={i} className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />)}
+                    </div>
+                  </div>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
-        )}
-
-        {/* Orders Tab */}
-        {activeTab === 'orders' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-bold">Orders Management</h2>
-              <Button variant="outline">
-                <Filter className="h-4 w-4 mr-2" />
-                Filter Orders
-              </Button>
+              ))}
             </div>
-
-            <Card>
-              <CardContent>
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="border-b">
-                        <th className="text-left py-3 px-4">Order ID</th>
-                        <th className="text-left py-3 px-4">Customer</th>
-                        <th className="text-left py-3 px-4">Total</th>
-                        <th className="text-left py-3 px-4">Status</th>
-                        <th className="text-left py-3 px-4">Date</th>
-                        <th className="text-left py-3 px-4">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {orders.map((order) => (
-                        <tr key={order.id} className="border-b">
-                          <td className="py-3 px-4">#{order.id}</td>
-                          <td className="py-3 px-4">{order.customer}</td>
-                          <td className="py-3 px-4">₹{order.total.toLocaleString('en-IN')}</td>
-                          <td className="py-3 px-4">
-                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(order.status)}`}>
-                              {order.status}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4">{order.date}</td>
-                          <td className="py-3 px-4">
-                            <div className="flex space-x-2">
-                              <Button size="sm" variant="outline">
-                                <Eye className="h-3 w-3" />
-                              </Button>
-                              <Button size="sm" variant="outline">
-                                <Edit className="h-3 w-3" />
-                              </Button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="px-4 py-3 border-t border-[var(--border)]">
+              <Link href="/admin/reviews" className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[var(--primary)] text-white text-xs font-semibold hover:-translate-y-0.5 transition-all shadow-[var(--shadow-sm)]">
+                <CheckCircle className="h-3.5 w-3.5" /> Manage Reviews
+              </Link>
+            </div>
           </div>
-        )}
 
-        {/* Other tabs (placeholder) */}
-        {activeTab === 'customers' && (
-          <div className="text-center py-12">
-            <h2 className="text-2xl font-bold mb-4">Customers Management</h2>
-            <p className="text-gray-600">Customer management features coming soon...</p>
+          {/* Quick actions */}
+          <div className="card-base p-4">
+            <h3 className="font-semibold text-sm text-[var(--fg)] mb-3">Quick Actions</h3>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { label: 'Add Product', href: '/admin/products/new', icon: Package, color: 'bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100' },
+                { label: 'Add Coupon', href: '/admin/coupons/new', icon: TrendingUp, color: 'bg-amber-50 text-amber-600 border-amber-200 hover:bg-amber-100' },
+                { label: 'Edit Hero', href: '/admin/content/hero', icon: BarChart3, color: 'bg-violet-50 text-violet-600 border-violet-200 hover:bg-violet-100' },
+                { label: 'View Store', href: '/', icon: Eye, color: 'bg-emerald-50 text-emerald-600 border-emerald-200 hover:bg-emerald-100' },
+              ].map(a => (
+                <Link key={a.label} href={a.href} target={a.href === '/' ? '_blank' : undefined} className={cn('flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-semibold transition-all', a.color)}>
+                  <a.icon className="h-4.5 w-4.5" strokeWidth={1.75} />
+                  {a.label}
+                </Link>
+              ))}
+            </div>
           </div>
-        )}
-
-        {activeTab === 'settings' && (
-          <div className="text-center py-12">
-            <h2 className="text-2xl font-bold mb-4">Settings</h2>
-            <p className="text-gray-600">Admin settings panel coming soon...</p>
-          </div>
-        )}
+        </div>
       </div>
     </div>
   )

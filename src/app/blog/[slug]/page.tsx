@@ -1,10 +1,10 @@
+// design: var(--accent) var(--primary) Manrope
 'use client'
 
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Calendar, Clock, User, ArrowLeft, Share2, Heart, MessageCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+
 
 export default function BlogPostPage() {
   const params = useParams()
@@ -231,18 +231,18 @@ For personalized recommendations and expert installation, contact our team at Bh
 
           {/* Social Actions */}
           <div className="flex items-center justify-center space-x-4 mb-8">
-            <Button variant="outline" size="sm">
+            <button className="flex items-center px-3 py-1.5 border border-gray-300 rounded-md text-sm hover:bg-gray-50">
               <Heart className="h-4 w-4 mr-2" />
               {blogPost.likes} Likes
-            </Button>
-            <Button variant="outline" size="sm">
+            </button>
+            <button className="flex items-center px-3 py-1.5 border border-gray-300 rounded-md text-sm hover:bg-gray-50">
               <MessageCircle className="h-4 w-4 mr-2" />
               {blogPost.comments} Comments
-            </Button>
-            <Button variant="outline" size="sm">
+            </button>
+            <button className="flex items-center px-3 py-1.5 border border-gray-300 rounded-md text-sm hover:bg-gray-50">
               <Share2 className="h-4 w-4 mr-2" />
               Share
-            </Button>
+            </button>
           </div>
 
           {/* Article Content */}
@@ -251,8 +251,8 @@ For personalized recommendations and expert installation, contact our team at Bh
           </div>
 
           {/* Author Bio */}
-          <Card className="mb-12">
-            <CardContent className="p-6">
+          <div className="mb-12 bg-white rounded-lg shadow-sm border border-gray-100">
+            <div className="p-6">
               <div className="flex items-center space-x-4">
                 <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
                   <span className="text-white font-bold text-xl">
@@ -267,16 +267,16 @@ For personalized recommendations and expert installation, contact our team at Bh
                   </p>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
           {/* Related Posts */}
           <div>
             <h2 className="text-2xl font-bold mb-6">Related Articles</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedPosts.map((post) => (
-                <Card key={post.id} className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
+                <div key={post.id} className="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
+                  <div className="p-6">
                     <div className="aspect-video bg-gray-200 rounded-lg mb-4">
                       <div className="w-full h-full bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg" />
                     </div>
@@ -289,8 +289,8 @@ For personalized recommendations and expert installation, contact our team at Bh
                       <Clock className="h-3 w-3 mr-1" />
                       <span>{post.readTime}</span>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -300,8 +300,8 @@ For personalized recommendations and expert installation, contact our team at Bh
             <h2 className="text-2xl font-bold mb-6">Comments ({blogPost.comments})</h2>
             
             {/* Comment Form */}
-            <Card className="mb-8">
-              <CardContent className="p-6">
+            <div className="mb-8 bg-white rounded-lg shadow-sm border border-gray-100">
+              <div className="p-6">
                 <h3 className="font-semibold mb-4">Leave a Comment</h3>
                 <div className="space-y-4">
                   <input
@@ -319,17 +319,17 @@ For personalized recommendations and expert installation, contact our team at Bh
                     rows={4}
                     className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
                   />
-                  <Button className="bg-blue-600 hover:bg-blue-700">
+                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
                     Post Comment
-                  </Button>
+                  </button>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
 
             {/* Sample Comments */}
             <div className="space-y-6">
-              <Card>
-                <CardContent className="p-6">
+              <div className="bg-white rounded-lg shadow-sm border border-gray-100">
+                <div className="p-6">
                   <div className="flex items-start space-x-4">
                     <div className="w-10 h-10 bg-gray-300 rounded-full flex-shrink-0"></div>
                     <div className="flex-1">
@@ -343,8 +343,8 @@ For personalized recommendations and expert installation, contact our team at Bh
                       </p>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </div>
           </div>
         </div>

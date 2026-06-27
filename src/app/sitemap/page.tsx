@@ -17,7 +17,7 @@ export default function Sitemap() {
         { name: 'Kitchen Chimneys', url: '/categories/chimneys', priority: '0.8' },
         { name: 'Smart Gadgets', url: '/categories/gadgets', priority: '0.8' },
         { name: 'Water Purifiers', url: '/categories/ro', priority: '0.8' },
-        { name: 'Solar Equipment', url: '/categories/solar', priority: '0.8' },
+        // { name: 'Solar Equipment', url: '/categories/solar', priority: '0.8' },
         { name: 'Lighting Solutions', url: '/categories/lighting', priority: '0.8' },
       ]
     },
@@ -54,14 +54,14 @@ export default function Sitemap() {
   ]
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] py-12">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] py-12">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-display font-bold mb-4 text-[var(--foreground)]">
+            <h1 className="text-4xl font-display font-bold mb-4 text-[var(--fg)]">
               Sitemap
             </h1>
-            <p className="text-lg text-[var(--muted-foreground)]">
+            <p className="text-lg text-[var(--fg-muted)]">
               Navigate through all pages of EVER GREEN Tech website
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function Sitemap() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {siteStructure.map((section, index) => (
               <div key={index} className="card-premium p-6">
-                <h2 className="text-xl font-semibold mb-4 text-[var(--foreground)]">
+                <h2 className="text-xl font-semibold mb-4 text-[var(--fg)]">
                   {section.title}
                 </h2>
                 <ul className="space-y-2">
@@ -80,7 +80,7 @@ export default function Sitemap() {
                         className="text-[var(--primary)] hover:text-[var(--accent)] transition-colors duration-200 flex items-center justify-between"
                       >
                         <span>{link.name}</span>
-                        <span className="text-xs text-[var(--muted-foreground)]">
+                        <span className="text-xs text-[var(--fg-muted)]">
                           {link.priority}
                         </span>
                       </a>
@@ -92,10 +92,10 @@ export default function Sitemap() {
           </div>
 
           <div className="mt-12 text-center">
-            <p className="text-[var(--muted-foreground)]">
+            <p className="text-[var(--fg-muted)]">
               Last updated: {new Date().toLocaleDateString()}
             </p>
-            <p className="text-sm text-[var(--muted-foreground)] mt-2">
+            <p className="text-sm text-[var(--fg-muted)] mt-2">
               This sitemap helps search engines and users navigate our website efficiently.
             </p>
           </div>
