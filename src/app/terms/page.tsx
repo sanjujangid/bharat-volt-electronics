@@ -1,42 +1,31 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
+import { PageHeader, Prose, Section } from '@/components/section'
+import { site } from '@/config/site'
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Bharat Volt Electronics Terms of Service — rules and conditions for using our website and services.',
-}
-
-const sections = [
-  { title: '1. Acceptance of Terms', content: 'By accessing or using the Bharat Volt Electronics website (bharatvolt.com) and related services, you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use our services.' },
-  { title: '2. Use of Services', content: 'You agree to use our services only for lawful purposes. You must not misuse our services by introducing malicious code, attempting unauthorized access, or using the service to transmit spam or harmful content. We reserve the right to suspend accounts that violate these terms.' },
-  { title: '3. Product Information & Pricing', content: 'We make every effort to display accurate product descriptions, images, and pricing. However, we cannot guarantee that all information is error-free. In case of a pricing error, we will contact you before processing your order. We reserve the right to correct errors and cancel orders placed at incorrect prices.' },
-  { title: '4. Orders & Payment', content: 'By placing an order, you warrant that you are at least 18 years of age and legally capable of entering into binding contracts. All orders are subject to availability and acceptance. Payment must be received before dispatch. We accept UPI, cards, net banking, and cash on delivery.' },
-  { title: '5. Shipping & Delivery', content: 'Delivery times are estimates and not guaranteed. We are not responsible for delays caused by force majeure, courier issues, or incorrect addresses. Risk of loss transfers to you upon delivery. Free shipping applies to orders above ₹999 per our current policy.' },
-  { title: '6. Returns & Refunds', content: 'Please refer to our Returns Policy for details on returns, exchanges, and refunds. Certain products may be non-returnable as specified on the product page.' },
-  { title: '7. Intellectual Property', content: 'All content on this website — including text, images, logos, and software — is the property of Bharat Volt Electronics or its licensors. You may not reproduce, distribute, or create derivative works without express written permission.' },
-  { title: '8. Limitation of Liability', content: 'To the maximum extent permitted by law, Bharat Volt Electronics shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of our services or products. Our total liability shall not exceed the amount paid for the specific order in question.' },
-  { title: '9. Governing Law', content: 'These terms are governed by the laws of India, specifically applicable to the state of Rajasthan. Any disputes shall be subject to the exclusive jurisdiction of the courts in Jaipur, Rajasthan.' },
-  { title: '10. Changes to Terms', content: 'We reserve the right to modify these terms at any time. Changes will be posted on this page with an updated effective date. Continued use of our services after changes constitutes acceptance of the revised terms.' },
-]
+export const metadata: Metadata = { title: 'Terms', description: 'Terms for using the Bharat Volt website.' }
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[var(--bg)]">
-      <div className="gradient-hero text-white section-pad-sm">
-        <div className="container text-center">
-          <h1 className="font-display text-display-lg text-white mb-4">Terms of Service</h1>
-          <p className="text-white/70">Last updated: 1 January 2025</p>
-        </div>
-      </div>
-      <div className="container section-pad">
-        <div className="max-w-3xl mx-auto space-y-8">
-          {sections.map(s => (
-            <div key={s.title}>
-              <h2 className="font-display text-xl text-[var(--fg)] mb-3">{s.title}</h2>
-              <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{s.content}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <>
+      <PageHeader title="Terms" lead="Last updated 8 December 2026" />
+      <Section>
+        <Prose>
+          <h2>About this site</h2>
+          <p>
+            This website is run by {site.legalName}, Jaipur, to show our products and services. Nothing is sold or paid for on the site itself; purchases are agreed with us directly on WhatsApp, by phone or at the showroom.
+          </p>
+          <h2>Prices and specifications</h2>
+          <ul>
+            <li>Prices include GST and are shown in Indian rupees against the manufacturer&apos;s MRP.</li>
+            <li>Prices, stock and specifications can change with brand revisions. The price we confirm when you order is the one that applies.</li>
+            <li>Product drawings on this site show the configuration (size, burners, finish) and are not exact photographs.</li>
+          </ul>
+          <h2>Warranty</h2>
+          <p>Products carry the manufacturer warranty shown on each product page and on the warranty card supplied with the product.</p>
+          <h2>Contact</h2>
+          <p>Questions about these terms: {site.email} or {site.phone}.</p>
+        </Prose>
+      </Section>
+    </>
   )
 }

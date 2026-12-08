@@ -1,49 +1,46 @@
 import { cn } from '@/lib/utils'
 
-interface LogoProps {
-  size?: 'xs' | 'sm' | 'md' | 'lg'
-  className?: string
-  showText?: boolean
-  variant?: 'default' | 'light' | 'dark'
-}
-
-const SIZES = {
-  xs: { icon: 26, wrap: 'gap-1.5', name: 'text-sm',  sub: 'text-[0.48rem]' },
-  sm: { icon: 32, wrap: 'gap-2',   name: 'text-base', sub: 'text-[0.52rem]' },
-  md: { icon: 40, wrap: 'gap-2.5', name: 'text-lg',  sub: 'text-[0.58rem]' },
-  lg: { icon: 50, wrap: 'gap-3',   name: 'text-2xl', sub: 'text-[0.65rem]' },
-}
-
-function BoltIcon({ size, color }: { size: number; color: string }) {
+/**
+ * Lightning mark: one bolt in two gold facets, light on the left, deep on the
+ * right, like a brushed metal edge catching light. Colours follow the theme.
+ */
+export function BoltMark({ className }: { className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <circle cx="50" cy="50" r="44" stroke={color} strokeWidth="6.5" fill="none" />
-      <path d="M57 16L33 50H50L43 84L67 50H50L57 16Z"
-        fill='var(--accent)' stroke='var(--accent)' strokeWidth="1" strokeLinejoin="round" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn('size-8 shrink-0', className)}>
+      <defs>
+        <clipPath id="bv-bolt-right">
+          <path d="M19.5 1 32 1 32 32 12.5 31Z" />
+        </clipPath>
+      </defs>
+      <path d="M19.5 1 5 18.2h8.6L12.5 31 27 12.8h-8.6L19.5 1Z" style={{ fill: 'var(--gold-light)' }} />
+      <path
+        d="M19.5 1 5 18.2h8.6L12.5 31 27 12.8h-8.6L19.5 1Z"
+        clipPath="url(#bv-bolt-right)"
+        style={{ fill: 'var(--gold-deep)' }}
+      />
     </svg>
   )
 }
 
-export default function Logo({ size = 'md', className = '', showText = true, variant = 'default' }: LogoProps) {
-  const s = SIZES[size]
-  const iconColor = variant === 'light' ? '#ffffff' : variant === 'dark' ? 'var(--primary)' : 'var(--primary)'
-  const nameColor = variant === 'light' ? 'text-white' : variant === 'dark' ? 'text-[var(--primary)]' : 'text-[var(--fg)]'
-  const subColor  = variant === 'light' ? 'text-white/50' : variant === 'dark' ? 'text-[var(--primary)]/50' : 'text-[var(--fg-muted)]'
-
+export default function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
   return (
-    <div className={cn('flex items-center', s.wrap, className)}>
-      <BoltIcon size={s.icon} color={iconColor} />
-      {showText && (
-        <div className="flex flex-col leading-none select-none">
-          <div className={cn('font-display font-bold tracking-tight', s.name)}>
-            <span className={nameColor} style={{ fontFamily: 'Manrope, sans-serif' }}>BHARAT </span>
-            <span style={{ color: 'var(--accent)', fontFamily: 'Manrope, sans-serif' }}>VOLT</span>
-          </div>
-          <div className={cn('font-body font-bold tracking-[0.22em] uppercase mt-0.5', s.sub, subColor)}>
-            — ELECTRONICS —
-          </div>
-        </div>
-      )}
-    </div>
+    <span className={cn('inline-flex items-center gap-2.5', className)} aria-label="BharatVolt Electronics">
+      <BoltMark />
+      <span className="flex flex-col items-center leading-none" aria-hidden="true">
+        <span className={cn('text-[19px] font-semibold tracking-[-0.01em]', inverted ? 'text-white' : 'text-foreground')}>
+          Bharat<span className="text-gold">Volt</span>
+        </span>
+        <span
+          className={cn(
+            'mt-1 flex items-center gap-1.5 text-[10px] font-medium tracking-[0.18em]',
+            inverted ? 'text-white/55' : 'text-muted-foreground',
+          )}
+        >
+          <span className="h-px w-2.5 bg-current" />
+          ELECTRONICS
+          <span className="h-px w-2.5 bg-current" />
+        </span>
+      </span>
+    </span>
   )
 }
