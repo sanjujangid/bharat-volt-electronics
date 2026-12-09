@@ -19,9 +19,9 @@ An appliance showroom in Jhotwara, Jaipur. RO sale and service is the main work:
 
 ## Logo
 
-Lockup: lightning mark, then **Bharat**Volt as one word ("Volt" in copper, Manrope 600), with "— ELECTRONICS —" centred underneath in small tracked capitals between two short rules.
+Lockup: spark-gap bolt, then **BHARATVOLT** in capitals (Manrope 600, tracking 0.14em, one colour: foreground, or white on dark), with **ELECTRONICS** left-aligned underneath at half the size, Manrope 500, tracking 0.5em, muted. No two-tone wordmark, no rules.
 
-The mark is a single bolt split into two copper facets, light on the left and deep on the right, like brushed metal catching light. It has no container on the site; the favicon (`src/app/icon.svg`) puts it on a near-black rounded square. No glow, outline or gradient beyond the two facets.
+The mark is a bolt cut corner to corner by a hairline spark gap into two copper shards: copper-light above, copper-deep below. Paths live in `src/components/layout/logo.tsx` (`BOLT_UPPER`, `BOLT_LOWER`) and are reused by the favicon (`src/app/icon.svg`, on a near-black rounded square) and the RO fascia. No glow, outline or gradient. Minimum size: mark 16px, full lockup 120px wide. Clear space: the mark's height on every side.
 
 ## Colour
 
@@ -40,7 +40,7 @@ Dark is the default theme; visitors can switch to light with the sun/moon button
 | Dark band, footer | `--ink` | `#08080a` | `#141416` |
 | Hairline | `--border` | text at 8% | text at 9% |
 
-Copper marks the main action (Enquire), the "Volt" in the logo and small signals only. Inside the 3D models materials keep their real colour: brushed steel, black glass, brass burners, blue gas flame, and a copper rim light. No blue in the chrome, no WhatsApp green outside WhatsApp itself.
+Copper marks the main action (Enquire), the logo mark and small signals only. Inside the 3D models materials keep their real colour: brushed steel, black glass, brass burners, blue gas flame, and a copper rim light. No blue in the chrome, no WhatsApp green outside WhatsApp itself.
 
 ## Type
 
@@ -72,4 +72,4 @@ Every product is modelled in 3D from its spec (`src/lib/model-spec.ts` → `src/
 
 Aerixa photos (used with permission) live in `/public/products/<slug>.<ext>` and show on cards and in the product page Photo tab. Aerixa marks appear on Aerixa models only.
 
-**BharatVolt RO machines** carry our own label: the bolt mark and Bharat**Volt** wordmark on a black glass fascia, the model name in tracked capitals underneath (AQUANEER, AQUANEER PRO, AQUANEER COPPER), a live readout and three status dots. Bodies: gloss white, graphite, or graphite with a copper band. The filter stages show through a smoked window. No other RO brand names on the site; service copy says "any brand".
+**BharatVolt RO machines** carry our own label: the spark-gap bolt and BHARATVOLT wordmark on a black glass fascia, the model name in tracked capitals underneath (AQUANEER, AQUANEER PRO, AQUANEER COPPER), a live readout and three status dots. Bodies: gloss white, graphite, or graphite with a copper band. The filter stages show through a smoked window. No other RO brand names on the site; service copy says "any brand".

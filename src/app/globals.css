@@ -157,6 +157,9 @@
   .container-page { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
   @media (min-width: 768px) { .container-page { padding-inline: 32px; } }
   .tabular { font-variant-numeric: tabular-nums; }
+  /* text links that stand alone: a 44px touch area without changing layout */
+  .tap { position: relative; }
+  .tap::after { content: ''; position: absolute; inset: -12px -6px; }
   /* frosted panel over the 3D stage: blur shows the model passing behind it */
   .glass {
     background: color-mix(in oklab, var(--card) 62%, transparent);

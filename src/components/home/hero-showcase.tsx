@@ -28,7 +28,7 @@ export function HeroShowcase() {
   return (
     <div ref={root} className="relative">
       <div className="relative overflow-hidden rounded-2xl border bg-[radial-gradient(110%_80%_at_50%_15%,var(--secondary),var(--background))]">
-        <ProductStage visual={p.visual} image={p.image} label={`3D model of ${p.name}`} scroll={scrollYProgress} className="aspect-[5/4] w-full" />
+        <ProductStage visual={p.visual} image={p.image} label={`3D model of ${p.name}`} scroll={scrollYProgress} className="aspect-[4/5] w-full sm:aspect-[5/4]" />
 
         <div role="tablist" aria-label="Example products" className="glass absolute left-3 top-3 flex gap-1 rounded-xl p-1">
           {PICKS.map((x, k) => (
@@ -38,7 +38,7 @@ export function HeroShowcase() {
               aria-selected={k === i}
               onClick={() => setI(k)}
               className={cn(
-                'h-8 rounded-lg px-3 text-sm transition-colors duration-150',
+                'h-10 rounded-lg px-3 sm:h-8 text-sm transition-colors duration-150',
                 k === i ? 'bg-card text-foreground shadow-xs' : 'text-soft-foreground hover:text-foreground',
               )}
             >

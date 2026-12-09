@@ -25,7 +25,7 @@ export default function HomePage() {
         <div className="container-page grid items-center gap-16 pb-24 pt-14 md:pb-28 md:pt-20 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:py-16">
           <Reveal className="space-y-6">
             <p className="font-mono text-sm text-muted-foreground">Jhotwara, Jaipur · Authorised Aerixa dealer</p>
-            <h1 className="text-[40px] leading-[1.06] tracking-[-0.03em] sm:text-[52px] lg:text-[60px]">
+            <h1 className="text-[34px] leading-[1.08] tracking-[-0.03em] sm:text-[52px] lg:text-[60px]">
               RO purifiers and kitchen appliances, fitted and serviced at home
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
@@ -115,7 +115,7 @@ export default function HomePage() {
         </div>
         <p className="mt-6 text-sm text-soft-foreground">
           Also at the showroom: {showroomRange.join(', ')}.{' '}
-          <EnquireButton variant="link" className="h-auto p-0 text-sm" product="Showroom range">Ask what is in stock</EnquireButton>
+          <EnquireButton variant="link" className="tap h-auto p-0 text-sm" product="Showroom range">Ask what is in stock</EnquireButton>
         </p>
       </Section>
 
@@ -137,7 +137,7 @@ export default function HomePage() {
             ))}
             {services.length % 2 === 1 && (
               <li className="flex items-center bg-card p-5">
-                <EnquireButton variant="link" className="h-auto p-0" product="Home service">Book a visit</EnquireButton>
+                <EnquireButton variant="link" className="tap h-auto p-0" product="Home service">Book a visit</EnquireButton>
               </li>
             )}
           </ul>
@@ -165,7 +165,7 @@ export default function HomePage() {
           <SectionHeader
             className="mb-0 block"
             title="Questions"
-            action={<div className="pt-4"><Link href="/faq" className="text-sm text-primary hover:underline">All questions</Link></div>}
+            action={<div className="pt-4"><Link href="/faq" className="tap text-sm text-primary hover:underline">All questions</Link></div>}
           />
           <FaqList />
         </div>

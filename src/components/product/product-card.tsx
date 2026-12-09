@@ -29,7 +29,7 @@ export function ProductCard({ p }: { p: Product }) {
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="space-y-1">
           <p className="font-mono text-xs text-muted-foreground">{p.brand}</p>
-          <Link href={`/products/${p.slug}`} className="inline-flex items-center gap-1 text-base font-medium hover:text-primary">
+          <Link href={`/products/${p.slug}`} className="tap inline-flex items-center gap-1 text-base font-medium hover:text-primary">
             {p.name}
             <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-primary" strokeWidth={1.5} />
           </Link>

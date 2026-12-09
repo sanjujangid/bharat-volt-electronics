@@ -35,7 +35,7 @@ export default function ServicesPage() {
                   <h2 className="text-lg">{s.title}</h2>
                   <p className="text-soft-foreground">{s.detail}</p>
                 </div>
-                <EnquireButton variant="link" className="h-auto justify-start p-0" product={s.title}>Book this</EnquireButton>
+                <EnquireButton variant="link" className="tap h-auto justify-start p-0" product={s.title}>Book this</EnquireButton>
               </div>
             </Reveal>
           ))}

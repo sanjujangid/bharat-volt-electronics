@@ -95,7 +95,7 @@ function Panel({ p, i, v, move, reduce, active }: { p: Product; i: number; v: Mo
       </dl>
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <EnquireButton product={p.name}>Ask price on WhatsApp</EnquireButton>
-        <Link href={`/products/${p.slug}`} className="text-sm text-soft-foreground hover:text-primary">Details and specs</Link>
+        <Link href={`/products/${p.slug}`} className="tap text-sm text-soft-foreground hover:text-primary">Details and specs</Link>
       </div>
     </motion.article>
   )
