@@ -54,7 +54,7 @@ export default function HomePage() {
             <SectionHeader
               className="mb-0 block"
               title="RO sale and service, our main work"
-              lead="Three Aquaneer purifiers under our own BharatVolt label, and service for whichever RO you already have"
+              lead="Three Aquaneer purifiers under our own BharatVolt label, the Aqua Royal Blue cabinet, and service for whichever RO you already have"
             />
             <ul className="divide-y border-y">
               {roServices.map(s => (

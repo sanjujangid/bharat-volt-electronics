@@ -12,6 +12,7 @@ import { Induction } from './models/induction'
 import { Geyser } from './models/geyser'
 import { AirFryer } from './models/airfryer'
 import { RO } from './models/ro'
+import { Cabinet } from './models/cabinet'
 import { watchContextLoss } from '@/lib/showcase'
 
 /**
@@ -45,6 +46,7 @@ function frame(s: Spec, exploded: boolean) {
     case 'geyser': return { size: [s.width, s.height], elev: 0.1, floor: -s.height / 2 - 0.05 }
     case 'airfryer': return { size: [0.34, 0.36], elev: 0.22, floor: -s.height / 2 - 0.002 }
     case 'ro': return { size: [s.width + 0.02, s.height + 0.02], elev: 0.1, floor: -s.height / 2 - 0.05 }
+    case 'cabinet': return { size: [s.width + 0.02, s.height + 0.02], elev: 0.14, floor: -s.height / 2 - 0.002 }
   }
 }
 
@@ -84,6 +86,7 @@ function Models(p: SceneProps) {
           {s.kind === 'geyser' && <Geyser s={s} m={m} />}
           {s.kind === 'airfryer' && <AirFryer s={s} m={m} />}
           {s.kind === 'ro' && <RO s={s} m={m} />}
+          {s.kind === 'cabinet' && <Cabinet s={s} m={m} />}
         </Enter>
       </Turntable>
       <ContactShadow footprint={s.footprint} y={f.floor} />

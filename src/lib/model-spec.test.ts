@@ -40,6 +40,14 @@ test('cylinder geyser is taller than instant geyser', () => {
   assert.ok(c.kind === 'geyser' && i.kind === 'geyser' && c.height > i.height)
 })
 
+test('cabinet keeps its finish and a footprint matching its size', () => {
+  const s = modelSpec({ kind: 'cabinet', finish: 'blue' })
+  assert.equal(s.kind, 'cabinet')
+  if (s.kind !== 'cabinet') return
+  assert.equal(s.finish, 'blue')
+  assert.deepEqual(s.footprint, [s.width, s.depth])
+})
+
 test('ro has 3 visible stages and keeps model name and body', () => {
   const s = modelSpec({ kind: 'ro', model: 'Aquaneer Pro', body: 'graphite' })
   assert.equal(s.kind, 'ro')

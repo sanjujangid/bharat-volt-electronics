@@ -10,7 +10,7 @@ import { roServices } from '@/content/site-content'
 
 export const metadata: Metadata = {
   title: 'RO water purifiers and RO service',
-  description: 'BharatVolt Aquaneer RO purifiers, and RO installation, filter change, repair and yearly maintenance for every brand in Jaipur.',
+  description: 'BharatVolt Aquaneer and Aqua Royal Blue RO purifiers, and RO installation, filter change, repair and yearly maintenance for every brand in Jaipur.',
 }
 
 const STEPS = [
@@ -30,7 +30,7 @@ export default function ROPage() {
               Clean water at home, and someone to call when it changes
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              We sell our own BharatVolt Aquaneer purifiers and service every RO brand in Jaipur: installation, filter and membrane change, repair and yearly maintenance.
+              We sell our own BharatVolt Aquaneer purifiers and the Aqua Royal Blue cabinet, and service every RO brand in Jaipur: installation, filter and membrane change, repair and yearly maintenance.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="lg" product="RO service">Book an RO service</EnquireButton>
@@ -44,8 +44,8 @@ export default function ROPage() {
       </section>
 
       <Section>
-        <SectionHeader title="The Aquaneer range" lead="Built for the water in Jaipur, fitted and serviced by the shop that sold it" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHeader title="Purifiers we sell" lead="Our own Aquaneer line and the Aqua Royal Blue cabinet, fitted and serviced by the shop that sold them" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {productsIn('ro').map(p => <ProductCard key={p.slug} p={p} />)}
         </div>
       </Section>

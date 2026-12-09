@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import type { Product } from '@/content/products'
-import { ProductVisual } from './product-visual'
+import { ProductStage } from '@/components/three/product-stage'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 
 export function PriceOnEnquiry({ className }: { className?: string }) {
@@ -17,15 +17,24 @@ export function ProductMedia({ p, className, priority }: { p: Product; className
       </div>
     )
   }
-  return <ProductVisual visual={p.visual} label={`Drawing of ${p.name}`} className={className} />
+  return (
+    <div className={`relative aspect-[4/3] w-full overflow-hidden bg-[radial-gradient(110%_90%_at_50%_10%,var(--secondary),var(--card))] ${className ?? ''}`}>
+      <ProductStage visual={p.visual} label={`3D model of ${p.name}`} className="absolute inset-0" />
+    </div>
+  )
 }
 
 export function ProductCard({ p }: { p: Product }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-colors duration-150 hover:border-input">
-      <Link href={`/products/${p.slug}`} className="block" aria-label={p.name}>
+      {/* a 3D model turns on drag, so it is not wrapped in the link */}
+      {p.image ? (
+        <Link href={`/products/${p.slug}`} className="block" aria-label={p.name}>
+          <ProductMedia p={p} />
+        </Link>
+      ) : (
         <ProductMedia p={p} />
-      </Link>
+      )}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="space-y-1">
           <p className="font-mono text-xs text-muted-foreground">{p.brand}</p>
