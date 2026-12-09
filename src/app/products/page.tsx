@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'Products',
-  description: 'Aerixa kitchen chimneys and gas stoves with prices, MRP and full specs. Enquire on WhatsApp for stock and fitting in Jaipur.',
+  description: 'BharatVolt Aquaneer RO purifiers and the full Aerixa range: chimneys, hobs, induction, geysers and air fryer. Ask the price on WhatsApp.',
 }
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
@@ -24,7 +24,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     <>
       <PageHeader
         title="Products"
-        lead="Prices include GST and are shown against MRP. Stock changes daily, so we confirm on WhatsApp."
+        lead="Our own Aquaneer RO purifiers, and the Aerixa range as an authorised dealer. Prices change with stock, so we share them on WhatsApp"
       />
       <Section className="pt-10 md:pt-12">
         <nav aria-label="Filter by category" className="mb-8 flex flex-wrap gap-2">

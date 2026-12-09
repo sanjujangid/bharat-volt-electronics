@@ -4,11 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Bharat Volt',
     short_name: 'Bharat Volt',
-    description: 'Kitchen chimneys and gas stoves with home fitting in Jaipur',
+    description: 'RO purifiers and service, and Aerixa kitchen appliances, fitted at home in Jaipur',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0c0c0e',
-    theme_color: '#0c0c0e',
+    background_color: '#0b0b0d',
+    theme_color: '#0b0b0d',
     icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }],
   }
 }

@@ -6,7 +6,7 @@ import { categories, products } from '@/content/products'
 
 export const metadata: Metadata = {
   title: 'Warranty',
-  description: 'Manufacturer warranty on every Aerixa chimney and gas stove sold by Bharat Volt, and how to make a claim.',
+  description: 'Warranty on Aerixa appliances and BharatVolt RO purifiers sold by Bharat Volt, and how to make a claim.',
 }
 
 export default function WarrantyPage() {
@@ -14,7 +14,7 @@ export default function WarrantyPage() {
     <>
       <PageHeader
         title="Warranty"
-        lead="Every product carries the manufacturer warranty listed below. If something goes wrong, contact us and we register the claim for you."
+        lead="Aerixa products carry the warranty printed on Aerixa's warranty card, and we confirm the term for your model when you buy. If something goes wrong, contact us and we register the claim for you."
       />
       <Section>
         <div className="space-y-12">
@@ -26,7 +26,7 @@ export default function WarrantyPage() {
                   <thead className="text-sm text-soft-foreground">
                     <tr className="border-b">
                       <th className="px-5 py-3 font-medium">Model</th>
-                      <th className="px-5 py-3 font-medium">Warranty</th>
+                      <th className="px-5 py-3 font-medium">Covered by</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -35,7 +35,7 @@ export default function WarrantyPage() {
                         <td className="px-5 py-3">
                           <Link href={`/products/${p.slug}`} className="hover:text-primary">{p.name}</Link>
                         </td>
-                        <td className="px-5 py-3 font-mono text-sm">{p.warranty}</td>
+                        <td className="px-5 py-3 font-mono text-sm">{p.brand === 'Aerixa' ? 'Aerixa warranty card' : 'Bharat Volt'}</td>
                       </tr>
                     ))}
                   </tbody>

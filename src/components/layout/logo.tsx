@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Lightning mark: one bolt in two gold facets, light on the left, deep on the
+ * Lightning mark: one bolt in two copper facets, light on the left, deep on the
  * right, like a brushed metal edge catching light. Colours follow the theme.
  */
 export function BoltMark({ className }: { className?: string }) {
@@ -12,11 +12,11 @@ export function BoltMark({ className }: { className?: string }) {
           <path d="M19.5 1 32 1 32 32 12.5 31Z" />
         </clipPath>
       </defs>
-      <path d="M19.5 1 5 18.2h8.6L12.5 31 27 12.8h-8.6L19.5 1Z" style={{ fill: 'var(--gold-light)' }} />
+      <path d="M19.5 1 5 18.2h8.6L12.5 31 27 12.8h-8.6L19.5 1Z" style={{ fill: 'var(--copper-light)' }} />
       <path
         d="M19.5 1 5 18.2h8.6L12.5 31 27 12.8h-8.6L19.5 1Z"
         clipPath="url(#bv-bolt-right)"
-        style={{ fill: 'var(--gold-deep)' }}
+        style={{ fill: 'var(--copper-deep)' }}
       />
     </svg>
   )
@@ -28,7 +28,7 @@ export default function Logo({ className, inverted = false }: { className?: stri
       <BoltMark />
       <span className="flex flex-col items-center leading-none" aria-hidden="true">
         <span className={cn('text-[19px] font-semibold tracking-[-0.01em]', inverted ? 'text-white' : 'text-foreground')}>
-          Bharat<span className="text-gold">Volt</span>
+          Bharat<span className="text-copper">Volt</span>
         </span>
         <span
           className={cn(

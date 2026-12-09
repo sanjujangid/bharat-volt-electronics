@@ -5,12 +5,12 @@ import { Reveal } from '@/components/motion/reveal'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Bharat Volt is an appliance showroom in Jhotwara, Jaipur, selling Aerixa kitchen chimneys and gas stoves with fitting at home.',
+  description: 'Bharat Volt is an appliance showroom in Jhotwara, Jaipur: BharatVolt RO purifiers and RO service, and an authorised Aerixa dealer.',
 }
 
 const VALUES = [
   { title: 'Advice that fits the kitchen', body: 'We ask about your stove, wall and cooking before suggesting a model, and we will say when a cheaper one is enough.' },
-  { title: 'Prices in the open', body: 'Every listed product shows its price and MRP. What you see here is what we quote, unless the brand revises it.' },
+  { title: 'Straight answers on price', body: "Ask on WhatsApp and we send today's price with GST the same day, with no visit needed to get a quote." },
   { title: 'We stay after the sale', body: 'The same shop that sold the product fits it, services it and helps with warranty claims.' },
 ]
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         title="An appliance shop in Jhotwara"
-        lead="Bharat Volt sells and fits kitchen chimneys and gas stoves for homes in Jaipur, and services the appliances that keep a kitchen running."
+        lead="Bharat Volt sells, fits and services RO purifiers for homes in Jaipur, and is an authorised dealer for Aerixa kitchen appliances."
       />
       <Section>
         <div className="grid gap-10 md:grid-cols-3 md:gap-8">

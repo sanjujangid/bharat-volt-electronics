@@ -6,11 +6,11 @@ import { Section, SectionHeader } from '@/components/section'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/motion/reveal'
 import { EnquireButton } from '@/components/enquiry/enquiry'
-import { Price, ProductCard, ProductMedia } from '@/components/product/product-card'
+import { PriceOnEnquiry, ProductCard } from '@/components/product/product-card'
+import { ProductViewer } from '@/components/product/product-viewer'
 import { categories, getProduct, products } from '@/content/products'
 import { whatsappUrl } from '@/lib/enquiry/enquiry'
 import { site } from '@/config/site'
-import { inr } from '@/lib/format'
 
 export function generateStaticParams() {
   return products.map(p => ({ slug: p.slug }))
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {}
   return {
     title: p.name,
-    description: `${p.summary}. ${inr(p.price)} (MRP ${inr(p.mrp)}). Enquire on WhatsApp for stock and fitting in Jaipur.`,
+    description: `${p.name}: ${p.tagline}. ${p.brand === 'Aerixa' ? 'Authorised Aerixa dealer in Jaipur.' : 'BharatVolt RO, fitted and serviced by our team.'} Ask the price on WhatsApp.`,
   }
 }
 
@@ -31,15 +31,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const category = categories.find(c => c.slug === p.category)!
   const related = products.filter(x => x.category === p.category && x.slug !== p.slug).slice(0, 3)
-  const knowMore = whatsappUrl(site.whatsapp, `Hi Bharat Volt, I would like to know more about the ${p.name} (${inr(p.price)}).`)
+  const knowMore = whatsappUrl(site.whatsapp, `Hi Bharat Volt, I would like to know the price and details of the ${p.name}.`)
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
-    brand: { '@type': 'Brand', name: 'Aerixa' },
+    brand: { '@type': 'Brand', name: p.brand },
+    ...(p.image ? { image: `${site.url}${p.image}` } : {}),
     description: p.description,
-    offers: { '@type': 'Offer', priceCurrency: 'INR', price: p.price, availability: 'https://schema.org/InStoreOnly' },
+    offers: { '@type': 'Offer', availability: 'https://schema.org/InStoreOnly' },
   }
 
   return (
@@ -53,25 +54,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
             <Reveal>
-              <ProductMedia p={p} priority className="rounded-2xl border" />
+              <ProductViewer p={p} />
             </Reveal>
 
             <Reveal delay={0.06} className="space-y-6">
               <div className="space-y-3">
+                <p className="font-mono text-sm text-muted-foreground">{p.brand === 'Aerixa' ? 'Aerixa · authorised dealer' : 'BharatVolt RO'}</p>
                 <h1 className="text-[34px] tracking-[-0.02em] md:text-[42px]">{p.name}</h1>
-                <p className="text-lg text-soft-foreground">{p.summary}</p>
+                <p className="text-lg text-soft-foreground">{p.tagline}</p>
               </div>
-              <Price p={p} size="lg" />
+              <PriceOnEnquiry className="font-mono text-lg" />
               <ul className="space-y-2">
-                {p.highlights.map(h => (
-                  <li key={h} className="flex gap-3 text-[15px]">
+                {p.specs.slice(0, 4).map(h => (
+                  <li key={h.label} className="flex gap-3 text-[15px]">
                     <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                    {h}
+                    <span><span className="text-soft-foreground">{h.label}:</span> {h.value}</span>
                   </li>
                 ))}
               </ul>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <EnquireButton size="lg" product={p.name} className="sm:flex-1" />
+                <EnquireButton size="lg" product={p.name} className="sm:flex-1">Ask price on WhatsApp</EnquireButton>
                 <Button asChild size="lg" variant="outline" className="sm:flex-1">
                   <a href={knowMore} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.5} /> Know more on WhatsApp
@@ -79,7 +81,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </Button>
               </div>
               <p className="text-sm text-muted-foreground">
-                Price includes GST. We confirm stock and today&apos;s price before you pay.
+                We share today&apos;s price and stock on WhatsApp before you pay.
                 {p.category === 'chimneys' && ' Fitting is free inside Jaipur.'}
               </p>
             </Reveal>
@@ -96,7 +98,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div>
             <h2 className="mb-4 text-2xl">Specifications</h2>
             <dl className="overflow-hidden rounded-xl border bg-card">
-              {[{ label: 'Brand', value: 'Aerixa' }, ...p.specs, { label: 'Price', value: inr(p.price) }, { label: 'MRP', value: inr(p.mrp) }].map(s => (
+              {[{ label: 'Brand', value: p.brand }, ...p.specs, { label: 'Price', value: 'On enquiry' }].map(s => (
                 <div key={s.label} className="grid grid-cols-[140px_1fr] gap-4 border-t px-5 py-3 text-[15px] first:border-t-0">
                   <dt className="text-soft-foreground">{s.label}</dt>
                   <dd className="font-mono text-sm tabular">{s.value}</dd>

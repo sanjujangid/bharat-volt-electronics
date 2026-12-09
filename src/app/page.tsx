@@ -1,25 +1,19 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { HeroShowcase } from '@/components/home/hero-showcase'
-import { ProductCard } from '@/components/product/product-card'
+import { ROSpotlight } from '@/components/home/ro-spotlight'
+import { ScrollShowcase } from '@/components/home/scroll-showcase'
 import { Section, SectionHeader } from '@/components/section'
 import { Reveal } from '@/components/motion/reveal'
 import { CtaBand, FaqList, TestimonialGrid, VisitCard } from '@/components/blocks'
-import { categories, getProduct, products, productsIn, showroomRange } from '@/content/products'
-import { services } from '@/content/site-content'
-import { inr } from '@/lib/format'
-
-const FEATURED = {
-  chimneys: ['aerixa-ather-60', 'aerixa-oya-bldc', 'aerixa-vento-bldc'],
-  'gas-stoves': ['aerixa-magmus-trio', 'aerixa-glasstop-quad', 'aerixa-ss-trio'],
-} as const
+import { categories, productsIn, showroomRange } from '@/content/products'
+import { roServices, services } from '@/content/site-content'
 
 const REASONS = [
   { title: 'See it before you buy', body: 'Come to the showroom in Jhotwara to compare sizes and finishes in person, with someone who can explain the difference.' },
-  { title: 'Fitted by our own team', body: 'Our technicians mount the chimney and route the duct to the outside wall. Fitting is free inside Jaipur.' },
+  { title: 'Fitted by our own team', body: 'Our technicians mount the chimney, fit the purifier and route the duct to the outside wall. Chimney fitting is free inside Jaipur.' },
   { title: 'Warranty handled for you', body: 'If something fails within warranty, call us and we register the claim with the brand for you.' },
 ]
 
@@ -28,19 +22,19 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="border-b bg-card">
-        <div className="container-page grid items-center gap-16 pb-24 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+        <div className="container-page grid items-center gap-16 pb-24 pt-14 md:pb-28 md:pt-20 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:py-16">
           <Reveal className="space-y-6">
-            <p className="font-mono text-sm text-muted-foreground">Jhotwara, Jaipur</p>
+            <p className="font-mono text-sm text-muted-foreground">Jhotwara, Jaipur · Authorised Aerixa dealer</p>
             <h1 className="text-[40px] leading-[1.06] tracking-[-0.03em] sm:text-[52px] lg:text-[60px]">
-              Kitchen chimneys and gas stoves, fitted in your home
+              RO purifiers and kitchen appliances, fitted and serviced at home
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              Aerixa hoods from 60 to 90 cm and stoves from 2 to 4 burners. Check prices and specs here, then message us on WhatsApp for stock and a fitting date.
+              Our own BharatVolt Aquaneer purifiers and RO service for every brand, plus Aerixa chimneys, hobs and geysers. Turn any model in 3D here, then ask the price on WhatsApp.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <EnquireButton size="lg" />
+              <EnquireButton size="lg">Ask price on WhatsApp</EnquireButton>
               <Button asChild size="lg" variant="outline">
-                <Link href="/products">See all products</Link>
+                <Link href="/ro">RO sale and service</Link>
               </Button>
             </div>
           </Reveal>
@@ -49,6 +43,36 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* RO sale and service */}
+      <Section>
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <Reveal className="order-2 lg:order-1">
+            <ROSpotlight />
+          </Reveal>
+          <div className="order-1 space-y-8 lg:order-2">
+            <SectionHeader
+              className="mb-0 block"
+              title="RO sale and service, our main work"
+              lead="Three Aquaneer purifiers under our own BharatVolt label, and service for whichever RO you already have"
+            />
+            <ul className="divide-y border-y">
+              {roServices.map(s => (
+                <li key={s.title} className="grid gap-1 py-3 sm:grid-cols-[200px_1fr] sm:gap-6">
+                  <p className="font-medium">{s.title}</p>
+                  <p className="text-sm text-soft-foreground">{s.detail}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3">
+              <EnquireButton product="RO service">Book an RO service</EnquireButton>
+              <Button asChild variant="outline"><Link href="/ro">Aquaneer range <ArrowRight strokeWidth={1.5} /></Link></Button>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <ScrollShowcase />
 
       {/* Why us */}
       <Section>
@@ -64,12 +88,10 @@ export default function HomePage() {
 
       {/* Categories */}
       <Section className="pt-0 md:pt-0">
-        <SectionHeader title="What we sell" lead="Two ranges listed here with prices, and more in the showroom" />
-        <div className="grid gap-4 md:grid-cols-2">
+        <SectionHeader title="What we sell" lead="Our RO line and the full Aerixa range, with more in the showroom" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c, i) => {
-            const list = productsIn(c.slug)
-            const min = Math.min(...list.map(p => p.price))
-            const max = Math.max(...list.map(p => p.price))
+            const count = productsIn(c.slug).length
             return (
               <Reveal key={c.slug} delay={i * 0.05}>
                 <Link
@@ -82,7 +104,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-end justify-between gap-4">
                     <p className="font-mono text-sm text-muted-foreground tabular">
-                      {list.length} models · {inr(min)} to {inr(max)}
+                      {count} {count === 1 ? 'model' : 'models'} · price on enquiry
                     </p>
                     <ArrowRight className="size-5 text-muted-foreground transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-primary" strokeWidth={1.5} />
                   </div>
@@ -95,30 +117,6 @@ export default function HomePage() {
           Also at the showroom: {showroomRange.join(', ')}.{' '}
           <EnquireButton variant="link" className="h-auto p-0 text-sm" product="Showroom range">Ask what is in stock</EnquireButton>
         </p>
-      </Section>
-
-      {/* Featured */}
-      <Section className="border-y bg-card">
-        <Tabs defaultValue="chimneys">
-          <SectionHeader
-            title="Popular models"
-            lead="Prices include GST. We confirm today's price on WhatsApp"
-            action={
-              <TabsList>
-                <TabsTrigger value="chimneys">Chimneys</TabsTrigger>
-                <TabsTrigger value="gas-stoves">Gas stoves</TabsTrigger>
-              </TabsList>
-            }
-          />
-          {(Object.keys(FEATURED) as (keyof typeof FEATURED)[]).map(k => (
-            <TabsContent key={k} value={k} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURED[k].map(s => <ProductCard key={s} p={getProduct(s)!} />)}
-            </TabsContent>
-          ))}
-        </Tabs>
-        <div className="mt-8">
-          <Button asChild variant="outline"><Link href="/products">See all {products.length} models <ArrowRight strokeWidth={1.5} /></Link></Button>
-        </div>
       </Section>
 
       {/* Services */}
@@ -173,7 +171,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <CtaBand title="Tell us your kitchen, we suggest the model" lead="Send the stove size and wall width on WhatsApp. We reply with two or three options and today's prices." />
+      <CtaBand title="Tell us your kitchen or your water, we suggest the model" lead="Send the stove size, wall width or your RO brand on WhatsApp. We reply with two or three options and today's prices." />
     </>
   )
 }
