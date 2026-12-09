@@ -6,12 +6,10 @@ export const site = {
   name: 'Bharat Volt',
   legalName: 'Bharat Volt Electronics',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bharatvolt.com',
-  tagline: 'Kitchen chimneys and gas stoves, chosen with you and fitted at home',
+  tagline: 'RO purifiers and Aerixa kitchen appliances, fitted and serviced at home',
 
-  // TODO: real WhatsApp Business number, digits only with country code
-  whatsapp: '919000000000',
-  // TODO: real shop phone
-  phone: '+91 90000 00000',
+  whatsapp: '919649455856',
+  phone: '+91 96494 55856',
   // TODO: real public email
   email: 'hello@bharatvolt.com',
 

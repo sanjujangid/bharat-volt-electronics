@@ -14,16 +14,16 @@ const plexMono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Bharat Volt, Jaipur: kitchen chimneys and gas stoves with home fitting',
+    default: 'Bharat Volt, Jaipur: RO purifiers and service, Aerixa kitchen appliances',
     template: '%s | Bharat Volt',
   },
   description:
-    'Aerixa kitchen chimneys and gas stoves at Bharat Volt, Jhotwara, Jaipur. See prices and specs, then enquire on WhatsApp for stock and fitting.',
+    'BharatVolt Aquaneer RO purifiers, RO service for every brand, and Aerixa chimneys, hobs and geysers at Bharat Volt, Jhotwara, Jaipur. Ask the price on WhatsApp.',
   openGraph: { type: 'website', locale: 'en_IN', siteName: site.name },
   robots: { index: true, follow: true },
 }
 
-export const viewport: Viewport = { themeColor: '#0c0c0e', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#0b0b0d', width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

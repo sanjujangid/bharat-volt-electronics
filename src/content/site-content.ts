@@ -8,6 +8,15 @@ export const services = [
   { title: 'Site visit before fitting', detail: 'We check the wall, duct path and power point first' },
 ]
 
+/** RO sale and service: our own Aquaneer line, and every other brand serviced */
+export const roServices = [
+  { title: 'Sale and installation', detail: 'Aquaneer or the brand you prefer, fitted with a TDS check of your water' },
+  { title: 'Yearly maintenance plan', detail: 'Scheduled visits with filter changes, so the purifier never runs on worn filters' },
+  { title: 'Filter and membrane change', detail: 'Sediment, carbon, membrane and UV lamp, with the old parts shown to you' },
+  { title: 'Repair', detail: 'Leaks, pump and adapter faults, low flow or a change in taste' },
+  { title: 'Water test at home', detail: 'We measure TDS before suggesting RO, UV or a copper stage' },
+]
+
 /** TODO: sample quotes, replace with real customer words (with permission) before launch */
 export const testimonials = [
   { name: 'Rahul S.', area: 'Vaishali Nagar', product: 'Kitchen chimney', quote: 'They explained the difference between the 60 and 75 cm models and the fitting was done the same day.' },
@@ -21,8 +30,8 @@ export const faqs = [
     a: 'Send an enquiry from any product page or visit the showroom in Jhotwara. We reply on WhatsApp with the current price, stock and a fitting date.',
   },
   {
-    q: 'Are the prices on the site final?',
-    a: 'Prices shown include GST. They can change with brand price revisions, so we confirm the final price on WhatsApp before you buy.',
+    q: 'Why are prices not shown on the site?',
+    a: 'Prices change with brand revisions and stock, so we share the current price on WhatsApp the same day you ask, including GST.',
   },
   {
     q: 'Do you deliver and fit in Jaipur?',
@@ -30,7 +39,7 @@ export const faqs = [
   },
   {
     q: 'How does the warranty work?',
-    a: 'Every product carries the manufacturer warranty shown on its page, from 1 to 5 years depending on the model. If something goes wrong, contact us and we register the claim for you.',
+    a: "Aerixa products carry the warranty on Aerixa's warranty card, and we tell you the term for your model before you buy. If something goes wrong, contact us and we register the claim for you.",
   },
   {
     q: 'What if the product arrives damaged?',
@@ -100,7 +109,7 @@ export const posts: Post[] = [
       {
         heading: 'Warranty',
         body: [
-          'Aerixa covers BLDC motors for 5 years, against 1 to 3 years on standard models. If you plan to keep the chimney a long time, that cover is worth counting into the price.',
+          "Warranty terms differ between motor types and models. Ask us for the term on Aerixa's warranty card for the model you choose before you decide.",
         ],
       },
     ],
