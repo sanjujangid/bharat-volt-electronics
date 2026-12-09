@@ -8,7 +8,7 @@ import { Reveal } from '@/components/motion/reveal'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { PriceOnEnquiry, ProductCard } from '@/components/product/product-card'
 import { ProductViewer } from '@/components/product/product-viewer'
-import { categories, getProduct, products } from '@/content/products'
+import { brandLine, categories, getProduct, products } from '@/content/products'
 import { whatsappUrl } from '@/lib/enquiry/enquiry'
 import { site } from '@/config/site'
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {}
   return {
     title: p.name,
-    description: `${p.name}: ${p.tagline}. ${p.brand === 'Aerixa' ? 'Authorised Aerixa dealer in Jaipur.' : 'BharatVolt RO, fitted and serviced by our team.'} Ask the price on WhatsApp.`,
+    description: `${p.name}: ${p.tagline}. ${brandLine[p.brand].meta} Ask the price on WhatsApp.`,
   }
 }
 
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             <Reveal delay={0.06} className="space-y-6">
               <div className="space-y-3">
-                <p className="font-mono text-sm text-muted-foreground">{p.brand === 'Aerixa' ? 'Aerixa · authorised dealer' : 'BharatVolt RO'}</p>
+                <p className="font-mono text-sm text-muted-foreground">{brandLine[p.brand].eyebrow}</p>
                 <h1 className="text-[34px] tracking-[-0.02em] md:text-[42px]">{p.name}</h1>
                 <p className="text-lg text-soft-foreground">{p.tagline}</p>
               </div>

@@ -15,14 +15,16 @@ export type InductionVisual = { kind: 'induction' }
 export type GeyserVisual = { kind: 'geyser'; form: 'instant' | 'tank' | 'diamond' | 'cylinder' }
 export type AirFryerVisual = { kind: 'airfryer' }
 export type ROVisual = { kind: 'ro'; model: string; body: 'white' | 'graphite' | 'copper' }
-export type Visual = ChimneyVisual | HobVisual | InductionVisual | GeyserVisual | AirFryerVisual | ROVisual
+/** Aqua Royal Blue cabinet RO: gloss cabinet under a clear top that shows the filters */
+export type CabinetVisual = { kind: 'cabinet'; finish: 'white' | 'black' | 'blue' }
+export type Visual = ChimneyVisual | HobVisual | InductionVisual | GeyserVisual | AirFryerVisual | ROVisual | CabinetVisual
 
 export type CategorySlug = 'ro' | 'chimneys' | 'hobs' | 'induction' | 'geysers' | 'small-appliances'
 
 export type Product = {
   slug: string
   name: string
-  brand: 'Aerixa' | 'BharatVolt'
+  brand: 'Aerixa' | 'BharatVolt' | 'Aqua Royal Blue'
   category: CategorySlug
   tagline: string
   description: string
@@ -31,10 +33,19 @@ export type Product = {
   /** Real photo under /public; the 3D model shows when absent */
   image?: string
   visual: Visual
+  /** Colour options of one model, shown as tabs on the 3D viewer; the first is `visual` */
+  finishes?: { label: string; visual: Visual }[]
+}
+
+/** Product page eyebrow and meta description line, per brand */
+export const brandLine: Record<Product['brand'], { eyebrow: string; meta: string }> = {
+  Aerixa: { eyebrow: 'Aerixa · authorised dealer', meta: 'Authorised Aerixa dealer in Jaipur.' },
+  BharatVolt: { eyebrow: 'BharatVolt RO', meta: 'BharatVolt RO, fitted and serviced by our team.' },
+  'Aqua Royal Blue': { eyebrow: 'Aqua Royal Blue · RO', meta: 'Aqua Royal Blue RO, sold, fitted and serviced by our team.' },
 }
 
 export const categories: { slug: CategorySlug; name: string; summary: string }[] = [
-  { slug: 'ro', name: 'RO water purifiers', summary: 'BharatVolt Aquaneer purifiers, fitted and serviced by our own team' },
+  { slug: 'ro', name: 'RO water purifiers', summary: 'BharatVolt Aquaneer and Aqua Royal Blue purifiers, fitted and serviced by our own team' },
   { slug: 'chimneys', name: 'Kitchen chimneys', summary: 'Aerixa filterless and baffle hoods in matt black, 60 to 90 cm' },
   { slug: 'hobs', name: 'Gas hobs', summary: 'Aerixa forged brass burners on 8 mm toughened glass' },
   { slug: 'induction', name: 'Induction cooktops', summary: 'Aerixa micro-crystal glass cooktop with touch controls' },
@@ -130,6 +141,22 @@ export const products: Product[] = [
   ro('bharatvolt-aquaneer-copper', 'Aquaneer Copper', 'copper', 'RO with a copper stage for families who ask for it',
     'Aquaneer Copper runs RO and UV, then passes the water through a copper stage before the tank. It is the model we suggest when a family asks for copper water without keeping a copper pot.',
     [['Purification', 'RO + UV + Copper'], ['Storage', '10 litres'], ['Mounting', 'Wall or counter top'], ['Body', 'Graphite with copper band'], ['Installation', 'By Bharat Volt, with TDS check']]),
+  {
+    slug: 'aqua-royal-blue-ro-cabinet',
+    name: 'Aqua Royal Blue RO Cabinet',
+    brand: 'Aqua Royal Blue',
+    category: 'ro',
+    tagline: 'RO, UV and UF with alkaline and copper stages',
+    description: 'A cabinet purifier we sell and fit alongside our own Aquaneer line. The filters sit under a clear top, so you can see every stage. It runs RO, UV and UF, then alkaline and zinc-copper stages, with a booster pump for low-pressure lines. We check your water TDS before we fit it.',
+    specs: [['Purification', 'RO + UV + UF + Alkaline + Copper'], ['Storage', '10 litres'], ['Cabinet', 'White, black or blue'], ['Pump', 'Booster pump'], ['Stage indicators', 'RO, UV, UF, TDS, ALK, Cu'], ['Installation', 'By Bharat Volt, with TDS check']]
+      .map(([label, value]) => ({ label, value })),
+    visual: { kind: 'cabinet', finish: 'white' },
+    finishes: [
+      { label: 'White', visual: { kind: 'cabinet', finish: 'white' } },
+      { label: 'Black', visual: { kind: 'cabinet', finish: 'black' } },
+      { label: 'Blue', visual: { kind: 'cabinet', finish: 'blue' } },
+    ],
+  },
 
   chimney({
     slug: 'aerixa-aether-chimney', name: 'AETHER AC BLDC', tagline: 'Silence meets supreme suction',

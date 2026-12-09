@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { categories, getProduct, products, productsIn } from './products.ts'
+import { brandLine, categories, getProduct, products, productsIn } from './products.ts'
 import { buildWhatsAppMessage } from '../lib/enquiry/enquiry.ts'
 import { site } from '../config/site.ts'
 import { NAV } from '../config/nav.ts'
@@ -39,14 +39,26 @@ test('catalog counts match aerixa.in', () => {
   assert.equal(productsIn('geysers').length, 6)
 })
 
-test('RO machines carry the BharatVolt label and an Aquaneer model name', () => {
-  const ro = productsIn('ro')
-  assert.ok(ro.length >= 3)
-  for (const p of ro) {
-    assert.equal(p.brand, 'BharatVolt')
+test('own-label RO machines carry the BharatVolt label and an Aquaneer model name', () => {
+  const own = productsIn('ro').filter(p => p.brand === 'BharatVolt')
+  assert.equal(own.length, 3)
+  for (const p of own) {
     assert.equal(p.visual.kind, 'ro')
     if (p.visual.kind === 'ro') assert.match(p.visual.model, /^Aquaneer/)
   }
+})
+
+test('Aqua Royal Blue cabinet: one model in white, black and blue, 3D only', () => {
+  const rb = productsIn('ro').filter(p => p.brand === 'Aqua Royal Blue')
+  assert.equal(rb.length, 1)
+  const p = rb[0]
+  assert.equal(p.image, undefined)
+  assert.deepEqual(p.finishes?.map(f => f.label), ['White', 'Black', 'Blue'])
+  assert.deepEqual(p.finishes?.map(f => f.visual), [
+    { kind: 'cabinet', finish: 'white' }, { kind: 'cabinet', finish: 'black' }, { kind: 'cabinet', finish: 'blue' },
+  ])
+  assert.deepEqual(p.visual, p.finishes?.[0].visual)
+  assert.ok(productsIn('ro').every(x => x.brand === 'BharatVolt' || x.brand === 'Aqua Royal Blue'))
 })
 
 test('buildWhatsAppMessage for a catalog product has no ₹ or undefined', () => {
@@ -63,4 +75,12 @@ test('phone and WhatsApp use the shop number', () => {
 
 test('nav has RO service', () => {
   assert.ok(NAV.some(n => n.href === '/ro'))
+})
+
+test('every brand has its own eyebrow and meta line; partner brands never read as BharatVolt', () => {
+  for (const p of products) {
+    const line = brandLine[p.brand]
+    assert.ok(line?.eyebrow && line.meta, p.brand)
+    if (p.brand !== 'BharatVolt') assert.doesNotMatch(line.eyebrow + line.meta, /BharatVolt/)
+  }
 })

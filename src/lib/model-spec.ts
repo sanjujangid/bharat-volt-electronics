@@ -1,4 +1,4 @@
-import type { ChimneyVisual, GeyserVisual, ROVisual, Visual } from '@/content/products'
+import type { CabinetVisual, ChimneyVisual, GeyserVisual, ROVisual, Visual } from '@/content/products'
 
 /** Real-world proportions in metres, so each 3D model matches its listing. footprint = [x, z] for the floor shadow. */
 type Base = { footprint: [number, number] }
@@ -24,7 +24,8 @@ export type ROSpec = Base & {
   model: string
   body: ROVisual['body']
 }
-export type Spec = ChimneySpec | HobSpec | InductionSpec | GeyserSpec | AirFryerSpec | ROSpec
+export type CabinetSpec = Base & { kind: 'cabinet'; width: number; height: number; depth: number; finish: CabinetVisual['finish'] }
+export type Spec = ChimneySpec | HobSpec | InductionSpec | GeyserSpec | AirFryerSpec | ROSpec | CabinetSpec
 
 const GEYSER: Record<GeyserVisual['form'], [number, number, number]> = {
   instant: [0.3, 0.42, 0.14],
@@ -53,5 +54,7 @@ export function modelSpec(v: Visual): Spec {
       return { kind: 'airfryer', radius: 0.15, height: 0.32, footprint: [0.3, 0.3] }
     case 'ro':
       return { kind: 'ro', width: 0.3, height: 0.46, depth: 0.26, stages: 3, model: v.model, body: v.body, footprint: [0.3, 0.26] }
+    case 'cabinet':
+      return { kind: 'cabinet', width: 0.34, height: 0.44, depth: 0.22, finish: v.finish, footprint: [0.34, 0.22] }
   }
 }

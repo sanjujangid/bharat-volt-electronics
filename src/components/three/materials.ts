@@ -70,6 +70,10 @@ export function useMaterials() {
       smoked: P({ color: '#1b1e22', roughness: 0.06, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.38, depthWrite: false }),
       water: P({ color: '#a9d6f2', roughness: 0.05, transparent: true, opacity: 0.35, depthWrite: false }),
       cavity: P({ color: '#0b0c0e', roughness: 0.8 }),
+      /** clear acrylic cover over the filters */
+      acrylic: P({ color: '#ffffff', roughness: 0.04, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.14, depthWrite: false }),
+      blueGloss: P({ color: '#1d4fb8', roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08 }),
+      labelBlue: P({ color: '#2259c9', roughness: 0.45 }),
       ledWarm: new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff1dc').multiplyScalar(2.2) }),
       ledCopper: new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff9a5a').multiplyScalar(1.6) }),
       ledRed: new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff3b2f').multiplyScalar(1.4) }),

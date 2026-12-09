@@ -9,7 +9,7 @@ import { useEnquiry } from '@/components/enquiry/enquiry'
 import { cn } from '@/lib/utils'
 import { RO_TAB_LABEL } from '@/lib/showcase'
 
-const MODELS = productsIn('ro')
+const MODELS = productsIn('ro').filter(p => p.brand === 'BharatVolt')
 const ease = [0.22, 1, 0.36, 1] as const
 
 /** The Aquaneer line in 3D: pick a model, turn it, see the filter stages through the window */

@@ -12,7 +12,8 @@ type View = '3d' | 'parts' | 'photo'
 /** Product page model: turn it in 3D, see the maker's photo, and on hobs lift the parts apart */
 export function ProductViewer({ p }: { p: Product }) {
   const [view, setView] = useState<View>('3d')
-  const v = p.visual
+  const [finish, setFinish] = useState(0)
+  const v = p.finishes?.[finish]?.visual ?? p.visual
   const views: [View, string][] = [['3d', '3D model'], ...(v.kind === 'hob' ? [['parts', 'Parts'] as [View, string]] : []), ...(p.image ? [['photo', 'Photo'] as [View, string]] : [])]
   const layers = v.kind === 'hob' ? ['Pan supports', 'Brass burners', 'Toughened glass top', 'Body and knobs'] : null
 
@@ -42,6 +43,24 @@ export function ProductViewer({ p }: { p: Product }) {
       </div>
       <div className="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl px-3 py-2">
         <p className="font-mono text-xs text-muted-foreground">{view === 'photo' ? 'Photo' : 'Drag to turn'}</p>
+        {p.finishes && (
+          <div role="tablist" aria-label="Cabinet colour" className="flex gap-1 rounded-lg bg-secondary/70 p-1">
+            {p.finishes.map((f, i) => (
+              <button
+                key={f.label}
+                role="tab"
+                aria-selected={finish === i}
+                onClick={() => setFinish(i)}
+                className={cn(
+                  'h-10 rounded-md px-3 text-sm transition-colors duration-150 sm:h-8',
+                  finish === i ? 'bg-card text-foreground shadow-xs' : 'text-soft-foreground hover:text-foreground',
+                )}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
         {views.length > 1 && (
           <div role="tablist" aria-label="Model view" className="flex gap-1 rounded-lg bg-secondary/70 p-1">
             {views.map(([value, label]) => (
