@@ -5,31 +5,29 @@ import * as THREE from 'three'
 import type { ROSpec } from '@/lib/model-spec'
 import type { Materials } from '../materials'
 import { font, printTexture, roundedBox, roundedPanel, softCylinder, tube, useDispose } from '../geometry'
-
-const BOLT = 'M19.5 1 5 18.2h8.6L12.5 31 27 12.8h-8.6L19.5 1Z'
+import { BOLT_LOWER, BOLT_UPPER } from '@/components/layout/logo'
 
 /** Black glass fascia print: BharatVolt mark, model name and a live readout */
 function fasciaPrint(model: string, showTds: boolean) {
   return printTexture(1040, 800, ctx => {
     const cx = 520
-    // wordmark
-    ctx.font = `600 96px ${font()}`
-    ctx.letterSpacing = '-1px'
-    const a = ctx.measureText('Bharat').width
-    const b = ctx.measureText('Volt').width
+    // wordmark: spark-gap bolt + BHARATVOLT in tracked caps
+    ctx.font = `600 72px ${font()}`
+    ctx.letterSpacing = '10px'
+    const w = ctx.measureText('BHARATVOLT').width - 10
     const boltW = 72
-    const x0 = cx - (boltW + 16 + a + b) / 2
+    const x0 = cx - (boltW + 22 + w) / 2
     ctx.save()
     ctx.translate(x0, 150)
     ctx.scale(2.4, 2.4)
     ctx.fillStyle = '#f2a36f'
-    ctx.fill(new Path2D(BOLT))
+    ctx.fill(new Path2D(BOLT_UPPER))
+    ctx.fillStyle = '#c4622e'
+    ctx.fill(new Path2D(BOLT_LOWER))
     ctx.restore()
     ctx.textBaseline = 'alphabetic'
     ctx.fillStyle = '#f1efec'
-    ctx.fillText('Bharat', x0 + boltW + 16, 222)
-    ctx.fillStyle = '#e8955c'
-    ctx.fillText('Volt', x0 + boltW + 16 + a, 222)
+    ctx.fillText('BHARATVOLT', x0 + boltW + 22, 215)
     // model name
     ctx.font = `500 40px ${font()}`
     ctx.letterSpacing = '14px'

@@ -65,7 +65,7 @@ export default function ROPage() {
               </li>
             ))}
             <li className="flex items-center bg-card p-5">
-              <EnquireButton variant="link" className="h-auto p-0" product="RO service">Book a visit</EnquireButton>
+              <EnquireButton variant="link" className="tap h-auto p-0" product="RO service">Book a visit</EnquireButton>
             </li>
           </ul>
         </div>

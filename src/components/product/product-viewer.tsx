@@ -51,7 +51,7 @@ export function ProductViewer({ p }: { p: Product }) {
                 aria-selected={view === value}
                 onClick={() => setView(value)}
                 className={cn(
-                  'h-8 rounded-md px-3 text-sm transition-colors duration-150',
+                  'h-10 rounded-md px-3 sm:h-8 text-sm transition-colors duration-150',
                   view === value ? 'bg-card text-foreground shadow-xs' : 'text-soft-foreground hover:text-foreground',
                 )}
               >

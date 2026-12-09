@@ -23,7 +23,7 @@ export function VisitCard() {
             {site.hours.map(h => <span key={h.days} className="block">{h.days}: {h.time}</span>)}
           </Row>
           <Row icon={Phone} label="Phone">
-            <a href={tel} className="font-mono tabular hover:text-primary">{site.phone}</a>
+            <a href={tel} className="tap font-mono tabular hover:text-primary">{site.phone}</a>
           </Row>
         </dl>
         <div className="flex flex-wrap gap-2">

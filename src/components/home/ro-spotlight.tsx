@@ -26,7 +26,7 @@ export function ROSpotlight({ className }: { className?: string }) {
 
   return (
     <div ref={root} className={cn('relative overflow-hidden rounded-2xl border bg-[radial-gradient(110%_80%_at_50%_10%,var(--secondary),var(--background))]', className)}>
-      <ProductStage visual={p.visual} label={`3D model of ${p.name}`} scroll={scrollYProgress} className="aspect-[4/5] w-full -translate-y-10 sm:aspect-square" />
+      <ProductStage visual={p.visual} label={`3D model of ${p.name}`} scroll={scrollYProgress} className="aspect-[2/3] w-full -translate-y-8 sm:aspect-square sm:-translate-y-10" />
 
       <div role="tablist" aria-label="Aquaneer models" className="glass absolute left-3 top-3 flex gap-1 rounded-xl p-1">
         {MODELS.map((x, k) => (
@@ -36,7 +36,7 @@ export function ROSpotlight({ className }: { className?: string }) {
             aria-selected={k === i}
             onClick={() => setI(k)}
             className={cn(
-              'h-8 rounded-lg px-3 text-sm transition-colors duration-150',
+              'h-10 rounded-lg px-3 sm:h-8 text-sm transition-colors duration-150',
               k === i ? 'bg-card text-foreground shadow-xs' : 'text-soft-foreground hover:text-foreground',
             )}
           >
