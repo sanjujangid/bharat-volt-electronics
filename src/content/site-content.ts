@@ -8,9 +8,9 @@ export const services = [
   { title: 'Site visit before fitting', detail: 'We check the wall, duct path and power point first' },
 ]
 
-/** RO sale and service: our own Aquaneer line, and every other brand serviced */
+/** RO sale, rent and service: our seven models, and every other brand serviced */
 export const roServices = [
-  { title: 'Sale and installation', detail: 'Aquaneer or the brand you prefer, fitted with a TDS check of your water' },
+  { title: 'Sale and installation', detail: 'Any of our seven models, fitted with a TDS check of your water' },
   { title: 'Yearly maintenance plan', detail: 'Scheduled visits with filter changes, so the purifier never runs on worn filters' },
   { title: 'Filter and membrane change', detail: 'Sediment, carbon, membrane and UV lamp, with the old parts shown to you' },
   { title: 'Repair', detail: 'Leaks, pump and adapter faults, low flow or a change in taste' },

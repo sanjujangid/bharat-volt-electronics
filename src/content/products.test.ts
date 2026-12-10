@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { brandLine, categories, getProduct, products, productsIn } from './products.ts'
+import { brandMeta, categories, getProduct, productEyebrow, products, productsIn, RO_COMMON_SPECS } from './products.ts'
 import { buildWhatsAppMessage } from '../lib/enquiry/enquiry.ts'
 import { site } from '../config/site.ts'
 import { NAV } from '../config/nav.ts'
@@ -39,26 +39,34 @@ test('catalog counts match aerixa.in', () => {
   assert.equal(productsIn('geysers').length, 6)
 })
 
-test('own-label RO machines carry the BharatVolt label and an Aquaneer model name', () => {
-  const own = productsIn('ro').filter(p => p.brand === 'BharatVolt')
-  assert.equal(own.length, 3)
-  for (const p of own) {
-    assert.equal(p.visual.kind, 'ro')
-    if (p.visual.kind === 'ro') assert.match(p.visual.model, /^Aquaneer/)
+test('RO range is exactly the 7 real models', () => {
+  assert.deepEqual(productsIn('ro').map(p => p.slug),
+    ['aqua-grand-plus', 'aqua-veda', 'aquatica', 'ai-qua', 'multipro', 'brio', 'atlas'])
+  assert.ok(productsIn('ro').every(p => p.brand === 'RO'))
+})
+
+test('every RO model has a series, features and a default colour with a photo', () => {
+  for (const p of productsIn('ro')) {
+    assert.ok(p.series && p.features?.length, p.slug)
+    assert.ok(p.colours?.[0]?.image, p.slug)
+    assert.equal(p.image, p.colours![0].image, p.slug)
   }
 })
 
-test('Aqua Royal Blue cabinet: one model in white, black and blue, 3D only', () => {
-  const rb = productsIn('ro').filter(p => p.brand === 'Aqua Royal Blue')
-  assert.equal(rb.length, 1)
-  const p = rb[0]
-  assert.equal(p.image, undefined)
-  assert.deepEqual(p.finishes?.map(f => f.label), ['White', 'Black', 'Blue'])
-  assert.deepEqual(p.finishes?.map(f => f.visual), [
-    { kind: 'cabinet', finish: 'white' }, { kind: 'cabinet', finish: 'black' }, { kind: 'cabinet', finish: 'blue' },
-  ])
-  assert.deepEqual(p.visual, p.finishes?.[0].visual)
-  assert.ok(productsIn('ro').every(x => x.brand === 'BharatVolt' || x.brand === 'Aqua Royal Blue'))
+test('every colour image exists under public/', () => {
+  for (const p of products) for (const c of p.colours ?? []) if (c.image) assert.ok(existsSync(`public${c.image}`), c.image)
+})
+
+test('common specs carry warranty and TDS limit', () => {
+  const m = Object.fromEntries(RO_COMMON_SPECS.map(s => [s.label, s.value]))
+  assert.equal(m['Warranty'], '1 year comprehensive')
+  assert.equal(m['Max input TDS'], 'Up to 2,500 ppm')
+  assert.equal(RO_COMMON_SPECS.length, 12)
+})
+
+test('RO eyebrow shows the series', () => {
+  assert.equal(productEyebrow(getProduct('brio')!), 'Nexus Series · sold, fitted and serviced by Bharat Volt')
+  assert.equal(productEyebrow(getProduct('aerixa-kagu-chimney')!), 'Aerixa · authorised dealer')
 })
 
 test('buildWhatsAppMessage for a catalog product has no ₹ or undefined', () => {
@@ -77,10 +85,6 @@ test('nav has RO service', () => {
   assert.ok(NAV.some(n => n.href === '/ro'))
 })
 
-test('every brand has its own eyebrow and meta line; partner brands never read as BharatVolt', () => {
-  for (const p of products) {
-    const line = brandLine[p.brand]
-    assert.ok(line?.eyebrow && line.meta, p.brand)
-    if (p.brand !== 'BharatVolt') assert.doesNotMatch(line.eyebrow + line.meta, /BharatVolt/)
-  }
+test('every brand has a meta line', () => {
+  for (const p of products) assert.ok(brandMeta[p.brand], p.brand)
 })

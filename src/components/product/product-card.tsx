@@ -2,7 +2,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import type { Product } from '@/content/products'
-import { ProductStage } from '@/components/three/product-stage'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 
 export function PriceOnEnquiry({ className }: { className?: string }) {
@@ -10,16 +9,11 @@ export function PriceOnEnquiry({ className }: { className?: string }) {
 }
 
 export function ProductMedia({ p, className, priority }: { p: Product; className?: string; priority?: boolean }) {
-  if (p.image) {
-    return (
-      <div className={`relative aspect-[4/3] w-full overflow-hidden bg-white ${className ?? ''}`}>
-        <Image src={p.image} alt={p.name} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-contain p-4" priority={priority} />
-      </div>
-    )
-  }
+  // Aerixa photos come on white; RO cut-outs sit on the page's own tone
+  const bg = p.brand === 'Aerixa' ? 'bg-white' : 'bg-[radial-gradient(110%_90%_at_50%_10%,var(--secondary),var(--card))]'
   return (
-    <div className={`relative aspect-[4/3] w-full overflow-hidden bg-[radial-gradient(110%_90%_at_50%_10%,var(--secondary),var(--card))] ${className ?? ''}`}>
-      <ProductStage visual={p.visual} label={`3D model of ${p.name}`} className="absolute inset-0" />
+    <div className={`relative aspect-[4/3] w-full overflow-hidden ${bg} ${className ?? ''}`}>
+      <Image src={p.image} alt={p.name} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-contain p-4" priority={priority} />
     </div>
   )
 }
@@ -27,14 +21,9 @@ export function ProductMedia({ p, className, priority }: { p: Product; className
 export function ProductCard({ p }: { p: Product }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-colors duration-150 hover:border-input">
-      {/* a 3D model turns on drag, so it is not wrapped in the link */}
-      {p.image ? (
-        <Link href={`/products/${p.slug}`} className="block" aria-label={p.name}>
-          <ProductMedia p={p} />
-        </Link>
-      ) : (
+      <Link href={`/products/${p.slug}`} className="block" aria-label={p.name}>
         <ProductMedia p={p} />
-      )}
+      </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="space-y-1">
           <p className="font-mono text-xs text-muted-foreground">{p.brand}</p>

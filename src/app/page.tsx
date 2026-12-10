@@ -2,9 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EnquireButton } from '@/components/enquiry/enquiry'
-import { HeroShowcase } from '@/components/home/hero-showcase'
-import { ROSpotlight } from '@/components/home/ro-spotlight'
-import { ScrollShowcase } from '@/components/home/scroll-showcase'
+import Image from 'next/image'
 import { Section, SectionHeader } from '@/components/section'
 import { Reveal } from '@/components/motion/reveal'
 import { CtaBand, FaqList, TestimonialGrid, VisitCard } from '@/components/blocks'
@@ -29,7 +27,7 @@ export default function HomePage() {
               RO purifiers and kitchen appliances, fitted and serviced at home
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              Our own BharatVolt Aquaneer purifiers and RO service for every brand, plus Aerixa chimneys, hobs and geysers. Turn any model in 3D here, then ask the price on WhatsApp.
+              Seven RO purifiers to buy or rent, and RO service for every brand, plus Aerixa chimneys, hobs and geysers. Ask the price on WhatsApp.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="lg">Ask price on WhatsApp</EnquireButton>
@@ -39,7 +37,9 @@ export default function HomePage() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <HeroShowcase />
+            <div className="relative aspect-[4/5] w-full sm:aspect-[5/4]">
+              <Image src="/products/ro/brio-black.webp" alt="Brio RO purifier" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-contain" />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -48,13 +48,15 @@ export default function HomePage() {
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <Reveal className="order-2 lg:order-1">
-            <ROSpotlight />
+            <div className="relative aspect-square w-full">
+              <Image src="/products/ro/aquatica-black.webp" alt="Aquatica RO purifier" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
+            </div>
           </Reveal>
           <div className="order-1 space-y-8 lg:order-2">
             <SectionHeader
               className="mb-0 block"
               title="RO sale and service, our main work"
-              lead="Three Aquaneer purifiers under our own BharatVolt label, the Aqua Royal Blue cabinet, and service for whichever RO you already have"
+              lead="Seven purifiers to buy or rent, and service for whichever RO you already have"
             />
             <ul className="divide-y border-y">
               {roServices.map(s => (
@@ -66,13 +68,12 @@ export default function HomePage() {
             </ul>
             <div className="flex flex-wrap gap-3">
               <EnquireButton product="RO service">Book an RO service</EnquireButton>
-              <Button asChild variant="outline"><Link href="/ro">Aquaneer range <ArrowRight strokeWidth={1.5} /></Link></Button>
+              <Button asChild variant="outline"><Link href="/ro">All seven models <ArrowRight strokeWidth={1.5} /></Link></Button>
             </div>
           </div>
         </div>
       </Section>
 
-      <ScrollShowcase />
 
       {/* Why us */}
       <Section>

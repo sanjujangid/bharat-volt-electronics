@@ -1,0 +1,47 @@
+/** Service plans. These are the only prices on the site; products stay price on enquiry. */
+
+export type Plan = {
+  slug: 'ro-rental' | 'ro-annual' | 'aerixa-annual'
+  name: string
+  price: string
+  period: string
+  note?: string
+  line: string
+  bestFor?: string
+  includes: string[]
+  excludes: string[]
+}
+
+export const PLANS: Plan[] = [
+  {
+    slug: 'ro-rental',
+    name: 'RO Rental Plan',
+    price: '₹500',
+    period: '/month',
+    note: '₹2,000 refundable security deposit',
+    line: 'Rent an RO purifier for ₹500/month, with service and filter changes included while you rent.',
+    bestFor: 'Homes, PGs, students and renters who want clean water without a heavy upfront purchase',
+    includes: ['RO purifier fitted at your home', 'Service visits and filter changes during the rental', 'Deposit refunded when the purifier is returned', 'Minimum rental 3 months'],
+    excludes: ['Damage from misuse or tampering'],
+  },
+  {
+    slug: 'ro-annual',
+    name: 'RO Annual Service Plan',
+    price: '₹3,000',
+    period: '/year',
+    note: 'With parts',
+    line: '₹3,000/year — complete RO servicing including replacement parts.',
+    includes: ['3 service visits a year', 'Sediment filter, changed once a year', 'Pre-carbon filter, changed once a year', 'Post-carbon filter, changed once a year', 'Copper / Alkaline / Zinc cartridge, changed once a year'],
+    excludes: ['RO membrane', 'Pump', 'SMPS adaptor', 'UV lamp', 'Solenoid valve'],
+  },
+  {
+    slug: 'aerixa-annual',
+    name: 'Aerixa Service Plan',
+    price: '₹3,000',
+    period: '/year',
+    note: 'Spare parts extra',
+    line: '₹3,000/year — service and maintenance for your Aerixa kitchen chimney, geyser, hob and other Aerixa appliances (spare parts extra).',
+    includes: ['Service and maintenance visits', 'Labour for chimney, geyser, hob and other Aerixa appliances'],
+    excludes: ['Spare parts, filters, motors and heating elements (billed separately)'],
+  },
+]

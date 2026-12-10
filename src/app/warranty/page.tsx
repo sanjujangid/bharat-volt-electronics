@@ -6,7 +6,7 @@ import { categories, products } from '@/content/products'
 
 export const metadata: Metadata = {
   title: 'Warranty',
-  description: 'Warranty on Aerixa appliances and BharatVolt RO purifiers sold by Bharat Volt, and how to make a claim.',
+  description: 'Warranty on Aerixa appliances and RO purifiers sold by Bharat Volt, and how to make a claim.',
 }
 
 export default function WarrantyPage() {
@@ -35,7 +35,7 @@ export default function WarrantyPage() {
                         <td className="px-5 py-3">
                           <Link href={`/products/${p.slug}`} className="hover:text-primary">{p.name}</Link>
                         </td>
-                        <td className="px-5 py-3 font-mono text-sm">{p.brand === 'Aerixa' ? 'Aerixa warranty card' : 'Bharat Volt'}</td>
+                        <td className="px-5 py-3 font-mono text-sm">{p.brand === 'Aerixa' ? 'Aerixa warranty card' : '1 year comprehensive, through Bharat Volt'}</td>
                       </tr>
                     ))}
                   </tbody>
