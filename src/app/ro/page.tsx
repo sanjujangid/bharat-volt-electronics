@@ -7,6 +7,7 @@ import { ProductCard } from '@/components/product/product-card'
 import Image from 'next/image'
 import { productsIn } from '@/content/products'
 import { roServices } from '@/content/site-content'
+import { InsidePurifier } from '@/components/inside/inside-purifier'
 
 export const metadata: Metadata = {
   title: 'RO water purifiers and RO service',
@@ -51,6 +52,8 @@ export default function ROPage() {
           {productsIn('ro').map(p => <ProductCard key={p.slug} p={p} />)}
         </div>
       </Section>
+
+      <InsidePurifier />
 
       <Section className="border-y bg-card">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
