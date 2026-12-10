@@ -1,0 +1,105 @@
+[
+  {
+    "out": "aqua-grand-plus-black",
+    "src": "aqua-grand-plus-black.jpg",
+    "crop": [
+      375,
+      128,
+      372,
+      492
+    ]
+  },
+  {
+    "out": "aqua-veda-black",
+    "src": "aqua-veda-aqua-black.jpg",
+    "crop": [
+      424,
+      462,
+      394,
+      440
+    ],
+    "shape": "M20,28 Q20,12 36,12 L370,12 Q386,12 386,28 L386,418 Q386,428 374,428 L44,428 Q34,428 34,418 L34,330 Q22,322 20,300 Z"
+  },
+  {
+    "out": "aquatica-black",
+    "src": "aquatica-black.jpg",
+    "crop": [
+      138,
+      222,
+      724,
+      940
+    ]
+  },
+  {
+    "out": "aquatica-white",
+    "src": "aquatica-white.jpg",
+    "crop": [
+      138,
+      222,
+      724,
+      940
+    ]
+  },
+  {
+    "out": "ai-qua-black",
+    "src": "ai-qua-black-box.jpg",
+    "crop": [
+      34,
+      360,
+      584,
+      888
+    ],
+    "shape": "M36,100 Q36,40 90,30 Q264,6 438,30 Q492,40 492,100 L492,770 Q492,796 466,796 L62,796 Q36,796 36,770 Z"
+  },
+  {
+    "out": "multipro-black",
+    "src": "multipro-black.jpg",
+    "crop": [
+      172,
+      218,
+      676,
+      932
+    ]
+  },
+  {
+    "out": "multipro-white",
+    "src": "multipro-white.jpg",
+    "crop": [
+      172,
+      218,
+      676,
+      970
+    ]
+  },
+  {
+    "out": "brio-black",
+    "src": "brio-black.jpg",
+    "crop": [
+      148,
+      218,
+      730,
+      952
+    ]
+  },
+  {
+    "out": "atlas-black",
+    "src": "atlas-black.jpg",
+    "crop": [
+      370,
+      430,
+      492,
+      756
+    ]
+  },
+  {
+    "out": "atlas-white",
+    "src": "atlas-white.jpg",
+    "crop": [
+      370,
+      430,
+      492,
+      756
+    ],
+    "maskFrom": "atlas-black"
+  }
+]
