@@ -2,7 +2,8 @@
  * Cuts the RO units out of the dealer posters in assets/ro-posters/.
  * Crops each poster (scripts/cutouts.json), removes the background in headless
  * Chromium with @imgly/background-removal (WASM, so no native binary runs here),
- * then trims and writes public/products/ro/<out>.webp.
+ * then trims, paints over any claim badges (patch: [left, top, width, height]
+ * rects in output pixels) and writes public/products/ro/<out>.webp.
  *
  *   npm run cutouts            all entries
  *   npm run cutouts brio-black,atlas-black   some entries (maskFrom sources must be listed first)
@@ -11,6 +12,7 @@ import { createServer } from 'node:http'
 import { readFileSync, mkdirSync } from 'node:fs'
 import sharp from 'sharp'
 import { chromium } from 'playwright-core'
+import { patchRows } from './patch.mjs'
 
 const IMGLY = 'https://esm.sh/@imgly/background-removal@1.7.0'
 const exe = `${process.env.LOCALAPPDATA}/ms-playwright/chromium-1255/chrome-win64/chrome.exe`
@@ -108,9 +110,13 @@ try {
     masks[j.out] = alpha
     for (let i = 0; i < alpha.length; i++) data[i * 4 + 3] = alpha[i]
     const file = `public/products/ro/${j.out}.webp`
-    const out = await sharp(data, { raw: info })
+    const sized = await sharp(data, { raw: info })
       .trim({ threshold: 1 })
       .resize({ height: 1000, withoutEnlargement: true })
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    for (const r of j.patch ?? []) patchRows(sized.data, sized.info.width, sized.info.height, r)
+    const out = await sharp(sized.data, { raw: sized.info })
       .webp({ quality: 86, alphaQuality: 90 })
       .toFile(file)
     console.log(`${file} ${out.width}x${out.height} ${Math.round(out.size / 1024)} KB`)

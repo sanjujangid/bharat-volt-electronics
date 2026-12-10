@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { enquiryLabel, glanceTiles, otherColours, planEnquiryLabel, switchableColours } from './ro.ts'
+import { enquiryLabel, glanceTiles, knowMoreMessage, otherColours, planEnquiryLabel, switchableColours } from './ro.ts'
 import { getProduct } from '../content/products.ts'
 import { PLANS } from '../content/plans.ts'
 
@@ -37,4 +37,10 @@ test('glance tiles match the owner specs', () => {
     { value: '24–36 W', label: 'power use' },
     { value: '1 year', label: 'comprehensive warranty' },
   ])
+})
+
+test('know-more message carries the chosen colour', () => {
+  const atlas = getProduct('atlas')!
+  assert.equal(knowMoreMessage(atlas, atlas.colours![1]), 'Hi Bharat Volt, I would like to know the price and details of the Atlas (White).')
+  assert.equal(knowMoreMessage(getProduct('brio')!), 'Hi Bharat Volt, I would like to know the price and details of the Brio.')
 })

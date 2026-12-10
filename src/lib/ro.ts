@@ -13,6 +13,10 @@ export function enquiryLabel(p: Product, colour?: Colour): string {
   return colour && switchableColours(p).length > 1 ? `${p.name} (${colour.label})` : p.name
 }
 
+/** WhatsApp text for the "Know more" button, with the same colour rule as enquiryLabel */
+export const knowMoreMessage = (p: Product, colour?: Colour): string =>
+  `Hi Bharat Volt, I would like to know the price and details of the ${enquiryLabel(p, colour)}.`
+
 export const planEnquiryLabel = (plan: Plan): string => `${plan.name} (${plan.price}${plan.period})`
 
 /** The launch-page number tiles, from the owner's common specs */

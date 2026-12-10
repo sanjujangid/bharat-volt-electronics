@@ -1,15 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ChevronLeft, MessageCircle } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 import { Section, SectionHeader } from '@/components/section'
-import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/motion/reveal'
-import { EnquireButton } from '@/components/enquiry/enquiry'
 import { PriceOnEnquiry, ProductCard } from '@/components/product/product-card'
 import { ProductViewer } from '@/components/product/product-viewer'
 import { brandMeta, categories, getProduct, productEyebrow, products, RO_COMMON_SPECS } from '@/content/products'
-import { whatsappUrl } from '@/lib/enquiry/enquiry'
 import { site } from '@/config/site'
 
 export function generateStaticParams() {
@@ -33,7 +30,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = products.filter(x => x.category === p.category && x.slug !== p.slug).slice(0, 3)
   const isRO = p.brand === 'RO'
   const specRows = [...p.specs, ...(isRO ? RO_COMMON_SPECS.filter(c => !p.specs.some(s => s.label === c.label)) : [])]
-  const knowMore = whatsappUrl(site.whatsapp, `Hi Bharat Volt, I would like to know the price and details of the ${p.name}.`)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -54,10 +50,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <ChevronLeft className="size-4" strokeWidth={1.5} /> {category.name}
           </Link>
 
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-            <ProductViewer p={p} />
-
-            <div className="space-y-6">
+          <ProductViewer
+            p={p}
+            info={<>
               <div className="space-y-3">
                 <p className="font-mono text-sm text-muted-foreground">{productEyebrow(p)}</p>
                 <h1 className="text-[34px] tracking-[-0.02em] md:text-[42px]">{p.name}</h1>
@@ -72,20 +67,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <EnquireButton size="lg" product={p.name} className="sm:flex-1">Ask price on WhatsApp</EnquireButton>
-                <Button asChild size="lg" variant="outline" className="sm:flex-1">
-                  <a href={knowMore} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle strokeWidth={1.5} /> Know more on WhatsApp
-                  </a>
-                </Button>
-              </div>
+            </>}
+            note={
               <p className="text-sm text-muted-foreground">
                 We share today&apos;s price and stock on WhatsApp before you pay.
                 {p.category === 'chimneys' && ' Fitting is free inside Jaipur.'}
               </p>
-            </div>
-          </div>
+            }
+          />
         </div>
       </div>
 
