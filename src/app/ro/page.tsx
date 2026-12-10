@@ -28,7 +28,7 @@ export default function ROPage() {
     <>
       <section className="border-b bg-card">
         <div className="container-page grid items-center gap-10 py-12 md:py-20 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <Reveal className="space-y-6">
+          <div className="space-y-6">
             <p className="font-mono text-sm text-muted-foreground">RO sale, rental and service</p>
             <h1 className="text-[36px] leading-[1.06] tracking-[-0.03em] sm:text-[52px]">
               Clean water at home, and someone to call when it changes
@@ -40,10 +40,8 @@ export default function ROPage() {
               <EnquireButton size="lg" product="RO purifier">Ask purifier prices</EnquireButton>
               <EnquireButton size="lg" variant="outline" product="RO service">Book an RO service</EnquireButton>
             </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <ColourPhoto p={HERO} sizes="(min-width: 1024px) 50vw, 100vw" priority className="aspect-square" />
-          </Reveal>
+          </div>
+          <ColourPhoto p={HERO} sizes="(min-width: 1024px) 50vw, 100vw" priority className="aspect-square" />
         </div>
       </section>
 
