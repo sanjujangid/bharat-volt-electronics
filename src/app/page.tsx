@@ -1,18 +1,23 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EnquireButton } from '@/components/enquiry/enquiry'
-import Image from 'next/image'
+import { HeroLineup } from '@/components/home/hero-lineup'
+import { AerixaStrip } from '@/components/home/aerixa-strip'
+import { Lineup } from '@/components/ro/lineup'
+import { GlanceTiles } from '@/components/ro/glance-tiles'
+import { PlanCards } from '@/components/ro/plan-cards'
+import { CompareTable } from '@/components/ro/compare-table'
+import { InsidePurifier } from '@/components/inside/inside-purifier'
 import { Section, SectionHeader } from '@/components/section'
 import { Reveal } from '@/components/motion/reveal'
 import { CtaBand, FaqList, TestimonialGrid, VisitCard } from '@/components/blocks'
-import { categories, productsIn, showroomRange } from '@/content/products'
-import { roServices, services } from '@/content/site-content'
+import { showroomRange } from '@/content/products'
+import { services } from '@/content/site-content'
 
 const REASONS = [
-  { title: 'See it before you buy', body: 'Come to the showroom in Jhotwara to compare sizes and finishes in person, with someone who can explain the difference.' },
-  { title: 'Fitted by our own team', body: 'Our technicians mount the chimney, fit the purifier and route the duct to the outside wall. Chimney fitting is free inside Jaipur.' },
-  { title: 'Warranty handled for you', body: 'If something fails within warranty, call us and we register the claim with the brand for you.' },
+  { title: 'Premium stages, fair price', body: 'Every model runs RO with Copper, Alkaline and Zinc stages. We choose models that match the big names on what matters and cost less.' },
+  { title: 'Fitted and serviced by us', body: 'Our technicians check your water TDS, fit the purifier and come back for the service visits. One shop to call.' },
+  { title: 'Buy, rent or cover it', body: 'Buy outright, rent from ₹500 a month, or put any purifier on the ₹3,000 annual plan with parts.' },
 ]
 
 export default function HomePage() {
@@ -20,60 +25,67 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="border-b bg-card">
-        <div className="container-page grid items-center gap-16 pb-24 pt-14 md:pb-28 md:pt-20 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:py-16">
+        <div className="container-page grid items-center gap-10 pb-16 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:py-12">
           <Reveal className="space-y-6">
-            <p className="font-mono text-sm text-muted-foreground">Jhotwara, Jaipur · Authorised Aerixa dealer</p>
-            <h1 className="text-[34px] leading-[1.08] tracking-[-0.03em] sm:text-[52px] lg:text-[60px]">
-              RO purifiers and kitchen appliances, fitted and serviced at home
+            <p className="font-mono text-sm text-muted-foreground">Jhotwara, Jaipur · RO sale, rental and service</p>
+            <h1 className="text-[36px] leading-[1.05] tracking-[-0.03em] sm:text-[52px] lg:text-[62px]">
+              Pure water, built like a premium purifier
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              Seven RO purifiers to buy or rent, and RO service for every brand, plus Aerixa chimneys, hobs and geysers. Ask the price on WhatsApp.
+              Seven RO purifiers with up to 9 stages and Copper, Alkaline and Zinc: the stages and features of a premium purifier, without the big-brand price. Buy, or rent from ₹500 a month, and we fit and service it.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="lg">Ask price on WhatsApp</EnquireButton>
               <Button asChild size="lg" variant="outline">
-                <Link href="/ro">RO sale and service</Link>
+                <Link href="#lineup">See all 7 models</Link>
               </Button>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="relative aspect-[4/5] w-full sm:aspect-[5/4]">
-              <Image src="/products/ro/brio-black.webp" alt="Brio RO purifier" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-contain" />
-            </div>
+            <HeroLineup />
           </Reveal>
         </div>
       </section>
 
-      {/* RO sale and service */}
-      <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-          <Reveal className="order-2 lg:order-1">
-            <div className="relative aspect-square w-full">
-              <Image src="/products/ro/aquatica-black.webp" alt="Aquatica RO purifier" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
-            </div>
-          </Reveal>
-          <div className="order-1 space-y-8 lg:order-2">
-            <SectionHeader
-              className="mb-0 block"
-              title="RO sale and service, our main work"
-              lead="Seven purifiers to buy or rent, and service for whichever RO you already have"
-            />
-            <ul className="divide-y border-y">
-              {roServices.map(s => (
-                <li key={s.title} className="grid gap-1 py-3 sm:grid-cols-[200px_1fr] sm:gap-6">
-                  <p className="font-medium">{s.title}</p>
-                  <p className="text-sm text-soft-foreground">{s.detail}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-3">
-              <EnquireButton product="RO service">Book an RO service</EnquireButton>
-              <Button asChild variant="outline"><Link href="/ro">All seven models <ArrowRight strokeWidth={1.5} /></Link></Button>
-            </div>
-          </div>
-        </div>
+      {/* The range */}
+      <Section id="lineup" className="scroll-mt-16">
+        <SectionHeader title="The range" lead="Seven models, from clear-top to faceted. Tap a colour to see it." />
+        <Lineup />
       </Section>
 
+      {/* At a glance */}
+      <Section className="pt-0 md:pt-0">
+        <SectionHeader title="What every model gives you" lead="Approximate figures; your technician sets the purifier to your water" />
+        <Reveal><GlanceTiles /></Reveal>
+      </Section>
+
+      <InsidePurifier />
+
+      {/* Plans */}
+      <Section id="plans" className="scroll-mt-16">
+        <SectionHeader title="Rent it, or cover it for the year" lead="The only prices on this site. Purifier prices come on WhatsApp, the same day." />
+        <PlanCards />
+      </Section>
+
+      {/* Compare */}
+      <Section className="pt-0 md:pt-0">
+        <SectionHeader title="Compare the seven" />
+        <CompareTable />
+      </Section>
+
+      {/* Aerixa, secondary */}
+      <Section className="border-t bg-card">
+        <SectionHeader
+          title="Also from our showroom: Aerixa kitchen appliances"
+          lead="Chimneys, hobs, induction, geysers and an air fryer, as an authorised Aerixa dealer"
+          action={<Button asChild variant="ghost"><Link href="/products">All products</Link></Button>}
+        />
+        <AerixaStrip />
+        <p className="mt-6 text-sm text-soft-foreground">
+          Also at the showroom: {showroomRange.join(', ')}.{' '}
+          <EnquireButton variant="link" className="tap h-auto p-0 text-sm" product="Showroom range">Ask what is in stock</EnquireButton>
+        </p>
+      </Section>
 
       {/* Why us */}
       <Section>
@@ -87,46 +99,13 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Categories */}
-      <Section className="pt-0 md:pt-0">
-        <SectionHeader title="What we sell" lead="Our RO line and the full Aerixa range, with more in the showroom" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c, i) => {
-            const count = productsIn(c.slug).length
-            return (
-              <Reveal key={c.slug} delay={i * 0.05}>
-                <Link
-                  href={`/products?category=${c.slug}`}
-                  className="group flex h-full flex-col justify-between gap-8 rounded-xl border bg-card p-6 transition-colors duration-150 hover:border-input md:p-8"
-                >
-                  <div className="space-y-2">
-                    <h3 className="text-2xl">{c.name}</h3>
-                    <p className="text-soft-foreground">{c.summary}</p>
-                  </div>
-                  <div className="flex items-end justify-between gap-4">
-                    <p className="font-mono text-sm text-muted-foreground tabular">
-                      {count} {count === 1 ? 'model' : 'models'} · price on enquiry
-                    </p>
-                    <ArrowRight className="size-5 text-muted-foreground transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-primary" strokeWidth={1.5} />
-                  </div>
-                </Link>
-              </Reveal>
-            )
-          })}
-        </div>
-        <p className="mt-6 text-sm text-soft-foreground">
-          Also at the showroom: {showroomRange.join(', ')}.{' '}
-          <EnquireButton variant="link" className="tap h-auto p-0 text-sm" product="Showroom range">Ask what is in stock</EnquireButton>
-        </p>
-      </Section>
-
       {/* Services */}
-      <Section>
+      <Section className="pt-0 md:pt-0">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeader
             className="mb-0 block"
             title="Fitting and service at home"
-            lead="We install what we sell, and service chimneys, RO purifiers and coolers bought elsewhere too"
+            lead="We install what we sell, and service RO purifiers, chimneys and coolers bought elsewhere too"
             action={<div className="pt-6"><Button asChild variant="outline"><Link href="/services">All services</Link></Button></div>}
           />
           <ul className="grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
@@ -172,7 +151,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <CtaBand title="Tell us your kitchen or your water, we suggest the model" lead="Send the stove size, wall width or your RO brand on WhatsApp. We reply with two or three options and today's prices." />
+      <CtaBand title="Tell us about your water, we suggest the model" lead="Send your water source or TDS reading on WhatsApp. We reply with two or three models and today's prices, or a rental slot." />
     </>
   )
 }
