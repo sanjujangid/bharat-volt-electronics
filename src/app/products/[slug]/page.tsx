@@ -55,11 +55,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </Link>
 
           <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-            <Reveal>
-              <ProductViewer p={p} />
-            </Reveal>
+            <ProductViewer p={p} />
 
-            <Reveal delay={0.06} className="space-y-6">
+            <div className="space-y-6">
               <div className="space-y-3">
                 <p className="font-mono text-sm text-muted-foreground">{productEyebrow(p)}</p>
                 <h1 className="text-[34px] tracking-[-0.02em] md:text-[42px]">{p.name}</h1>
@@ -86,7 +84,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 We share today&apos;s price and stock on WhatsApp before you pay.
                 {p.category === 'chimneys' && ' Fitting is free inside Jaipur.'}
               </p>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>

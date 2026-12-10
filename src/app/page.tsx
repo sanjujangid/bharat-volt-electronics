@@ -26,7 +26,8 @@ export default function HomePage() {
       {/* Hero */}
       <section className="border-b bg-card">
         <div className="container-page grid items-center gap-10 pb-16 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:py-12">
-          <Reveal className="space-y-6">
+          {/* no Reveal above the fold: hidden-until-hydrated copy holds back LCP */}
+          <div className="space-y-6">
             <p className="font-mono text-sm text-muted-foreground">Jhotwara, Jaipur · RO sale, rental and service</p>
             <h1 className="text-[36px] leading-[1.05] tracking-[-0.03em] sm:text-[52px] lg:text-[62px]">
               Pure water, built like a premium purifier
@@ -40,10 +41,8 @@ export default function HomePage() {
                 <Link href="#lineup">See all 7 models</Link>
               </Button>
             </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <HeroLineup />
-          </Reveal>
+          </div>
+          <HeroLineup />
         </div>
       </section>
 
