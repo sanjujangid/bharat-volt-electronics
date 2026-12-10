@@ -3,15 +3,16 @@ import { Section, SectionHeader } from '@/components/section'
 import { Reveal } from '@/components/motion/reveal'
 import { CtaBand } from '@/components/blocks'
 import { EnquireButton } from '@/components/enquiry/enquiry'
-import { ProductCard } from '@/components/product/product-card'
-import Image from 'next/image'
-import { productsIn } from '@/content/products'
-import { roServices } from '@/content/site-content'
+import { ColourPhoto } from '@/components/ro/colour-photo'
+import { Lineup } from '@/components/ro/lineup'
+import { PlanCards } from '@/components/ro/plan-cards'
 import { InsidePurifier } from '@/components/inside/inside-purifier'
+import { getProduct } from '@/content/products'
+import { roServices } from '@/content/site-content'
 
 export const metadata: Metadata = {
-  title: 'RO water purifiers and RO service',
-  description: 'Seven RO purifiers to buy or rent, and RO installation, filter change, repair and yearly maintenance for every brand in Jaipur.',
+  title: 'RO water purifiers: buy, rent or service',
+  description: 'Seven RO purifiers with Copper, Alkaline and Zinc stages to buy or rent from ₹500 a month, a ₹3,000 annual service plan with parts, and RO service for every brand in Jaipur.',
 }
 
 const STEPS = [
@@ -20,40 +21,43 @@ const STEPS = [
   { n: '03', title: 'Fixed, tested, shown', body: 'We fit the parts, test the output TDS in front of you and hand back the old filters.' },
 ]
 
+const HERO = getProduct('aqua-grand-plus')!
+
 export default function ROPage() {
   return (
     <>
       <section className="border-b bg-card">
-        <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1fr_1fr] lg:gap-16">
+        <div className="container-page grid items-center gap-10 py-12 md:py-20 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <Reveal className="space-y-6">
-            <p className="font-mono text-sm text-muted-foreground">RO sale and service</p>
-            <h1 className="text-[40px] leading-[1.06] tracking-[-0.03em] sm:text-[52px]">
+            <p className="font-mono text-sm text-muted-foreground">RO sale, rental and service</p>
+            <h1 className="text-[36px] leading-[1.06] tracking-[-0.03em] sm:text-[52px]">
               Clean water at home, and someone to call when it changes
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              We sell and rent seven RO purifiers, and service every RO brand in Jaipur: installation, filter and membrane change, repair and yearly maintenance.
+              Seven purifiers with the stages and features of a premium purifier, without the big-brand price. Buy one, rent one from ₹500 a month, or put any RO on our ₹3,000 annual plan.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <EnquireButton size="lg" product="RO service">Book an RO service</EnquireButton>
-              <EnquireButton size="lg" variant="outline" product="RO purifier">Ask purifier prices</EnquireButton>
+              <EnquireButton size="lg" product="RO purifier">Ask purifier prices</EnquireButton>
+              <EnquireButton size="lg" variant="outline" product="RO service">Book an RO service</EnquireButton>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="relative aspect-square w-full">
-              <Image src="/products/ro/aqua-grand-plus-black.webp" alt="Aqua Grand+ RO purifier" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
-            </div>
+            <ColourPhoto p={HERO} sizes="(min-width: 1024px) 50vw, 100vw" priority className="aspect-square" />
           </Reveal>
         </div>
       </section>
 
-      <Section>
-        <SectionHeader title="Purifiers we sell" lead="Seven models, fitted and serviced by the shop that sold them" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {productsIn('ro').map(p => <ProductCard key={p.slug} p={p} />)}
-        </div>
+      <Section id="lineup" className="scroll-mt-16">
+        <SectionHeader title="Purifiers we sell and rent" lead="Seven models, fitted and serviced by the shop that sold them" />
+        <Lineup />
       </Section>
 
       <InsidePurifier />
+
+      <Section id="plans" className="scroll-mt-16">
+        <SectionHeader title="Plans" lead="Rent a purifier, or cover the one you have" />
+        <PlanCards />
+      </Section>
 
       <Section className="border-y bg-card">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
