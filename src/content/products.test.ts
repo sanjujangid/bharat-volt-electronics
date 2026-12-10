@@ -81,8 +81,8 @@ test('phone and WhatsApp use the shop number', () => {
   assert.equal(site.phone, '+91 96494 55856')
 })
 
-test('nav has RO service', () => {
-  assert.ok(NAV.some(n => n.href === '/ro'))
+test('nav names the RO page "RO purifiers"', () => {
+  assert.ok(NAV.some(n => n.name === 'RO purifiers' && n.href === '/ro'))
 })
 
 test('every brand has a meta line', () => {

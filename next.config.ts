@@ -60,6 +60,11 @@ const nextConfig: NextConfig = {
       { source: "/shop", destination: "/products", permanent: true },
       { source: "/product/:slug", destination: "/products/:slug", permanent: true },
       { source: "/category/:slug", destination: "/categories/:slug", permanent: true },
+      // retired RO line; links to these were shared on WhatsApp
+      { source: "/products/bharatvolt-aquaneer", destination: "/ro", permanent: true },
+      { source: "/products/bharatvolt-aquaneer-pro", destination: "/ro", permanent: true },
+      { source: "/products/bharatvolt-aquaneer-copper", destination: "/ro", permanent: true },
+      { source: "/products/aqua-royal-blue-ro-cabinet", destination: "/ro", permanent: true },
     ];
   },
 };

@@ -4,10 +4,11 @@ import { EnquireButton } from '@/components/enquiry/enquiry'
 import { Reveal } from '@/components/motion/reveal'
 import { CtaBand } from '@/components/blocks'
 import { services } from '@/content/site-content'
+import { PlanCards } from '@/components/ro/plan-cards'
 
 export const metadata: Metadata = {
   title: 'Fitting and service',
-  description: 'Chimney installation and cleaning, RO installation and service, cooler repair and electrical fittings at home in Jaipur.',
+  description: 'Aerixa and RO service plans at ₹3,000 a year, RO rental from ₹500 a month, chimney installation and cleaning, RO installation and service, cooler repair and electrical fittings at home in Jaipur.',
 }
 
 const STEPS = [
@@ -26,7 +27,12 @@ export default function ServicesPage() {
         <div className="pt-2"><EnquireButton size="lg" product="Home service">Book a visit</EnquireButton></div>
       </PageHeader>
 
-      <Section>
+      <Section id="plans" className="scroll-mt-16">
+        <SectionHeader title="Service plans" lead="A fixed yearly price for your Aerixa appliances or your RO, and RO rental" />
+        <PlanCards order={['aerixa-annual', 'ro-annual', 'ro-rental']} />
+      </Section>
+
+      <Section className="pt-0 md:pt-0">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={(i % 3) * 0.05}>
