@@ -4,13 +4,13 @@ import { Reveal } from '@/components/motion/reveal'
 import { CtaBand } from '@/components/blocks'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { ProductCard } from '@/components/product/product-card'
-import { ROSpotlight } from '@/components/home/ro-spotlight'
+import Image from 'next/image'
 import { productsIn } from '@/content/products'
 import { roServices } from '@/content/site-content'
 
 export const metadata: Metadata = {
   title: 'RO water purifiers and RO service',
-  description: 'BharatVolt Aquaneer and Aqua Royal Blue RO purifiers, and RO installation, filter change, repair and yearly maintenance for every brand in Jaipur.',
+  description: 'Seven RO purifiers to buy or rent, and RO installation, filter change, repair and yearly maintenance for every brand in Jaipur.',
 }
 
 const STEPS = [
@@ -30,21 +30,23 @@ export default function ROPage() {
               Clean water at home, and someone to call when it changes
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              We sell our own BharatVolt Aquaneer purifiers and the Aqua Royal Blue cabinet, and service every RO brand in Jaipur: installation, filter and membrane change, repair and yearly maintenance.
+              We sell and rent seven RO purifiers, and service every RO brand in Jaipur: installation, filter and membrane change, repair and yearly maintenance.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="lg" product="RO service">Book an RO service</EnquireButton>
-              <EnquireButton size="lg" variant="outline" product="BharatVolt Aquaneer">Ask Aquaneer price</EnquireButton>
+              <EnquireButton size="lg" variant="outline" product="RO purifier">Ask purifier prices</EnquireButton>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <ROSpotlight />
+            <div className="relative aspect-square w-full">
+              <Image src="/products/ro/aqua-grand-plus-black.webp" alt="Aqua Grand+ RO purifier" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
+            </div>
           </Reveal>
         </div>
       </section>
 
       <Section>
-        <SectionHeader title="Purifiers we sell" lead="Our own Aquaneer line and the Aqua Royal Blue cabinet, fitted and serviced by the shop that sold them" />
+        <SectionHeader title="Purifiers we sell" lead="Seven models, fitted and serviced by the shop that sold them" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {productsIn('ro').map(p => <ProductCard key={p.slug} p={p} />)}
         </div>

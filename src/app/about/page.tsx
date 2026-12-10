@@ -5,7 +5,7 @@ import { Reveal } from '@/components/motion/reveal'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Bharat Volt is an appliance showroom in Jhotwara, Jaipur: BharatVolt RO purifiers and RO service, and an authorised Aerixa dealer.',
+  description: 'Bharat Volt is an appliance showroom in Jhotwara, Jaipur: RO purifiers for sale and rent, RO service plans, and an authorised Aerixa dealer.',
 }
 
 const VALUES = [

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: '%s | Bharat Volt',
   },
   description:
-    'BharatVolt Aquaneer RO purifiers, RO service for every brand, and Aerixa chimneys, hobs and geysers at Bharat Volt, Jhotwara, Jaipur. Ask the price on WhatsApp.',
+    'RO purifiers for sale and rent, RO service plans for every brand, and Aerixa chimneys, hobs and geysers at Bharat Volt, Jhotwara, Jaipur. Ask the price on WhatsApp.',
   openGraph: { type: 'website', locale: 'en_IN', siteName: site.name },
   robots: { index: true, follow: true },
 }
