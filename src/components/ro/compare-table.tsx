@@ -5,7 +5,7 @@ const ALL = ['Storage', 'Purification rate', 'Max input TDS', 'Warranty']
 
 /** Model-specific differences side by side; what every model shares is stated once above */
 export function CompareTable() {
-  const shared = RO_COMMON_SPECS.filter(s => ALL.includes(s.label)).map(s => `${s.label.toLowerCase()} ${s.value}`).join(' · ')
+  const shared = RO_COMMON_SPECS.filter(s => ALL.includes(s.label)).map(s => `${s.label}: ${s.value}`).join(' · ')
   return (
     <div className="space-y-4">
       <p className="text-sm text-soft-foreground">All models: {shared}.</p>
