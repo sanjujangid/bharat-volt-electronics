@@ -52,11 +52,11 @@ export function VisitCard() {
 function Row({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[18px_1fr] gap-3">
-      <Icon className="mt-1 size-[18px] text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
-      <div>
-        <dt className="sr-only">{label}</dt>
-        <dd>{children}</dd>
-      </div>
+      <dt>
+        <Icon className="mt-1 size-[18px] text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
+        <span className="sr-only">{label}</span>
+      </dt>
+      <dd>{children}</dd>
     </div>
   )
 }

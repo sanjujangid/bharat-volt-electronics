@@ -73,8 +73,8 @@ export const RO_COMMON_SPECS: { label: string; value: string }[] = [
 
 const common = (label: string) => RO_COMMON_SPECS.find(s => s.label === label)!
 
-const BLACK = '#151517'
-const WHITE = '#f1f1ee'
+const BLACK = 'oklch(0.197 0.004 286)'
+const WHITE = 'oklch(0.957 0.004 106.5)'
 const img = (name: string) => `/products/ro/${name}.webp`
 
 type ROIn = Pick<Product, 'slug' | 'name' | 'series' | 'tagline' | 'description' | 'features'> & { colours: Colour[]; purification: string }
@@ -164,7 +164,7 @@ export const products: Product[] = [
     tagline: 'A tank you can lift out and wash',
     description: 'Aqua Veda keeps things simple to live with: the storage tank lifts out for cleaning, LED indicators show what the purifier is doing, and the Zinc, Copper and Alkaline stage finishes the water after RO. It comes in four body colours to suit the kitchen.',
     purification: 'RO + Zinc + Copper + Alkaline',
-    colours: [{ label: 'Black', swatch: BLACK, image: img('aqua-veda-black') }, { label: 'Aqua', swatch: '#5fc4c8' }, { label: 'White', swatch: WHITE }, { label: 'Blue', swatch: '#7c9fd6' }],
+    colours: [{ label: 'Black', swatch: BLACK, image: img('aqua-veda-black') }, { label: 'Aqua', swatch: 'oklch(0.762 0.094 198.8)' }, { label: 'White', swatch: WHITE }, { label: 'Blue', swatch: 'oklch(0.698 0.09 259.2)' }],
     features: ['Detachable tank', 'LED indicators', 'Four colours'],
   }),
   ro({

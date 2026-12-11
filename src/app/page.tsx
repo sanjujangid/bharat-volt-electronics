@@ -4,7 +4,7 @@ import { EnquireButton } from '@/components/enquiry/enquiry'
 import { HeroLineup } from '@/components/home/hero-lineup'
 import { AerixaStrip } from '@/components/home/aerixa-strip'
 import { Lineup } from '@/components/ro/lineup'
-import { GlanceTiles } from '@/components/ro/glance-tiles'
+import { SpecBand } from '@/components/ro/spec-band'
 import { PlanCards } from '@/components/ro/plan-cards'
 import { CompareTable } from '@/components/ro/compare-table'
 import { InsidePurifier } from '@/components/inside/inside-purifier'
@@ -53,10 +53,7 @@ export default function HomePage() {
       </Section>
 
       {/* At a glance */}
-      <Section className="pt-0 md:pt-0">
-        <SectionHeader title="What every model gives you" lead="Approximate figures; your technician sets the purifier to your water" />
-        <Reveal><GlanceTiles /></Reveal>
-      </Section>
+      <SpecBand />
 
       <InsidePurifier />
 

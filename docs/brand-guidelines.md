@@ -21,26 +21,28 @@ An appliance showroom in Jhotwara, Jaipur. RO sale and service is the main work:
 
 Lockup: spark-gap bolt, then **BHARATVOLT** in capitals (Manrope 600, tracking 0.14em, one colour: foreground, or white on dark), with **ELECTRONICS** left-aligned underneath at half the size, Manrope 500, tracking 0.5em, muted. No two-tone wordmark, no rules.
 
-The mark is a bolt cut corner to corner by a hairline spark gap into two copper shards: copper-light above, copper-deep below. Paths live in `src/components/layout/logo.tsx` (`BOLT_UPPER`, `BOLT_LOWER`) and are reused by the favicon (`src/app/icon.svg`, on a near-black rounded square) and the RO fascia. No glow, outline or gradient. Minimum size: mark 16px, full lockup 120px wide. Clear space: the mark's height on every side.
+The mark is a bolt cut corner to corner by a hairline spark gap into two teal shards: light teal (`--copper-light`) above, deep teal (`--copper-deep`) below. Paths live in `src/components/layout/logo.tsx` (`BOLT_UPPER`, `BOLT_LOWER`) and are reused by the favicon (`src/app/icon.svg`, on an ink rounded square), the installed-app icons (`npm run icons`) and the RO fascia. No glow, outline or gradient. Minimum size: mark 16px, full lockup 120px wide. Clear space: the mark's height on every side.
 
 ## Colour
 
-Dark is the default theme; visitors can switch to light with the sun/moon button (saved in `localStorage` as `bv-theme`). Graphite surfaces and one ember-copper accent, taken from the gas flame and copper ducting. The richness lives in the 3D product, not in the chrome.
+The theme follows the visitor's system (light or dark) by default; the header button cycles System → Light → Dark and saves the choice in `localStorage` as `bv-theme`. Blue-slate neutrals and one calm teal accent: the colour of clean water, between trust (blue) and health (green), and easy on the eyes. Every value is OKLCH; `src/lib/color.test.ts` fails the build if a pair below drops under WCAG 2.2 AA (body text AAA 7:1). Token names `--copper*` are historical and hold the teal accent.
 
-| Role | Token | Dark (default) | Light |
+| Role | Token | Dark | Light |
 |---|---|---|---|
-| Page | `--background` | `#0b0b0d` | `#f6f6f5` |
-| Card | `--card` | `#131315` | `#ffffff` |
-| Raised | `--secondary` | `#1e1e21` | `#eeedeb` |
-| Text primary | `--foreground` | `#f1efec` | `#141416` |
-| Text secondary | `--soft-foreground` | `#b4b1ac` | `#45444a` |
-| Text muted (meta) | `--muted-foreground` | `#8c8a86` | `#68676d` |
-| Accent / CTA | `--primary` | `#e07a3f` with dark text (5.4:1) | `#b4501f` with white text (5.1:1) |
-| Bolt facets | `--copper-light` / `--copper-deep` | `#f2a36f` / `#a8502a` | `#d9692f` / `#8a3a14` |
-| Dark band, footer | `--ink` | `#08080a` | `#141416` |
-| Hairline | `--border` | text at 8% | text at 9% |
+| Page | `--background` | `oklch(0.17 0.018 225)` | `oklch(0.975 0.004 225)` |
+| Card | `--card` | `oklch(0.205 0.018 225)` | `oklch(1 0 0)` |
+| Raised | `--secondary` | `oklch(0.25 0.018 225)` | `oklch(0.955 0.008 225)` |
+| Text primary | `--foreground` | `oklch(0.95 0.008 225)` (≥ 7:1) | `oklch(0.22 0.02 225)` (≥ 7:1) |
+| Text secondary | `--soft-foreground` | `oklch(0.8 0.01 225)` | `oklch(0.38 0.02 225)` |
+| Text muted (meta) | `--muted-foreground` | `oklch(0.68 0.015 225)` | `oklch(0.5 0.02 225)` |
+| Accent / CTA | `--primary` | `oklch(0.76 0.11 200)` with dark text (9:1) | `oklch(0.5 0.1 200)` with white text (5.6:1) |
+| Accent as text | `--copper` | `oklch(0.76 0.11 200)` | `oklch(0.48 0.1 200)` |
+| Bolt facets | `--copper-light` / `--copper-deep` | `oklch(0.84 0.09 200)` / `oklch(0.55 0.1 200)` | `oklch(0.8 0.1 200)` / `oklch(0.4 0.09 200)` |
+| Dark band, footer | `--ink` | `oklch(0.13 0.018 225)` | `oklch(0.23 0.035 225)` |
+| Input border | `--input` | text at 40% (≥ 3:1) | text at 50% (≥ 3:1) |
+| Hairline | `--border` | text at 9% | text at 10% |
 
-Copper marks the main action (Enquire), the logo mark and small signals only. Inside the 3D models materials keep their real colour: brushed steel, black glass, brass burners, blue gas flame, and a copper rim light. No blue in the chrome, no WhatsApp green outside WhatsApp itself.
+Teal marks the main action (Enquire), the logo mark and small signals only. Product photos keep their real colours. No WhatsApp green outside WhatsApp itself. Dark surfaces are blue-slate, never pure black.
 
 ## Type
 

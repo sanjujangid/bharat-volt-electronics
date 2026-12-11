@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { enquiryLabel, glanceTiles, knowMoreMessage, otherColours, planEnquiryLabel, switchableColours } from './ro.ts'
+import { enquiryLabel, knowMoreMessage, otherColours, planEnquiryLabel, specStats, switchableColours } from './ro.ts'
 import { getProduct } from '../content/products.ts'
 import { PLANS } from '../content/plans.ts'
 
@@ -28,14 +28,14 @@ test('plan enquiry label carries price and period', () => {
   assert.equal(planEnquiryLabel(PLANS[0]), 'RO Rental Plan (₹500/month)')
 })
 
-test('glance tiles match the owner specs', () => {
-  assert.deepEqual(glanceTiles(), [
-    { value: '7–9', label: 'purification stages' },
-    { value: '12–15 L', label: 'per hour' },
-    { value: '2,500', label: 'max input TDS (ppm)' },
-    { value: '10–15 L', label: 'storage' },
-    { value: '24–36 W', label: 'power use' },
-    { value: '1 year', label: 'comprehensive warranty' },
+test('spec band stats match the owner specs, hero first', () => {
+  assert.deepEqual(specStats(), [
+    { value: '7–9', unit: 'stages', label: 'Purification stages' },
+    { value: '12–15', unit: 'L/hr', label: 'Purification rate' },
+    { value: '2,500', unit: 'ppm', label: 'Max input TDS' },
+    { value: '10–15', unit: 'L', label: 'Storage tank' },
+    { value: '24–36', unit: 'W', label: 'Power use' },
+    { value: '1', unit: 'year', label: 'Comprehensive warranty' },
   ])
 })
 

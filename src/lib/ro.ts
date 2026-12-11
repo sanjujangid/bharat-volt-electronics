@@ -19,12 +19,13 @@ export const knowMoreMessage = (p: Product, colour?: Colour): string =>
 
 export const planEnquiryLabel = (plan: Plan): string => `${plan.name} (${plan.price}${plan.period})`
 
-/** The launch-page number tiles, from the owner's common specs */
-export const glanceTiles = (): { value: string; label: string }[] => [
-  { value: '7–9', label: 'purification stages' },
-  { value: '12–15 L', label: 'per hour' },
-  { value: '2,500', label: 'max input TDS (ppm)' },
-  { value: '10–15 L', label: 'storage' },
-  { value: '24–36 W', label: 'power use' },
-  { value: '1 year', label: 'comprehensive warranty' },
+/** The spec band's stats, from the owner's common specs; index 0 is the hero stat */
+export const specStats = (): { value: string; unit: string; label: string }[] => [
+  { value: '7–9', unit: 'stages', label: 'Purification stages' },
+  { value: '12–15', unit: 'L/hr', label: 'Purification rate' },
+  { value: '2,500', unit: 'ppm', label: 'Max input TDS' },
+  { value: '10–15', unit: 'L', label: 'Storage tank' },
+  { value: '24–36', unit: 'W', label: 'Power use' },
+  { value: '1', unit: 'year', label: 'Comprehensive warranty' },
 ]
+

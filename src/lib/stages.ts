@@ -1,4 +1,4 @@
-/** The purification stages shown in "Inside the purifier", and the rules for when its 3D view runs */
+/** The purification stages shown in "Inside the purifier" */
 
 export const STAGES: { name: string; does: string }[] = [
   { name: 'Pre-filter', does: 'Catches sand, rust and visible dirt before anything else' },
@@ -12,19 +12,10 @@ export const STAGES: { name: string; does: string }[] = [
   { name: 'Alkaline and Zinc', does: 'Lifts the pH and adds zinc for a softer, fuller taste' },
 ]
 
-/** Stage index for a scroll progress in [0, 1]; out-of-range progress is clamped */
-export function stageAt(progress: number, n: number): number {
-  const p = Math.min(Math.max(progress, 0), 1)
-  return Math.min(n - 1, Math.floor(p * n))
-}
+/** The nine stages grouped into the three jobs a buyer cares about, in stage order */
+export const STAGE_GROUPS: { title: string; line: string; stages: string[] }[] = [
+  { title: 'Catches the dirt', line: 'Sand, rust, silt, chlorine and bad smell.', stages: ['Pre-filter', 'Sediment', 'Carbon'] },
+  { title: 'Makes it safe', line: 'Dissolved salts, heavy metals, bacteria and viruses.', stages: ['RO membrane', 'UV', 'UF'] },
+  { title: 'Gives back taste', line: 'The right minerals, a trace of copper and a softer taste.', stages: ['TDS adjuster', 'Copper', 'Alkaline and Zinc'] },
+]
 
-export type Env = { webgl: () => boolean; reducedMotion: boolean; saveData: boolean; deviceMemory?: number }
-
-/**
- * 3D runs only with motion allowed, no data saver, more than 2 GB of memory
- * (unknown counts as enough) and WebGL. The WebGL probe opens a GPU context,
- * so it runs last, only when every cheap check has passed.
- */
-export function canUse3D(e: Env): boolean {
-  return !e.reducedMotion && !e.saveData && (e.deviceMemory === undefined || e.deviceMemory > 2) && e.webgl()
-}

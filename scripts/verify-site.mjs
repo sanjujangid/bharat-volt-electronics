@@ -1,7 +1,8 @@
 /**
  * Checks a running production build of the site:
- *   1. three.js (WebGLRenderer) is not in the JS a page loads up front, only
- *      after scrolling to "Inside the purifier", and then exactly one canvas;
+ *   1. no 3D: no WebGLRenderer in any JS after a full scroll, no canvas, and
+ *      "Inside the purifier" is at most two screens tall with nothing sticky inside;
+ *      server HTML of / carries the Inside cards and the final spec numbers;
  *   2. no page scrolls sideways at 390 or 1366 px, and the compare table
  *      scrolls inside its own box with the model column pinned.
  *
@@ -20,28 +21,35 @@ const check = (ok, msg) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (
 
 const browser = await chromium.launch({ executablePath: exe, args: ['--ignore-gpu-blocklist'] })
 try {
+  const html = await (await fetch(base + '/')).text()
+  for (const text of ['Catches the dirt', 'Alkaline and Zinc', '2,500', '12–15']) check(html.includes(text), `/: server HTML contains "${text}"`)
+  const inside = html.slice(html.indexOf('id="inside"'), html.indexOf('</section>', html.indexOf('id="inside"')))
+  check(!/opacity:\s*0[.,;"]/.test(inside), '/: server HTML shows the Inside chips (no opacity 0)')
+  check(!inside.includes('stroke-dasharray="0 1"'), '/: server HTML draws the Inside water line')
+
   for (const path of ['/', '/ro']) {
     const page = await browser.newPage({ viewport: PHONE })
-    let scrolled = false
-    let early = 0
-    let late = 0
+    let webgl = 0
     page.on('response', async r => {
       if (!r.url().endsWith('.js')) return
-      const body = await r.text().catch(() => '')
-      if (!body.includes('WebGLRenderer')) return
-      if (scrolled) late++
-      else early++
+      if ((await r.text().catch(() => '')).includes('WebGLRenderer')) webgl++
     })
     await page.goto(base + path, { waitUntil: 'networkidle' })
-    check(early === 0, `${path}: no three.js before scrolling (${early} chunk(s))`)
-    scrolled = true
-    const top = await page.evaluate(() => document.getElementById('inside').getBoundingClientRect().top + scrollY)
-    await page.evaluate(y => scrollTo(0, y), top + 200)
-    await page.waitForFunction(() => document.querySelectorAll('canvas').length > 0, null, { timeout: 20000 }).catch(() => {})
-    await page.waitForTimeout(1000)
-    check(late > 0, `${path}: three.js arrives after scrolling to #inside`)
-    const canvases = await page.evaluate(() => document.querySelectorAll('canvas').length)
-    check(canvases === 1, `${path}: exactly one canvas (${canvases})`)
+    const h = await page.evaluate(() => document.body.scrollHeight)
+    for (let y = 0; y < h; y += 600) { await page.evaluate(v => scrollTo(0, v), y); await page.waitForTimeout(60) }
+    await page.waitForTimeout(500)
+    check(webgl === 0, `${path}: no three.js loaded (${webgl} chunk(s))`)
+    const r = await page.evaluate(() => {
+      const inside = document.getElementById('inside')
+      return {
+        canvases: document.querySelectorAll('canvas').length,
+        ratio: inside.getBoundingClientRect().height / innerHeight,
+        sticky: [...inside.querySelectorAll('*')].some(el => getComputedStyle(el).position === 'sticky'),
+      }
+    })
+    check(r.canvases === 0, `${path}: no canvas (${r.canvases})`)
+    check(r.ratio <= 2, `${path} @390: #inside is at most 2 screens (${r.ratio.toFixed(2)})`)
+    check(!r.sticky, `${path}: nothing sticky inside #inside`)
     await page.close()
   }
 

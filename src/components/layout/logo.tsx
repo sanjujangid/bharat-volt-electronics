@@ -18,7 +18,7 @@ export function BoltMark({ className }: { className?: string }) {
 
 export default function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
   return (
-    <span className={cn('inline-flex items-center gap-3', className)} aria-label="BharatVolt Electronics">
+    <span role="img" className={cn('inline-flex items-center gap-3', className)} aria-label="BharatVolt Electronics">
       <BoltMark />
       <span className="flex flex-col gap-1.5 leading-none" aria-hidden="true">
         <span className={cn('text-[18px] font-semibold tracking-[0.14em]', inverted ? 'text-white' : 'text-foreground')}>

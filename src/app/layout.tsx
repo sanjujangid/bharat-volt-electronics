@@ -23,11 +23,19 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-export const viewport: Viewport = { themeColor: '#0b0b0d', width: 'device-width', initialScale: 1 }
+// hex, not oklch: some browsers ignore oklch in the theme-color meta. Values are --background per theme.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f7f9' },
+    { media: '(prefers-color-scheme: dark)', color: '#071115' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`dark ${manrope.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${manrope.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

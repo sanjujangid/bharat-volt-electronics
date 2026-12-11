@@ -4,91 +4,95 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Brand: calm water teal (hue 200) on blue-slate neutrals (hue 225).
+   All colours are OKLCH; WCAG pairs are enforced by src/lib/color.test.ts.
+   Token names "copper*" are historical: they now hold the teal accent. */
+
 /* Light theme */
 :root {
-  --background: #f6f6f5;
-  --foreground: #141416;
-  --card: #ffffff;
-  --card-foreground: #141416;
-  --popover: #ffffff;
-  --popover-foreground: #141416;
-  --primary: #b4501f;            /* ember copper, 5.1:1 with white */
-  --primary-hover: #96401a;
-  --primary-foreground: #ffffff;
-  --copper: #b4501f;             /* accent used as text/ink, 5.1:1 on white */
-  --copper-deep: #8a3a14;
-  --copper-light: #d9692f;
-  --secondary: #eeedeb;
-  --secondary-hover: #e4e3e0;
-  --secondary-foreground: #141416;
-  --muted: #eeedeb;
-  --muted-foreground: #68676d;
-  --soft-foreground: #45444a;
-  --accent: #eeedeb;
-  --accent-foreground: #141416;
-  --tint: #fbeee6;
-  --destructive: #dc2626;
-  --border: rgb(20 20 22 / 0.09);
-  --input: rgb(20 20 22 / 0.16);
-  --ring: #b4501f;
-  --ink: #141416;                /* dark band and footer */
-  --ink-hover: #232326;
-  --shadow-float: 0 8px 24px rgb(20 20 22 / 0.08);
-  --glass-edge: rgb(255 255 255 / 0.7);
-  --glass-highlight: rgb(255 255 255 / 0.8);
+  --background: oklch(0.975 0.004 225);
+  --foreground: oklch(0.22 0.02 225);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.02 225);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.02 225);
+  --primary: oklch(0.5 0.1 200);           /* teal, 5.6:1 with white */
+  --primary-hover: oklch(0.44 0.09 200);
+  --primary-foreground: oklch(1 0 0);
+  --copper: oklch(0.48 0.1 200);           /* accent as text, 5.6:1 on background */
+  --copper-deep: oklch(0.4 0.09 200);
+  --copper-light: oklch(0.8 0.1 200);      /* accent on the ink band */
+  --secondary: oklch(0.955 0.008 225);
+  --secondary-hover: oklch(0.93 0.01 225);
+  --secondary-foreground: oklch(0.22 0.02 225);
+  --muted: oklch(0.955 0.008 225);
+  --muted-foreground: oklch(0.5 0.02 225);
+  --soft-foreground: oklch(0.38 0.02 225);
+  --accent: oklch(0.955 0.008 225);
+  --accent-foreground: oklch(0.22 0.02 225);
+  --tint: oklch(0.95 0.03 200);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.22 0.02 225 / 0.1);
+  --input: oklch(0.22 0.02 225 / 0.5);     /* nudged for WCAG 1.4.11: was rgb(20 20 22 / 0.16), 1.4:1 */
+  --ring: oklch(0.5 0.1 200);
+  --ink: oklch(0.23 0.035 225);            /* dark band and footer */
+  --ink-hover: oklch(0.29 0.035 225);
+  --shadow-float: 0 8px 24px oklch(0.22 0.02 225 / 0.08);
+  --glass-edge: oklch(1 0 0 / 0.7);
+  --glass-highlight: oklch(1 0 0 / 0.8);
 
   /* product drawings */
-  --viz-wall-a: #f4f4f3;
-  --viz-wall-b: #e8e7e5;
-  --viz-line: rgb(20 20 22 / 0.05);
-  --viz-counter: #dbdad7;
-  --viz-counter-edge: #cbcac6;
-  --viz-label: #68676d;
+  --viz-wall-a: oklch(0.97 0.004 225);
+  --viz-wall-b: oklch(0.93 0.006 225);
+  --viz-line: oklch(0.22 0.02 225 / 0.05);
+  --viz-counter: oklch(0.885 0.006 225);
+  --viz-counter-edge: oklch(0.84 0.008 225);
+  --viz-label: oklch(0.5 0.02 225);
 
   --radius: 10px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
-/* Dark theme (default) */
+/* Dark theme */
 .dark {
-  --background: #0b0b0d;
-  --foreground: #f1efec;
-  --card: #131315;
-  --card-foreground: #f1efec;
-  --popover: #18181b;
-  --popover-foreground: #f1efec;
-  --primary: #e07a3f;            /* ember copper, 5.4:1 with near-black text */
-  --primary-hover: #ea8b52;
-  --primary-foreground: #121214;
-  --copper: #e07a3f;
-  --copper-deep: #a8502a;
-  --copper-light: #f2a36f;
-  --secondary: #1e1e21;
-  --secondary-hover: #27272b;
-  --secondary-foreground: #f1efec;
-  --muted: #1e1e21;
-  --muted-foreground: #8c8a86;
-  --soft-foreground: #b4b1ac;
-  --accent: #1e1e21;
-  --accent-foreground: #f1efec;
-  --tint: rgb(224 122 63 / 0.14);
-  --destructive: #ef5350;
-  --border: rgb(241 239 236 / 0.08);
-  --input: rgb(241 239 236 / 0.14);
-  --ring: #e07a3f;
-  --ink: #08080a;
-  --ink-hover: #1e1e21;
-  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.4);
-  --glass-edge: rgb(241 239 236 / 0.1);
-  --glass-highlight: rgb(241 239 236 / 0.06);
+  --background: oklch(0.17 0.018 225);
+  --foreground: oklch(0.95 0.008 225);
+  --card: oklch(0.205 0.018 225);
+  --card-foreground: oklch(0.95 0.008 225);
+  --popover: oklch(0.22 0.018 225);
+  --popover-foreground: oklch(0.95 0.008 225);
+  --primary: oklch(0.76 0.11 200);         /* teal, 9:1 with dark text */
+  --primary-hover: oklch(0.8 0.1 200);
+  --primary-foreground: oklch(0.18 0.02 225);
+  --copper: oklch(0.76 0.11 200);
+  --copper-deep: oklch(0.55 0.1 200);
+  --copper-light: oklch(0.84 0.09 200);
+  --secondary: oklch(0.25 0.018 225);
+  --secondary-hover: oklch(0.29 0.018 225);
+  --secondary-foreground: oklch(0.95 0.008 225);
+  --muted: oklch(0.25 0.018 225);
+  --muted-foreground: oklch(0.68 0.015 225);
+  --soft-foreground: oklch(0.8 0.01 225);
+  --accent: oklch(0.25 0.018 225);
+  --accent-foreground: oklch(0.95 0.008 225);
+  --tint: oklch(0.76 0.11 200 / 0.14);
+  --destructive: oklch(0.68 0.19 25);
+  --border: oklch(0.95 0.008 225 / 0.09);
+  --input: oklch(0.95 0.008 225 / 0.4);    /* nudged for WCAG 1.4.11: was rgb(241 239 236 / 0.14) */
+  --ring: oklch(0.76 0.11 200);
+  --ink: oklch(0.13 0.018 225);
+  --ink-hover: oklch(0.25 0.018 225);
+  --shadow-float: 0 8px 24px oklch(0 0 0 / 0.4);
+  --glass-edge: oklch(0.95 0.008 225 / 0.1);
+  --glass-highlight: oklch(0.95 0.008 225 / 0.06);
 
-  --viz-wall-a: #19191c;
-  --viz-wall-b: #131315;
-  --viz-line: rgb(241 239 236 / 0.04);
-  --viz-counter: #222225;
-  --viz-counter-edge: #2c2c30;
-  --viz-label: #8c8a86;
+  --viz-wall-a: oklch(0.22 0.018 225);
+  --viz-wall-b: oklch(0.205 0.018 225);
+  --viz-line: oklch(0.95 0.008 225 / 0.04);
+  --viz-counter: oklch(0.255 0.018 225);
+  --viz-counter-edge: oklch(0.29 0.018 225);
+  --viz-label: oklch(0.68 0.015 225);
   color-scheme: dark;
 }
 
