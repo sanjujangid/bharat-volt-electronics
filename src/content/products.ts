@@ -40,7 +40,7 @@ export const cardEyebrow = (p: Product): string => p.series ?? p.brand
 /** Meta description line per brand */
 export const brandMeta: Record<Product['brand'], string> = {
   Aerixa: 'Authorised Aerixa dealer in Jaipur.',
-  RO: 'Sold, fitted, rented and serviced by Bharat Volt in Jaipur.',
+  RO: 'Sold, fitted, rented and serviced by Bharat Volt in Jaipur and Vasai-Virar.',
 }
 
 export const categories: { slug: CategorySlug; name: string; summary: string }[] = [

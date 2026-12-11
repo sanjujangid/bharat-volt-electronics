@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import Logo from './logo'
 import { NAV } from '@/config/nav'
-import { site, addressOneLine, mapsUrl } from '@/config/site'
+import { site, addressOneLine, mapsUrl, branchOneLine, branchMapsUrl } from '@/config/site'
+import { RegistrationBadges } from '@/components/registration-badges'
 import { categories } from '@/content/products'
 
 export default function Footer() {
@@ -24,19 +25,29 @@ export default function Footer() {
           <FooterLink href="/warranty">Warranty</FooterLink>
         </FooterCol>
 
-        <FooterCol title="Showroom">
+        <FooterCol title="Stores">
+          <p className="text-sm font-medium text-white/90">Jaipur</p>
           <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm leading-relaxed transition-colors hover:text-white">
             {addressOneLine}
           </a>
-          <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="font-mono text-sm transition-colors hover:text-white">{site.phone}</a>
           {site.hours.map(h => (
             <p key={h.days} className="text-sm">{h.days}: {h.time}</p>
           ))}
+          <p className="mt-2 text-sm font-medium text-white/90">Vasai-Virar</p>
+          <a href={branchMapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm leading-relaxed transition-colors hover:text-white">
+            {branchOneLine}, {site.branch.state}
+          </a>
+          <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="mt-2 font-mono text-sm transition-colors hover:text-white">{site.phone}</a>
         </FooterCol>
       </div>
       <div className="border-t border-white/10">
+        <div className="container-page py-6">
+          <RegistrationBadges className="text-white/80" />
+        </div>
+      </div>
+      <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.legalName}, Jaipur</p>
+          <p>© {new Date().getFullYear()} {site.legalName}</p>
           <div className="flex gap-4">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>

@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import { PageHeader, Section, SectionHeader } from '@/components/section'
 import { CtaBand, VisitCard } from '@/components/blocks'
 import { Reveal } from '@/components/motion/reveal'
+import { RegistrationBadges } from '@/components/registration-badges'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Bharat Volt is an appliance showroom in Jhotwara, Jaipur: RO purifiers for sale and rent, RO service plans, and an authorised Aerixa dealer.',
+  description: 'Bharat Volt sells and services RO purifiers in Jaipur and Vasai-Virar: RO purifiers for sale and rent, RO service plans, and an authorised Aerixa dealer. GST and MSME (Udyam) registered.',
 }
 
 const VALUES = [
@@ -18,8 +19,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        title="An appliance shop in Jhotwara"
-        lead="Bharat Volt sells, fits and services RO purifiers for homes in Jaipur, and is an authorised dealer for Aerixa kitchen appliances."
+        title="An appliance shop in Jaipur and Vasai-Virar"
+        lead="Bharat Volt sells, fits and services RO purifiers for homes in Jaipur and Vasai-Virar, and is an authorised dealer for Aerixa kitchen appliances."
       />
       <Section>
         <div className="grid gap-10 md:grid-cols-3 md:gap-8">
@@ -30,6 +31,13 @@ export default function AboutPage() {
             </Reveal>
           ))}
         </div>
+      </Section>
+      <Section className="pt-0 md:pt-0">
+        <SectionHeader title="A registered business" />
+        <p className="mb-6 max-w-2xl text-soft-foreground">
+          Bharat Volt Electronics is a GST registered Micro enterprise under MSME (Udyam). Our registered office is in Vasai-Virar, Maharashtra. Check either number on the government site.
+        </p>
+        <RegistrationBadges />
       </Section>
       <Section className="pt-0 md:pt-0">
         <SectionHeader title="Visit us" />

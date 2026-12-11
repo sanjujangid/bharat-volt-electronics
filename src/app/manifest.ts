@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Bharat Volt',
     short_name: 'Bharat Volt',
-    description: 'RO purifiers and service, and Aerixa kitchen appliances, fitted at home in Jaipur',
+    description: 'RO purifiers and service, and Aerixa kitchen appliances, fitted at home in Jaipur and Vasai-Virar',
     start_url: '/',
     display: 'standalone',
     background_color: '#0b0b0d',

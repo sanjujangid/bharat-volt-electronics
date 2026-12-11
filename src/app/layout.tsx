@@ -14,11 +14,11 @@ const plexMono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Bharat Volt, Jaipur: RO purifiers and service, Aerixa kitchen appliances',
+    default: 'Bharat Volt, Jaipur and Vasai-Virar: RO purifiers and service, Aerixa kitchen appliances',
     template: '%s | Bharat Volt',
   },
   description:
-    'RO purifiers for sale and rent, RO service plans for every brand, and Aerixa chimneys, hobs and geysers at Bharat Volt, Jhotwara, Jaipur. Ask the price on WhatsApp.',
+    'RO purifiers for sale and rent, RO service plans for every brand, and Aerixa chimneys, hobs and geysers at Bharat Volt in Jaipur and Vasai-Virar. Ask the price on WhatsApp.',
   openGraph: { type: 'website', locale: 'en_IN', siteName: site.name },
   robots: { index: true, follow: true },
 }

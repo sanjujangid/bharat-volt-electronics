@@ -13,6 +13,7 @@ export const site = {
   // TODO: real public email
   email: 'hello@bharatvolt.com',
 
+  /** Jaipur store */
   address: {
     line1: 'Shop No. 1, Nangal Puliya',
     line2: 'Opposite Vardhman Horizon, Jhotwara',
@@ -20,12 +21,51 @@ export const site = {
     state: 'Rajasthan',
     pincode: '302039',
   },
+  /** Vasai-Virar: sale and service, and the GST and Udyam registered office */
+  branch: {
+    line1: 'Flat No. 701, B Wing, Rashmi Classic',
+    line2: 'New Link Road',
+    city: 'Vasai Virar, Palghar',
+    state: 'Maharashtra',
+    pincode: '401209',
+  },
   // TODO: confirm opening hours
   hours: [
     { days: 'Monday to Saturday', time: '10:00 am to 8:30 pm' },
     { days: 'Sunday', time: '11:00 am to 5:00 pm' },
   ],
 } as const
+
+type Place = { line1: string; line2: string; city: string; state: string; pincode: string }
+const oneLine = (a: Place) => [a.line1, a.line2, `${a.city} ${a.pincode}`].join(', ')
+const maps = (a: Place) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${oneLine(a)}, ${a.state}`)}`
+
+export const branchOneLine = oneLine(site.branch)
+export const branchMapsUrl = maps(site.branch)
+
+/**
+ * Registrations shown as trust badges, each with the place it belongs to.
+ * The GSTIN is the Maharashtra one; add the Rajasthan GSTIN for the Jaipur
+ * store here when it is issued. The owner's legal name is never shown.
+ */
+export const registrations = [
+  {
+    kind: 'gst',
+    label: 'GST registered',
+    detail: `since April 2026, ${site.branch.state}`,
+    number: '27DGGPJ6914M1ZX',
+    location: site.branch,
+    verifyUrl: 'https://services.gst.gov.in/services/searchtp',
+  },
+  {
+    kind: 'udyam',
+    label: 'MSME (Udyam) registered',
+    detail: 'Micro enterprise',
+    number: 'UDYAM-MH-17-0240148',
+    location: site.branch,
+    verifyUrl: 'https://udyamregistration.gov.in/Udyam_Verify.aspx',
+  },
+] as const
 
 export const addressOneLine = [
   site.address.line1,

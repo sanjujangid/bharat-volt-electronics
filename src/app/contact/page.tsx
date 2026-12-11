@@ -5,13 +5,13 @@ import { EnquiryForm } from '@/components/enquiry/enquiry'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Visit Bharat Volt at Nangal Puliya, Jhotwara, Jaipur, or send an enquiry on WhatsApp.',
+  description: 'Visit Bharat Volt at Nangal Puliya, Jhotwara, Jaipur, or in Vasai-Virar, Maharashtra, or send an enquiry on WhatsApp.',
 }
 
 export default function ContactPage() {
   return (
     <>
-      <PageHeader title="Contact" lead="Send an enquiry and we reply on WhatsApp, or visit the showroom in Jhotwara." />
+      <PageHeader title="Contact" lead="Send an enquiry and we reply on WhatsApp, or visit us in Jhotwara, Jaipur or Vasai-Virar." />
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <VisitCard />

@@ -3,7 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Button } from '@/components/ui/button'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { Reveal } from '@/components/motion/reveal'
-import { site, addressOneLine, mapsUrl } from '@/config/site'
+import { site, addressOneLine, mapsUrl, branchOneLine, branchMapsUrl } from '@/config/site'
 import { faqs, testimonials } from '@/content/site-content'
 
 export function VisitCard() {
@@ -16,7 +16,8 @@ export function VisitCard() {
           <p className="text-soft-foreground">Compare models in person before you choose</p>
         </div>
         <dl className="space-y-4 text-[15px]">
-          <Row icon={MapPin} label="Address">
+          <Row icon={MapPin} label="Jaipur store">
+            <span className="block text-sm text-muted-foreground" aria-hidden="true">Jaipur store</span>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{addressOneLine}</a>
           </Row>
           <Row icon={Clock} label="Hours">
@@ -24,6 +25,10 @@ export function VisitCard() {
           </Row>
           <Row icon={Phone} label="Phone">
             <a href={tel} className="tap font-mono tabular hover:text-primary">{site.phone}</a>
+          </Row>
+          <Row icon={MapPin} label="Vasai-Virar">
+            <span className="block text-sm text-muted-foreground">Also in Vasai-Virar, {site.branch.state}: sale and service</span>
+            <a href={branchMapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{branchOneLine}</a>
           </Row>
         </dl>
         <div className="flex flex-wrap gap-2">

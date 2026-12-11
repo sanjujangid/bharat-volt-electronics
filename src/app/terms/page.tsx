@@ -12,7 +12,7 @@ export default function TermsPage() {
         <Prose>
           <h2>About this site</h2>
           <p>
-            This website is run by {site.legalName}, Jaipur, to show our products and services. Nothing is sold or paid for on the site itself; purchases are agreed with us directly on WhatsApp, by phone or at the showroom.
+            This website is run by {site.legalName} (registered office: Vasai-Virar, Maharashtra; store: Jhotwara, Jaipur) to show our products and services. Nothing is sold or paid for on the site itself; purchases are agreed with us directly on WhatsApp, by phone or at the showroom.
           </p>
           <h2>Prices and specifications</h2>
           <ul>
