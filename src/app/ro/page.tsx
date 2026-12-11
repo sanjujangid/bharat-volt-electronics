@@ -82,7 +82,7 @@ export default function ROPage() {
         <SectionHeader title="How a service visit works" />
         <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
           {STEPS.map((s, i) => (
-            <Reveal key={s.n} delay={i * 0.05} className="space-y-2 border-t pt-6">
+            <Reveal key={s.n} as="li" delay={i * 0.05} className="space-y-2 border-t pt-6">
               <p className="font-mono text-sm text-copper">{s.n}</p>
               <h3 className="text-lg">{s.title}</h3>
               <p className="text-soft-foreground">{s.body}</p>

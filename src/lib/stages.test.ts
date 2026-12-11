@@ -16,11 +16,23 @@ test('nine stages in order, each with a line on what it does', () => {
 })
 
 test('3D only where it will run well', () => {
-  const ok = { webgl: true, reducedMotion: false, saveData: false, deviceMemory: 8 }
+  const ok = { webgl: () => true, reducedMotion: false, saveData: false, deviceMemory: 8 }
   assert.equal(canUse3D(ok), true)
-  assert.equal(canUse3D({ ...ok, webgl: false }), false)
+  assert.equal(canUse3D({ ...ok, webgl: () => false }), false)
   assert.equal(canUse3D({ ...ok, reducedMotion: true }), false)
   assert.equal(canUse3D({ ...ok, saveData: true }), false)
   assert.equal(canUse3D({ ...ok, deviceMemory: 2 }), false)
   assert.equal(canUse3D({ ...ok, deviceMemory: undefined }), true)
+})
+
+test('WebGL is probed only after the cheap checks pass', () => {
+  let probes = 0
+  const webgl = () => { probes++; return true }
+  const base = { webgl, reducedMotion: false, saveData: false, deviceMemory: 8 }
+  canUse3D({ ...base, reducedMotion: true })
+  canUse3D({ ...base, saveData: true })
+  canUse3D({ ...base, deviceMemory: 1 })
+  assert.equal(probes, 0)
+  canUse3D(base)
+  assert.equal(probes, 1)
 })

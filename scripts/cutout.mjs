@@ -5,6 +5,11 @@
  * then trims, paints over any claim badges (patch: [left, top, width, height]
  * rects in output pixels) and writes public/products/ro/<out>.webp.
  *
+ * Supply chain: the background-removal library is fetched from esm.sh at run
+ * time, version-pinned but without an integrity hash (esm.sh resolves its
+ * dependencies when fetched). It runs only on this machine, inside a sandboxed
+ * page, and its output is re-encoded by sharp; nothing from it ships.
+ *
  *   npm run cutouts            all entries
  *   npm run cutouts brio-black,atlas-black   some entries (maskFrom sources must be listed first)
  */

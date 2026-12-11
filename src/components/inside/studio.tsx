@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 
@@ -60,34 +60,5 @@ export function Studio() {
       <directionalLight position={[2.5, 1.2, -2.5]} intensity={0.9} color="#e07a3f" />
       <ambientLight intensity={0.08} />
     </>
-  )
-}
-
-/** Soft contact shadow sized to the model footprint, darker at the core */
-export function ContactShadow({ footprint, y }: { footprint: [number, number]; y: number }) {
-  const tex = useMemo(() => {
-    const n = 512
-    const c = document.createElement('canvas')
-    c.width = c.height = n
-    const ctx = c.getContext('2d')!
-    const wide = ctx.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2)
-    wide.addColorStop(0, 'rgba(0,0,0,0.38)')
-    wide.addColorStop(0.55, 'rgba(0,0,0,0.14)')
-    wide.addColorStop(1, 'rgba(0,0,0,0)')
-    ctx.fillStyle = wide
-    ctx.fillRect(0, 0, n, n)
-    const core = ctx.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 4)
-    core.addColorStop(0, 'rgba(0,0,0,0.35)')
-    core.addColorStop(1, 'rgba(0,0,0,0)')
-    ctx.fillStyle = core
-    ctx.fillRect(0, 0, n, n)
-    return new THREE.CanvasTexture(c)
-  }, [])
-  useEffect(() => () => tex.dispose(), [tex])
-  return (
-    <mesh rotation-x={-Math.PI / 2} position-y={y} scale={[footprint[0] * 1.6, footprint[1] * 1.6, 1]} renderOrder={-1}>
-      <planeGeometry />
-      <meshBasicMaterial map={tex} transparent depthWrite={false} opacity={0.5} />
-    </mesh>
   )
 }

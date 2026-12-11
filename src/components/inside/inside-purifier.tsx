@@ -31,22 +31,21 @@ export function InsidePurifier() {
   const reduce = !!useReducedMotion()
   const { scrollYProgress } = useScroll({ target: root, offset: ['start start', 'end end'] })
   const [active, setActive] = useState(0)
-  const [progress, setProgress] = useState(0)
   const [want3D, setWant3D] = useState(false)
   const [near, setNear] = useState(false)
   const [ready, setReady] = useState(false)
   const [lost, setLost] = useState(false)
 
-  useMotionValueEvent(scrollYProgress, 'change', v => {
-    setActive(stageAt(v, STAGES.length))
-    setProgress(v)
-  })
+  // React re-renders only when the stage changes; the SVG line follows scroll on its own
+  useMotionValueEvent(scrollYProgress, 'change', v => setActive(stageAt(v, STAGES.length)))
 
+  // decided only once the section is near, so visitors who never scroll this far never open a GPU context
   useEffect(() => {
+    if (!near) return
     const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser-only capabilities once after mount
-    setWant3D(canUse3D({ webgl: probeWebGL(), reducedMotion: reduce, saveData: !!nav.connection?.saveData, deviceMemory: nav.deviceMemory }))
-  }, [reduce])
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser-only capabilities once the section is near
+    setWant3D(canUse3D({ webgl: probeWebGL, reducedMotion: reduce, saveData: !!nav.connection?.saveData, deviceMemory: nav.deviceMemory }))
+  }, [near, reduce])
 
   useEffect(() => {
     const el = root.current
@@ -64,7 +63,7 @@ export function InsidePurifier() {
         <div className="container-page flex h-full flex-col gap-4 py-6 lg:grid lg:grid-cols-[58%_1fr] lg:items-center lg:gap-12 lg:py-12">
           <div className="relative h-[46svh] shrink-0 lg:h-full">
             <div className={cn('absolute inset-0 text-foreground transition-opacity duration-500', show3D && ready && 'opacity-0')}>
-              <FiltrationSvg active={active} progress={progress} />
+              <FiltrationSvg active={active} progress={scrollYProgress} />
             </div>
             {show3D && (
               <div className={cn('absolute inset-0 transition-opacity duration-700', ready ? 'opacity-100' : 'opacity-0')}>

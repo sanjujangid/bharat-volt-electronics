@@ -18,9 +18,13 @@ export function stageAt(progress: number, n: number): number {
   return Math.min(n - 1, Math.floor(p * n))
 }
 
-export type Env = { webgl: boolean; reducedMotion: boolean; saveData: boolean; deviceMemory?: number }
+export type Env = { webgl: () => boolean; reducedMotion: boolean; saveData: boolean; deviceMemory?: number }
 
-/** 3D runs only with WebGL, motion allowed, no data saver, and more than 2 GB of memory (unknown counts as enough) */
+/**
+ * 3D runs only with motion allowed, no data saver, more than 2 GB of memory
+ * (unknown counts as enough) and WebGL. The WebGL probe opens a GPU context,
+ * so it runs last, only when every cheap check has passed.
+ */
 export function canUse3D(e: Env): boolean {
-  return e.webgl && !e.reducedMotion && !e.saveData && (e.deviceMemory === undefined || e.deviceMemory > 2)
+  return !e.reducedMotion && !e.saveData && (e.deviceMemory === undefined || e.deviceMemory > 2) && e.webgl()
 }

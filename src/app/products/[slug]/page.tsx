@@ -8,6 +8,7 @@ import { PriceOnEnquiry, ProductCard } from '@/components/product/product-card'
 import { ProductViewer } from '@/components/product/product-viewer'
 import { brandMeta, categories, getProduct, productEyebrow, products, RO_COMMON_SPECS } from '@/content/products'
 import { site } from '@/config/site'
+import { productJsonLd } from '@/lib/product-jsonld'
 
 export function generateStaticParams() {
   return products.map(p => ({ slug: p.slug }))
@@ -31,15 +32,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const isRO = p.brand === 'RO'
   const specRows = [...p.specs, ...(isRO ? RO_COMMON_SPECS.filter(c => !p.specs.some(s => s.label === c.label)) : [])]
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: p.name,
-    brand: { '@type': 'Brand', name: p.series ?? p.brand },
-    image: `${site.url}${p.image}`,
-    description: p.description,
-    offers: { '@type': 'Offer', availability: 'https://schema.org/InStoreOnly' },
-  }
+  const jsonLd = productJsonLd(p, site.url)
 
   return (
     <>
@@ -82,11 +75,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <Section className="border-b">
           <ul className="grid gap-x-10 gap-y-6 md:grid-cols-2">
             {p.features.map((f, i) => (
-              <Reveal key={f} delay={i * 0.04}>
-                <li className="flex items-baseline gap-4 border-t pt-5">
-                  <span className="font-mono text-sm text-copper tabular">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[24px] leading-tight tracking-[-0.02em] md:text-[30px]">{f}</span>
-                </li>
+              <Reveal key={f} as="li" delay={i * 0.04} className="flex items-baseline gap-4 border-t pt-5">
+                <span className="font-mono text-sm text-copper tabular">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[24px] leading-tight tracking-[-0.02em] md:text-[30px]">{f}</span>
               </Reveal>
             ))}
           </ul>

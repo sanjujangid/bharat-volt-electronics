@@ -34,6 +34,9 @@ export function productEyebrow(p: Product): string {
   return p.brand === 'RO' ? `${p.series} · sold, fitted and serviced by Bharat Volt` : 'Aerixa · authorised dealer'
 }
 
+/** Short label above a product card: the series for RO models, the brand otherwise */
+export const cardEyebrow = (p: Product): string => p.series ?? p.brand
+
 /** Meta description line per brand */
 export const brandMeta: Record<Product['brand'], string> = {
   Aerixa: 'Authorised Aerixa dealer in Jaipur.',

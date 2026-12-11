@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
-import type { Product } from '@/content/products'
+import { cardEyebrow, type Product } from '@/content/products'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 
 export function PriceOnEnquiry({ className }: { className?: string }) {
@@ -26,7 +26,7 @@ export function ProductCard({ p }: { p: Product }) {
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="space-y-1">
-          <p className="font-mono text-xs text-muted-foreground">{p.brand}</p>
+          <p className="font-mono text-xs text-muted-foreground">{cardEyebrow(p)}</p>
           <Link href={`/products/${p.slug}`} className="tap inline-flex items-center gap-1 text-base font-medium hover:text-primary">
             {p.name}
             <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-primary" strokeWidth={1.5} />

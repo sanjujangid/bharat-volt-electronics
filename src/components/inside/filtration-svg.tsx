@@ -1,3 +1,6 @@
+'use client'
+
+import { motion, useTransform, type MotionValue } from 'framer-motion'
 import { STAGES } from '@/lib/stages'
 import { CARTRIDGES } from './layout'
 
@@ -22,21 +25,21 @@ const PATH = CARTRIDGES.map((_, i) => {
  * Flat twin of the 3D scene: shown where 3D does not run, and under the canvas
  * until its first frame, so the box is never empty.
  */
-export function FiltrationSvg({ active, progress }: { active: number; progress: number }) {
+export function FiltrationSvg({ active, progress }: { active: number; progress: MotionValue<number> }) {
+  // framer draws the line through pathLength; React does not re-render on scroll
+  const drawn = useTransform(progress, v => Math.min(Math.max(v, 0), 1))
   return (
     <svg viewBox="0 0 360 400" role="img" aria-label={`Purification stage ${active + 1} of ${STAGES.length}: ${STAGES[active].name}`} className="size-full">
       <rect x="8" y="40" width="344" height="330" rx="36" fill="currentColor" fillOpacity="0.04" stroke="currentColor" strokeOpacity="0.14" strokeWidth="1.5" />
       <path d={PATH} fill="none" stroke="currentColor" strokeOpacity="0.14" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" />
-      <path
+      <motion.path
         d={PATH}
         fill="none"
         stroke="var(--copper)"
         strokeWidth="6"
         strokeLinejoin="round"
         strokeLinecap="round"
-        pathLength={1}
-        strokeDasharray="1"
-        strokeDashoffset={1 - Math.min(Math.max(progress, 0), 1)}
+        style={{ pathLength: drawn }}
       />
       {CARTRIDGES.map((_, i) => {
         const { x, y } = at(i)

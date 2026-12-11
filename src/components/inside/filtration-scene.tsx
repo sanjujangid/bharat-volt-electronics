@@ -62,7 +62,7 @@ function Purifier({ active, progress, onReady }: SceneProps) {
   const cartridge = useMemo(() => new THREE.CapsuleGeometry(0.075, 0.24, 8, 24).rotateZ(Math.PI / 2), [])
   const mats = useMemo(() => POS.map(() => new THREE.MeshPhysicalMaterial({ color: '#e9e6e1', roughness: 0.35, clearcoat: 0.6, emissive: COPPER, emissiveIntensity: 0 })), [])
   const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.42, 1.12, 0.42)), [])
-  const shell = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffffff', transmission: 0.6, roughness: 0.15, thickness: 0.2, transparent: true, opacity: 0.06, depthWrite: false }), [])
+  const shell = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.15, transparent: true, opacity: 0.06, depthWrite: false }), [])
 
   useEffect(() => () => { tube.dispose(); water.dispose(); edges.dispose(); cartridge.dispose(); mats.forEach(m => m.dispose()); shell.dispose() }, [tube, water, edges, cartridge, mats, shell])
   useEffect(() => progress.on('change', () => invalidate()), [progress, invalidate])

@@ -32,6 +32,7 @@ function Tile({ p }: { p: Product }) {
         className="aspect-[4/5]"
         imageClassName="p-3 transition-transform duration-500 ease-brand group-hover:scale-[1.03]"
         onChange={setColour}
+        href={`/products/${p.slug}`}
       />
       <div className="mt-3 flex flex-1 flex-col gap-3">
         <div>

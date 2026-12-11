@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { brandMeta, categories, getProduct, productEyebrow, products, productsIn, RO_COMMON_SPECS } from './products.ts'
+import { brandMeta, cardEyebrow, categories, getProduct, productEyebrow, products, productsIn, RO_COMMON_SPECS } from './products.ts'
 import { buildWhatsAppMessage } from '../lib/enquiry/enquiry.ts'
 import { site } from '../config/site.ts'
 import { NAV } from '../config/nav.ts'
@@ -87,4 +87,11 @@ test('nav names the RO page "RO purifiers"', () => {
 
 test('every brand has a meta line', () => {
   for (const p of products) assert.ok(brandMeta[p.brand], p.brand)
+})
+
+test('card eyebrow shows the series for RO and the brand for Aerixa', () => {
+  assert.equal(cardEyebrow(getProduct('atlas')!), getProduct('atlas')!.series)
+  assert.notEqual(cardEyebrow(getProduct('atlas')!), 'RO')
+  const aerixa = products.find(p => p.brand === 'Aerixa')!
+  assert.equal(cardEyebrow(aerixa), 'Aerixa')
 })
