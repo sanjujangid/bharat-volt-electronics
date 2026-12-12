@@ -6,7 +6,10 @@
  *      "Inside the purifier" is at most two screens tall with nothing sticky inside;
  *      server HTML of / carries the Inside cards and the final spec numbers;
  *   2. no page scrolls sideways at 390 or 1366 px, and the compare table
- *      scrolls inside its own box with the model column pinned.
+ *      scrolls inside its own box with the model column pinned;
+ *   3. /join and /privacy carry the partner copy, the sitemap lists /join, and
+ *      the /join form shows its errors, then opens WhatsApp with the application
+ *      (window.open and /api/join stubbed, so nothing is sent).
  *
  *   node scripts/verify-site.mjs http://localhost:3100 [screenshot dir]
  * Uses the cached Playwright Chromium; exits 1 on any failure.
@@ -37,6 +40,16 @@ check(paths.length > 0 && broken.length === 0, `sitemap: all ${paths.length} pag
 check(twoCity.length === 0, `meta: no title or description names two cities${twoCity.length ? ` (${twoCity.join(', ')})` : ''}`)
 const manifest = await (await fetch(base + '/manifest.webmanifest')).json()
 check(!TWO_CITY.some(b => manifest.description.includes(b)), 'manifest: description names no two cities')
+
+check(sitemap.includes('/join</loc>'), 'sitemap: lists /join')
+const joinHtml = await (await fetch(base + '/join')).text()
+for (const text of ['Work with Bharat Volt', 'Send on WhatsApp', 'We use these details only to contact you about working with us.', 'href="/privacy#applications"']) {
+  check(joinHtml.includes(text), `/join: server HTML contains ${text}`)
+}
+const privacy = await (await fetch(base + '/privacy')).text()
+check(privacy.includes('id="applications"'), '/privacy: server HTML has id="applications"')
+check(privacy.includes('We share your name, number and address only with the technician or service partner who visits you, and only for that visit.'), '/privacy: details go only to the technician or partner who visits')
+check(!privacy.includes('We do not sell or share your details with anyone else'), '/privacy: the old "do not sell or share" line is gone')
 
 const browser = await chromium.launch({ executablePath: exe, args: ['--ignore-gpu-blocklist'] })
 try {
@@ -72,7 +85,7 @@ try {
     await page.close()
   }
 
-  for (const path of ['/', '/ro', '/products/brio', '/products/aqua-veda', '/services']) {
+  for (const path of ['/', '/ro', '/products/brio', '/products/aqua-veda', '/services', '/join']) {
     for (const vp of [PHONE, DESK]) {
       const page = await browser.newPage({ viewport: vp })
       await page.goto(base + path, { waitUntil: 'networkidle' })
@@ -94,6 +107,43 @@ try {
       if (shots) await page.screenshot({ path: `${shots}/${path.replace(/\//g, '_') || '_'}-${vp.width}.png`, fullPage: true })
       await page.close()
     }
+  }
+
+  {
+    const page = await browser.newPage({ viewport: PHONE })
+    await page.addInitScript(() => { window.open = u => { window.__opened = String(u); return null } })
+    const posts = []
+    await page.route('**/api/join', r => { posts.push(r.request().postDataJSON()); return r.fulfill({ json: { ok: true } }) })
+    await page.goto(base + '/join', { waitUntil: 'networkidle' })
+    const send = page.getByRole('button', { name: 'Send on WhatsApp', exact: true })
+    const opened = () => page.evaluate(() => window.__opened)
+    check(await send.count() === 1, '/join @390: the form has its Send on WhatsApp button')
+    if (await send.count() === 1) {
+      await send.click()
+      await page.getByText('Choose what you do').waitFor({ timeout: 3000 }).catch(() => {})
+      const text = await page.locator('main').innerText()
+      for (const t of ['Enter your name', 'Enter a 10-digit mobile number', 'Enter your city', 'Choose what you do']) {
+        check(text.includes(t), `/join @390: an empty submit shows "${t}"`)
+      }
+      check(await opened() === undefined && posts.length === 0, '/join @390: an empty submit opens and posts nothing')
+      check(await page.evaluate(() => document.activeElement?.getAttribute('name')) === 'name', '/join @390: an empty submit focuses Name')
+
+      await page.getByLabel('Name', { exact: true }).fill('Ravi')
+      await page.getByLabel('WhatsApp number', { exact: true }).fill('98290 12345')
+      await page.getByLabel('City', { exact: true }).fill('Pune')
+      await page.getByRole('radio', { name: 'Freelancer', exact: true }).check()
+      await send.click()
+      const done = 'WhatsApp opened in a new tab with your application. Press send there and we will call you.'
+      await page.getByText(done).waitFor({ timeout: 3000 }).catch(() => {})
+      const want = 'https://wa.me/919649455856?text=' + encodeURIComponent('Hi Bharat Volt, I would like to work with you.\nName: Ravi\nCity: Pune\nI am a: Freelancer')
+      const got = await opened()
+      check(got === want, `/join @390: opens WhatsApp with the application${got === want ? '' : ` (got ${got})`}`)
+      check(posts.length === 1 && posts[0]?.name === 'Ravi' && posts[0]?.role === 'Freelancer', `/join @390: posts the application to /api/join (${posts.length})`)
+      check((await page.locator('main').innerText()).includes(done), '/join @390: shows the after-sending text')
+      const onDone = await page.evaluate(t => { const a = document.activeElement; return !!a && a !== document.body && a.textContent.includes(t) }, done)
+      check(onDone, '/join @390: focus moves to the after-sending text')
+    }
+    await page.close()
   }
 } finally {
   await browser.close()
