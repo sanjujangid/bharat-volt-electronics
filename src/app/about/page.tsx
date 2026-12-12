@@ -3,10 +3,11 @@ import { PageHeader, Section, SectionHeader } from '@/components/section'
 import { CtaBand, VisitCard } from '@/components/blocks'
 import { Reveal } from '@/components/motion/reveal'
 import { RegistrationBadges } from '@/components/registration-badges'
+import { coverageList } from '@/config/site'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Bharat Volt sells and services RO purifiers in Jaipur and Vasai-Virar: RO purifiers for sale and rent, RO service plans, and an authorised Aerixa dealer. GST and MSME (Udyam) registered.',
+  description: 'Bharat Volt sells, fits and services RO purifiers, started in Jaipur and now in the Mumbai area too, and is an authorised Aerixa dealer. GST and MSME (Udyam) registered.',
 }
 
 const VALUES = [
@@ -19,8 +20,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        title="An appliance shop in Jaipur and Vasai-Virar"
-        lead="Bharat Volt sells, fits and services RO purifiers for homes in Jaipur and Vasai-Virar, and is an authorised dealer for Aerixa kitchen appliances."
+        title="Started in Jaipur, growing across India"
+        lead={`Bharat Volt started as an appliance shop in Jhotwara, Jaipur. Today we sell, fit and service RO purifiers and kitchen appliances in ${coverageList}, and we are building a team of technicians across India. We are also an authorised dealer for Aerixa kitchen appliances.`}
       />
       <Section>
         <div className="grid gap-10 md:grid-cols-3 md:gap-8">

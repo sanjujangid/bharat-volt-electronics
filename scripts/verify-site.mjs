@@ -1,5 +1,7 @@
 /**
  * Checks a running production build of the site:
+ *   0. no page in the sitemap, nor the manifest, has a title or description
+ *      that frames the business as two cities (fetch only, before the browser);
  *   1. no 3D: no WebGLRenderer in any JS after a full scroll, no canvas, and
  *      "Inside the purifier" is at most two screens tall with nothing sticky inside;
  *      server HTML of / carries the Inside cards and the final spec numbers;
@@ -18,6 +20,23 @@ const PHONE = { width: 390, height: 844 }
 const DESK = { width: 1366, height: 860 }
 const failures = []
 const check = (ok, msg) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (!ok) failures.push(msg) }
+
+const TWO_CITY = ['Jaipur and Vasai-Virar', 'Jaipur · Vasai-Virar']
+const sitemap = await (await fetch(base + '/sitemap.xml')).text()
+const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname)
+const broken = []
+const twoCity = []
+for (const path of paths) {
+  const res = await fetch(base + path)
+  if (!res.ok) { broken.push(`${path} ${res.status}`); continue }
+  const html = await res.text()
+  const meta = [...html.matchAll(/<title>([^<]*)<\/title>|<meta name="description" content="([^"]*)"/g)].map(m => m[1] ?? m[2])
+  if (meta.some(t => TWO_CITY.some(b => t.includes(b)))) twoCity.push(path)
+}
+check(paths.length > 0 && broken.length === 0, `sitemap: all ${paths.length} pages load${broken.length ? ` (${broken.join(', ')})` : ''}`)
+check(twoCity.length === 0, `meta: no title or description names two cities${twoCity.length ? ` (${twoCity.join(', ')})` : ''}`)
+const manifest = await (await fetch(base + '/manifest.webmanifest')).json()
+check(!TWO_CITY.some(b => manifest.description.includes(b)), 'manifest: description names no two cities')
 
 const browser = await chromium.launch({ executablePath: exe, args: ['--ignore-gpu-blocklist'] })
 try {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { PageHeader, Section } from '@/components/section'
 import { VisitCard } from '@/components/blocks'
 import { EnquiryForm } from '@/components/enquiry/enquiry'
+import { coverageList } from '@/config/site'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHeader title="Contact" lead="Send an enquiry and we reply on WhatsApp, or visit us in Jhotwara, Jaipur or Vasai-Virar." />
+      <PageHeader title="Contact" lead={`Send an enquiry and we reply on WhatsApp. We fit and service in ${coverageList}; our stores are in Jhotwara, Jaipur and Vasai-Virar.`} />
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <VisitCard />

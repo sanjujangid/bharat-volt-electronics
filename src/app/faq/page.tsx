@@ -5,7 +5,7 @@ import { faqs } from '@/content/site-content'
 
 export const metadata: Metadata = {
   title: 'Questions',
-  description: 'How buying, delivery, fitting and warranty work at Bharat Volt, Jaipur.',
+  description: 'How buying, delivery, fitting and warranty work at Bharat Volt.',
 }
 
 export default function FaqPage() {

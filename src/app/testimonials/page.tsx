@@ -4,13 +4,13 @@ import { CtaBand, TestimonialGrid } from '@/components/blocks'
 
 export const metadata: Metadata = {
   title: 'Customer stories',
-  description: 'What customers in Jaipur say about buying and fitting at Bharat Volt.',
+  description: 'What customers say about buying and fitting at Bharat Volt.',
 }
 
 export default function TestimonialsPage() {
   return (
     <>
-      <PageHeader title="Customer stories" lead="A few words from homes we have fitted in Jaipur" />
+      <PageHeader title="Customer stories" lead="A few words from homes we have fitted" />
       <Section><TestimonialGrid /></Section>
       <CtaBand title="Bought from us before" lead="Send us a line on WhatsApp about how it is working. With your permission we may add it here." />
     </>

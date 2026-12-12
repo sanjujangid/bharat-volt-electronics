@@ -1,3 +1,5 @@
+import { coverageList } from '../config/site.ts'
+
 export const services = [
   { title: 'Chimney installation', detail: 'Wall mounting, core cutting and duct routing to the outside wall' },
   { title: 'Chimney deep clean', detail: 'Filter wash and degreasing of the hood and blower' },
@@ -27,7 +29,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: 'How do I buy a product?',
-    a: 'Send an enquiry from any product page or visit the showroom in Jhotwara. We reply on WhatsApp with the current price, stock and a fitting date.',
+    a: 'Send an enquiry from any product page or visit our store in Jaipur or Vasai-Virar. We reply on WhatsApp with the current price, stock and a fitting date.',
   },
   {
     q: 'Why are purifier prices not shown?',
@@ -38,8 +40,8 @@ export const faqs = [
     a: '₹500 a month with a ₹2,000 refundable security deposit and a minimum of 3 months. Service and filter changes are included while you rent, and the deposit comes back when the purifier is returned.',
   },
   {
-    q: 'Do you deliver and fit in Jaipur?',
-    a: 'Yes. Orders confirmed before 4 pm inside Jaipur are usually delivered the same day. Chimney fitting is free inside Jaipur.',
+    q: 'Which cities do you cover?',
+    a: `We sell, fit and service RO purifiers and kitchen appliances in ${coverageList}, at the same plan prices in every city, and we are adding technicians in more cities. In another city, send us your city on WhatsApp and we tell you before you pay whether a technician can reach you. In Jaipur, orders confirmed before 4 pm are usually delivered the same day, and chimney fitting is free.`,
   },
   {
     q: 'How does the warranty work?',

@@ -126,7 +126,7 @@ export function EnquiryForm({ defaultProduct, className }: { defaultProduct?: st
         </datalist>
       </Field>
       <Field id={`${id}-area`} label="Area or city" hint="Optional">
-        <input id={`${id}-area`} autoComplete="address-level2" placeholder="Jhotwara, Jaipur" value={f.area} onChange={set('area')} className={field} />
+        <input id={`${id}-area`} autoComplete="address-level2" placeholder="Area and city" value={f.area} onChange={set('area')} className={field} />
       </Field>
       <Field id={`${id}-message`} label="Message" hint="Optional">
         <textarea id={`${id}-message`} rows={3} value={f.message} onChange={set('message')} className={cn(field, 'h-auto py-2.5')} />

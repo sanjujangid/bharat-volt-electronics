@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Bharat Volt',
     short_name: 'Bharat Volt',
-    description: 'RO purifiers and service, and Aerixa kitchen appliances, fitted at home in Jaipur and Vasai-Virar',
+    description: 'RO purifiers and service, and Aerixa kitchen appliances, fitted at home',
     start_url: '/',
     display: 'standalone',
     // hex: dark --background. An installed app cannot follow the system per launch; dark matches the brand.

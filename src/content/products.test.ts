@@ -10,6 +10,10 @@ test('slugs are unique', () => {
   assert.equal(new Set(products.map(p => p.slug)).size, products.length)
 })
 
+test('brand lines claim no territory', () => {
+  assert.deepEqual(brandMeta, { Aerixa: 'Authorised Aerixa dealer.', RO: 'Sold, fitted, rented and serviced by Bharat Volt.' })
+})
+
 test('every category has at least one product', () => {
   for (const c of categories) assert.ok(productsIn(c.slug).length > 0, c.slug)
 })

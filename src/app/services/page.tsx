@@ -8,7 +8,7 @@ import { PlanCards } from '@/components/ro/plan-cards'
 
 export const metadata: Metadata = {
   title: 'Fitting and service',
-  description: 'Aerixa and RO service plans at ₹3,000 a year, RO rental from ₹500 a month, chimney installation and cleaning, RO installation and service, cooler repair and electrical fittings at home in Jaipur.',
+  description: 'Aerixa and RO service plans at ₹3,000 a year, RO rental from ₹500 a month, chimney installation and cleaning, RO installation and service, cooler repair and electrical fittings at home.',
 }
 
 const STEPS = [
@@ -22,7 +22,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         title="Fitting and service at home"
-        lead="Our own technicians install what we sell, and service chimneys, RO purifiers and coolers bought elsewhere too."
+        lead="Our technicians install what we sell, and service chimneys, RO purifiers and coolers bought elsewhere too."
       >
         <div className="pt-2"><EnquireButton size="lg" product="Home service">Book a visit</EnquireButton></div>
       </PageHeader>

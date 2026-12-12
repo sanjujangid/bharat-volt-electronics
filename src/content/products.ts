@@ -39,12 +39,12 @@ export const cardEyebrow = (p: Product): string => p.series ?? p.brand
 
 /** Meta description line per brand */
 export const brandMeta: Record<Product['brand'], string> = {
-  Aerixa: 'Authorised Aerixa dealer in Jaipur.',
-  RO: 'Sold, fitted, rented and serviced by Bharat Volt in Jaipur and Vasai-Virar.',
+  Aerixa: 'Authorised Aerixa dealer.',
+  RO: 'Sold, fitted, rented and serviced by Bharat Volt.',
 }
 
 export const categories: { slug: CategorySlug; name: string; summary: string }[] = [
-  { slug: 'ro', name: 'RO water purifiers', summary: 'Seven RO + UV + Copper/Alkaline/Zinc purifiers, fitted, rented and serviced by our own team' },
+  { slug: 'ro', name: 'RO water purifiers', summary: 'Seven RO + UV + Copper/Alkaline/Zinc purifiers, fitted, rented and serviced by our team' },
   { slug: 'chimneys', name: 'Kitchen chimneys', summary: 'Aerixa filterless and baffle hoods in matt black, 60 to 90 cm' },
   { slug: 'hobs', name: 'Gas hobs', summary: 'Aerixa forged brass burners on 8 mm toughened glass' },
   { slug: 'induction', name: 'Induction cooktops', summary: 'Aerixa micro-crystal glass cooktop with touch controls' },

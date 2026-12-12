@@ -12,7 +12,7 @@ import { roServices } from '@/content/site-content'
 
 export const metadata: Metadata = {
   title: 'RO water purifiers: buy, rent or service',
-  description: 'Seven RO purifiers with Copper, Alkaline and Zinc stages to buy or rent from ₹500 a month, a ₹3,000 annual service plan with parts, and RO service for every brand in Jaipur.',
+  description: 'Seven RO purifiers with Copper, Alkaline and Zinc stages to buy or rent from ₹500 a month, a ₹3,000 annual service plan with parts, and RO service for every brand.',
 }
 
 const STEPS = [

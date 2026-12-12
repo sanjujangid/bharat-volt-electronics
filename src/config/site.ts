@@ -29,12 +29,21 @@ export const site = {
     state: 'Maharashtra',
     pincode: '401209',
   },
+  /** Where our technicians fit and service today. Every coverage sentence is built from this list. */
+  coverage: ['Jaipur', 'Mumbai', 'Thane', 'Navi Mumbai', 'Vasai-Virar'],
   // TODO: confirm opening hours
   hours: [
     { days: 'Monday to Saturday', time: '10:00 am to 8:30 pm' },
     { days: 'Sunday', time: '11:00 am to 5:00 pm' },
   ],
 } as const
+
+/** "a, b and c". One item stands alone; an empty list gives ''. */
+export const listJoin = (items: readonly string[]): string =>
+  items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
+
+/** "Jaipur, Mumbai, Thane, Navi Mumbai and Vasai-Virar" */
+export const coverageList = listJoin(site.coverage)
 
 type Place = { line1: string; line2: string; city: string; state: string; pincode: string }
 const oneLine = (a: Place) => [a.line1, a.line2, `${a.city} ${a.pincode}`].join(', ')
