@@ -55,6 +55,8 @@ const browser = await chromium.launch({ executablePath: exe, args: ['--ignore-gp
 try {
   const html = await (await fetch(base + '/')).text()
   for (const text of ['Catches the dirt', 'Alkaline and Zinc', '2,500', '12–15']) check(html.includes(text), `/: server HTML contains "${text}"`)
+  for (const text of ['Started in Jaipur. Growing across India.', 'We tell you before you pay whether a technician can reach you.', 'href="/join"']) check(html.includes(text), `/: server HTML contains ${text}`)
+  check(!html.includes('Visit the showroom'), '/: no "Visit the showroom" section')
   const inside = html.slice(html.indexOf('id="inside"'), html.indexOf('</section>', html.indexOf('id="inside"')))
   check(!/opacity:\s*0[.,;"]/.test(inside), '/: server HTML shows the Inside chips (no opacity 0)')
   check(!inside.includes('stroke-dasharray="0 1"'), '/: server HTML draws the Inside water line')
@@ -142,6 +144,27 @@ try {
       check((await page.locator('main').innerText()).includes(done), '/join @390: shows the after-sending text')
       const onDone = await page.evaluate(t => { const a = document.activeElement; return !!a && a !== document.body && a.textContent.includes(t) }, done)
       check(onDone, '/join @390: focus moves to the after-sending text')
+    }
+    await page.close()
+  }
+
+  {
+    const page = await browser.newPage({ viewport: PHONE })
+    await page.addInitScript(() => { window.open = u => { window.__opened = String(u); return null } })
+    await page.goto(base + '/', { waitUntil: 'networkidle' })
+    const ask = page.getByRole('button', { name: 'Check on WhatsApp', exact: true })
+    check(await ask.count() === 1, '/ @390: the city check has its Check on WhatsApp button')
+    if (await ask.count() === 1) {
+      await ask.click()
+      await page.getByText('Enter your city').waitFor({ timeout: 3000 }).catch(() => {})
+      check(await page.evaluate(() => window.__opened) === undefined, '/ @390: an empty city check opens nothing')
+      check((await page.locator('#where-we-work').innerText()).includes('Enter your city'), '/ @390: an empty city check shows "Enter your city"')
+      check(await page.evaluate(() => document.activeElement?.closest('#where-we-work') !== null && document.activeElement?.tagName === 'INPUT'), '/ @390: an empty city check focuses the field')
+      await page.getByLabel('Your city', { exact: true }).fill('Pune')
+      await ask.click()
+      const want = 'https://wa.me/919649455856?text=Hi%20Bharat%20Volt%2C%20do%20you%20fit%20and%20service%20RO%20purifiers%20in%20Pune%3F'
+      const got = await page.evaluate(() => window.__opened)
+      check(got === want, `/ @390: the city check opens WhatsApp asking about Pune${got === want ? '' : ` (got ${got})`}`)
     }
     await page.close()
   }

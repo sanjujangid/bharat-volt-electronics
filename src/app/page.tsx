@@ -10,7 +10,8 @@ import { CompareTable } from '@/components/ro/compare-table'
 import { InsidePurifier } from '@/components/inside/inside-purifier'
 import { Section, SectionHeader } from '@/components/section'
 import { Reveal } from '@/components/motion/reveal'
-import { CtaBand, FaqList, TestimonialGrid, VisitCard } from '@/components/blocks'
+import { CtaBand, FaqList, TestimonialGrid } from '@/components/blocks'
+import { WhereWeWork } from '@/components/home/where-we-work'
 import { showroomRange } from '@/content/products'
 import { services } from '@/content/site-content'
 
@@ -120,11 +121,8 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Visit */}
-      <Section className="pt-0 md:pt-0">
-        <SectionHeader title="Visit the showroom" lead="Near Nangal Puliya, opposite Vardhman Horizon" />
-        <Reveal><VisitCard /></Reveal>
-      </Section>
+      {/* Where we work */}
+      <WhereWeWork />
 
       {/* Testimonials */}
       <Section className="border-t bg-card">
