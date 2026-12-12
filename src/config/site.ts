@@ -23,7 +23,7 @@ export const site = {
   },
   /** Vasai-Virar: sale and service, and the GST and Udyam registered office */
   branch: {
-    line1: 'Flat No. 701, B Wing, Rashmi Classic',
+    line1: 'F-701, B Wing, Rashmi Classic',
     line2: 'New Link Road',
     city: 'Vasai Virar, Palghar',
     state: 'Maharashtra',
