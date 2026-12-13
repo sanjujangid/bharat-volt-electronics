@@ -45,3 +45,6 @@ export const PLANS: Plan[] = [
     excludes: ['Spare parts, filters, motors and heating elements (billed separately)'],
   },
 ]
+
+/** The plans with these slugs, in the order given */
+export const pickPlans = (slugs: Plan['slug'][]): Plan[] => slugs.map(s => PLANS.find(p => p.slug === s)!)

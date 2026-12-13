@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { HeroLineup } from '@/components/home/hero-lineup'
@@ -60,8 +61,12 @@ export default function HomePage() {
 
       {/* Plans */}
       <Section id="plans" className="scroll-mt-16">
-        <SectionHeader title="Rent it, or cover it for the year" lead="The only prices on this site. Purifier prices come on WhatsApp, the same day." />
-        <PlanCards />
+        <SectionHeader
+          title="Rent it, or cover it for the year"
+          lead="The only prices on this site. Purifier prices come on WhatsApp, the same day."
+          action={<Link href="/pricing" className="tap inline-flex items-center gap-1 text-sm text-primary hover:underline">All pricing <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden="true" /></Link>}
+        />
+        <PlanCards slugs={['ro-rental', 'ro-annual']} />
       </Section>
 
       {/* Compare */}

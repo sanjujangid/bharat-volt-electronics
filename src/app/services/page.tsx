@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { PageHeader, Section, SectionHeader } from '@/components/section'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { Reveal } from '@/components/motion/reveal'
 import { CtaBand } from '@/components/blocks'
 import { services } from '@/content/site-content'
-import { PlanCards } from '@/components/ro/plan-cards'
+import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: 'Fitting and service',
@@ -28,8 +29,12 @@ export default function ServicesPage() {
       </PageHeader>
 
       <Section id="plans" className="scroll-mt-16">
-        <SectionHeader title="Service plans" lead="A fixed yearly price for your Aerixa appliances or your RO, and RO rental" />
-        <PlanCards order={['aerixa-annual', 'ro-annual', 'ro-rental']} />
+        <SectionHeader
+          className="mb-0"
+          title="Service plans"
+          lead="Fixed-price plans for RO and Aerixa."
+          action={<Button asChild variant="outline"><Link href="/pricing">See pricing</Link></Button>}
+        />
       </Section>
 
       <Section className="pt-0 md:pt-0">

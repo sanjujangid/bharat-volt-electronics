@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Logo from './logo'
-import { NAV } from '@/config/nav'
+import { SITE_LINKS } from '@/config/nav'
 import { site, addressOneLine, mapsUrl, branchOneLine, branchMapsUrl } from '@/config/site'
 import { RegistrationBadges } from '@/components/registration-badges'
 import { categories } from '@/content/products'
@@ -15,9 +15,7 @@ export default function Footer() {
         </div>
 
         <FooterCol title="Site">
-          {NAV.map(l => <FooterLink key={l.href} href={l.href}>{l.name}</FooterLink>)}
-          <FooterLink href="/faq">FAQ</FooterLink>
-          <FooterLink href="/testimonials">Customer stories</FooterLink>
+          {SITE_LINKS.map(l => <FooterLink key={l.href} href={l.href}>{l.name}</FooterLink>)}
         </FooterCol>
 
         <FooterCol title="Products">

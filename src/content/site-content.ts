@@ -53,6 +53,15 @@ export const faqs = [
   },
 ]
 
+/** The FAQ entries with these questions, in that order. Throws when one is renamed, so the build fails. */
+export function faqsByQuestion(questions: string[]): { q: string; a: string }[] {
+  return questions.map(q => {
+    const f = faqs.find(x => x.q === q)
+    if (!f) throw new Error(`No FAQ: ${q}`)
+    return f
+  })
+}
+
 export type Post = {
   slug: string
   title: string

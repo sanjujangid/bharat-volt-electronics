@@ -9,6 +9,7 @@ import { ProductViewer } from '@/components/product/product-viewer'
 import { brandMeta, categories, getProduct, productEyebrow, products, RO_COMMON_SPECS } from '@/content/products'
 import { site } from '@/config/site'
 import { productJsonLd } from '@/lib/product-jsonld'
+import { PlanCompact } from '@/components/ro/plan-cards'
 
 export function generateStaticParams() {
   return products.map(p => ({ slug: p.slug }))
@@ -61,12 +62,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 ))}
               </ul>
             </>}
-            note={
+            note={<>
               <p className="text-sm text-muted-foreground">
                 We share today&apos;s price and stock on WhatsApp before you pay.
                 {p.category === 'chimneys' && ' Fitting is free inside Jaipur.'}
               </p>
-            }
+              {p.brand === 'Aerixa' && <PlanCompact slug="aerixa-annual" />}
+            </>}
           />
         </div>
       </div>
@@ -95,7 +97,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <p className="text-sm text-soft-foreground">
                   Sediment and carbon filters last about 4,500–6,000 litres (6–12 months), the RO membrane about 6,000–9,000 litres (1–2 years), depending on your water. The ₹3,000 annual plan covers the yearly filter change; or rent this purifier from ₹500 a month.
                 </p>
-                <Link href="/ro#plans" className="tap inline-flex text-sm text-primary hover:underline">See the plans</Link>
+                <Link href="/pricing#ro" className="tap inline-flex text-sm text-primary hover:underline">See RO pricing</Link>
               </div>
             )}
           </div>

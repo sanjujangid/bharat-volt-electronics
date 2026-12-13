@@ -1,13 +1,14 @@
 import { Check, Minus } from 'lucide-react'
-import { PLANS, type Plan } from '@/content/plans'
+import { pickPlans, type Plan } from '@/content/plans'
+import { cn } from '@/lib/utils'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { planEnquiryLabel } from '@/lib/ro'
 
-/** The three service plans, the only prices on the site */
-export function PlanCards({ order }: { order?: Plan['slug'][] }) {
-  const plans = order ? order.map(s => PLANS.find(p => p.slug === s)!) : PLANS
+/** The service plans asked for, the only prices on the site. The grid follows the count. */
+export function PlanCards({ slugs }: { slugs: Plan['slug'][] }) {
+  const plans = pickPlans(slugs)
   return (
-    <ul className="grid gap-4 lg:grid-cols-3">
+    <ul className={cn('grid gap-4', plans.length === 1 && 'max-w-xl', plans.length === 2 && 'md:grid-cols-2', plans.length >= 3 && 'lg:grid-cols-3')}>
       {plans.map(p => (
         <li key={p.slug} className="flex flex-col gap-6 rounded-2xl border bg-card p-6 md:p-8">
           <div className="space-y-2">
@@ -36,5 +37,23 @@ export function PlanCards({ order }: { order?: Plan['slug'][] }) {
         </li>
       ))}
     </ul>
+  )
+}
+
+/** One plan in brief: name, price with period, note and "Start this plan" */
+export function PlanCompact({ slug }: { slug: Plan['slug'] }) {
+  const [p] = pickPlans([slug])
+  return (
+    <div className="mt-4 flex flex-wrap items-end justify-between gap-4 rounded-xl border bg-card p-5">
+      <div className="space-y-1">
+        <p className="font-medium text-foreground">{p.name}</p>
+        <p className="flex items-baseline gap-1">
+          <span className="text-[28px] font-medium leading-none tracking-[-0.02em] tabular text-foreground">{p.price}</span>
+          <span className="text-soft-foreground">{p.period}</span>
+        </p>
+        {p.note && <p className="font-mono text-xs text-copper">{p.note}</p>}
+      </div>
+      <EnquireButton product={planEnquiryLabel(p)} variant="outline">Start this plan</EnquireButton>
+    </div>
   )
 }

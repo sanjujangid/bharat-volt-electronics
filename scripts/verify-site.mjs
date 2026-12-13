@@ -51,6 +51,21 @@ check(privacy.includes('id="applications"'), '/privacy: server HTML has id="appl
 check(privacy.includes('We share your name, number and address only with the technician or service partner who visits you, and only for that visit.'), '/privacy: details go only to the technician or partner who visits')
 check(!privacy.includes('We do not sell or share your details with anyone else'), '/privacy: the old "do not sell or share" line is gone')
 
+check(sitemap.includes('/pricing</loc>'), 'sitemap: lists /pricing')
+const PLAN_PAGES = [
+  ['/pricing', ['RO Rental Plan', 'RO Annual Service Plan', 'Aerixa Service Plan', 'The same plan prices in Jaipur, Mumbai, Thane, Navi Mumbai and Vasai-Virar.', 'id="ro"', 'id="aerixa"', 'Questions about plans', 'How does the RO rental work?'], []],
+  ['/', ['RO Rental Plan', 'RO Annual Service Plan'], ['Aerixa Service Plan']],
+  ['/ro', ['RO Rental Plan', 'RO Annual Service Plan'], ['Aerixa Service Plan']],
+  ['/services', ['Fixed-price plans for RO and Aerixa.', 'href="/pricing"'], ['Start this plan']],
+  ['/products/brio', ['See RO pricing', 'href="/pricing#ro"'], []],
+  ['/products/aerixa-kagu-chimney', ['Aerixa Service Plan', 'Start this plan'], []],
+]
+for (const [path, has, hasNot] of PLAN_PAGES) {
+  const page = await (await fetch(base + path)).text()
+  for (const t of has) check(page.includes(t), `${path}: server HTML contains ${t}`)
+  for (const t of hasNot) check(!page.includes(t), `${path}: server HTML has no ${t}`)
+}
+
 const browser = await chromium.launch({ executablePath: exe, args: ['--ignore-gpu-blocklist'] })
 try {
   const html = await (await fetch(base + '/')).text()
@@ -87,7 +102,7 @@ try {
     await page.close()
   }
 
-  for (const path of ['/', '/ro', '/products/brio', '/products/aqua-veda', '/services', '/join']) {
+  for (const path of ['/', '/ro', '/products/brio', '/products/aqua-veda', '/services', '/join', '/pricing']) {
     for (const vp of [PHONE, DESK]) {
       const page = await browser.newPage({ viewport: vp })
       await page.goto(base + path, { waitUntil: 'networkidle' })
@@ -166,6 +181,33 @@ try {
       const got = await page.evaluate(() => window.__opened)
       check(got === want, `/ @390: the city check opens WhatsApp asking about Pune${got === want ? '' : ` (got ${got})`}`)
     }
+    await page.close()
+  }
+
+  // Header: no overflow at any width; from 1024 px no top-bar link or the phone number wraps
+  for (const width of [768, 1024, 1100, 1180, 1279, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 } })
+    await page.goto(base + '/', { waitUntil: 'networkidle' })
+    const r = await page.evaluate(async () => {
+      await document.fonts.ready
+      const bar = document.querySelector('header > div')
+      const lines = el => {
+        const tops = []
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          if (!n.textContent.trim()) continue
+          const range = document.createRange()
+          range.selectNodeContents(n)
+          for (const rect of range.getClientRects()) if (!tops.some(t => Math.abs(t - rect.top) <= 4)) tops.push(rect.top)
+        }
+        return tops.length
+      }
+      const visible = el => el.getClientRects().length > 0
+      const els = [...document.querySelectorAll('nav[aria-label="Main"] a'), ...document.querySelectorAll('header a[href^="tel:"]')].filter(visible)
+      return { over: bar.scrollWidth - bar.clientWidth, wrapped: els.filter(el => lines(el) !== 1).map(el => el.textContent.trim()), count: els.length }
+    })
+    check(r.over <= 0, `header @${width}: no overflow (${r.over}px)`)
+    if (width > 768) check(r.count > 0 && r.wrapped.length === 0, `header @${width}: no link or phone number wraps (${r.count} checked${r.wrapped.length ? `; wrapped: ${r.wrapped.join(', ')}` : ''})`)
     await page.close()
   }
 } finally {

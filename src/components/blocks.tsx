@@ -61,8 +61,7 @@ function Row({ icon: Icon, label, children }: { icon: typeof MapPin; label: stri
   )
 }
 
-export function FaqList({ limit }: { limit?: number }) {
-  const items = limit ? faqs.slice(0, limit) : faqs
+export function FaqList({ items = faqs }: { items?: { q: string; a: string }[] }) {
   return (
     <Accordion type="single" collapsible defaultValue="0" className="border-t">
       {items.map((f, i) => (

@@ -54,7 +54,7 @@ export default function ROPage() {
 
       <Section id="plans" className="scroll-mt-16">
         <SectionHeader title="Plans" lead="Rent a purifier, or cover the one you have" />
-        <PlanCards />
+        <PlanCards slugs={['ro-rental', 'ro-annual']} />
       </Section>
 
       <Section className="border-y bg-card">

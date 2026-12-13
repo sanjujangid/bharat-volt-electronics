@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { faqs } from './site-content.ts'
+import { faqs, faqsByQuestion } from './site-content.ts'
 
 test("the cities answer states today's coverage and the next step", () => {
   assert.equal(faqs.find(f => f.q === 'Which cities do you cover?')?.a,
@@ -10,4 +10,10 @@ test("the cities answer states today's coverage and the next step", () => {
 
 test('the buy answer points to both stores', () => {
   assert.match(faqs.find(f => f.q === 'How do I buy a product?')!.a, /or visit our store in Jaipur or Vasai-Virar\./)
+})
+
+test('faqsByQuestion picks the plan questions in order and fails on a renamed one', () => {
+  const qs = ['Why are purifier prices not shown?', 'How does the RO rental work?']
+  assert.deepEqual(faqsByQuestion(qs).map(f => f.q), qs)
+  assert.throws(() => faqsByQuestion(['Gone?']), /No FAQ: Gone\?/)
 })
