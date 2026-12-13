@@ -126,6 +126,16 @@ try {
     await page.close()
   }
 
+  {
+    // without JavaScript the Home link to /pricing must still be visible (not inside a Reveal at opacity 0)
+    const ctx = await browser.newContext({ viewport: DESK, javaScriptEnabled: false })
+    const page = await ctx.newPage()
+    await page.goto(base + '/', { waitUntil: 'load' })
+    const op = await page.locator('a[href="/pricing"]', { hasText: 'All pricing' }).evaluate(el => { let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o })
+    check(op > 0.99, `/ without JS: "All pricing" is visible (opacity ${op})`)
+    await ctx.close()
+  }
+
   for (const vp of [PHONE, DESK]) {
     const ctx = await browser.newContext({ viewport: vp, reducedMotion: 'reduce' })
     const page = await ctx.newPage()

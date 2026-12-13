@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -8,10 +9,14 @@ import { PriceOnEnquiry, ProductCard } from '@/components/product/product-card'
 import { ProductViewer } from '@/components/product/product-viewer'
 import { brandMeta, categories, getProduct, productEyebrow, products, RO_COMMON_SPECS } from '@/content/products'
 import { site } from '@/config/site'
+import { missingColourImages } from '@/content/stock-files'
 import { productJsonLd } from '@/lib/product-jsonld'
 import { PlanCompact } from '@/components/ro/plan-cards'
 
 export function generateStaticParams() {
+  // a colour marked "real" in stock.json without its photo fails the build
+  const missing = missingColourImages(products, existsSync)
+  if (missing.length) throw new Error(missing.join('\n'))
   return products.map(p => ({ slug: p.slug }))
 }
 

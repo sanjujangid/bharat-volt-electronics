@@ -21,13 +21,14 @@ export function SectionHeader({
   className?: string
 }) {
   return (
-    <Reveal className={cn('mb-10 flex flex-wrap items-end justify-between gap-4', className)}>
-      <div className="max-w-xl space-y-3">
+    <div className={cn('mb-10 flex flex-wrap items-end justify-between gap-4', className)}>
+      <Reveal className="max-w-xl space-y-3">
         <h2 className="text-[28px] md:text-[34px]">{title}</h2>
         {lead && <p className="text-[17px] text-soft-foreground">{lead}</p>}
-      </div>
+      </Reveal>
+      {/* the action is a link people need before JS loads, so it never sits in the Reveal */}
       {action}
-    </Reveal>
+    </div>
   )
 }
 
