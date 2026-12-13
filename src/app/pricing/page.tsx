@@ -8,7 +8,7 @@ import { coverageList } from '@/config/site'
 
 export const metadata: Metadata = {
   title: 'Pricing: RO rental and service plans',
-  description: 'RO rental at ₹500 a month, RO annual service with parts at ₹3,000 a year, and the Aerixa service plan at ₹3,000 a year. Purifier prices on WhatsApp the same day you ask.',
+  description: 'RO rental at ₹499 a month, RO annual service with parts at ₹2,999 a year, and the Aerixa service plan at ₹2,999 a year. Purifier prices on WhatsApp the same day you ask.',
 }
 
 const PLAN_QUESTIONS = faqsByQuestion(['Why are purifier prices not shown?', 'How does the RO rental work?'])

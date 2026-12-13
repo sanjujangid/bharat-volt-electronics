@@ -37,6 +37,8 @@ export type ParseResult =
   | { ok: false; spam?: boolean; errors?: Record<string, string> }
 
 export function parseEnquiry(input: unknown): ParseResult {
+  // a filled honeypot is spam whatever else is sent, so a bot never sees field errors
+  if (input && typeof input === 'object' && (input as { website?: unknown }).website) return { ok: false, spam: true }
   const r = schema.safeParse(input)
   if (!r.success) {
     const errors: Record<string, string> = {}

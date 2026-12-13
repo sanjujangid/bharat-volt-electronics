@@ -1,6 +1,6 @@
 import { Resend } from 'resend'
-import { escapeHtml, type Enquiry } from '@/lib/enquiry/enquiry'
-import { experienceText, joinSubject, type Application } from '@/lib/join/join'
+import { escapeHtml, type Enquiry } from './enquiry/enquiry.ts'
+import { experienceText, joinSubject, type Application } from './join/join.ts'
 
 /**
  * Emails a form to ENQUIRY_EMAIL_TO via Resend, as a table of the given rows.
@@ -8,6 +8,15 @@ import { experienceText, joinSubject, type Application } from '@/lib/join/join'
  * (no personal data) and returns true, so the forms work locally.
  * No log line carries personal data.
  */
+/** The email body: a table of the filled rows (values escaped, line breaks kept) and a WhatsApp reply link */
+export function emailHtml(rows: [string, string | undefined][], phone: string): string {
+  return `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${rows
+    .filter(([, v]) => v)
+    .map(([k, v]) => `<tr><td style="color:#666">${k}</td><td style="white-space:pre-wrap">${escapeHtml(v!)}</td></tr>`)
+    .join('')}</table>
+<p style="font-family:sans-serif;font-size:14px"><a href="https://wa.me/91${phone}">Reply on WhatsApp</a></p>`
+}
+
 async function send(tag: string, subject: string, rows: [string, string | undefined][], phone: string): Promise<boolean> {
   const key = process.env.RESEND_API_KEY
   const to = process.env.ENQUIRY_EMAIL_TO
@@ -20,11 +29,7 @@ async function send(tag: string, subject: string, rows: [string, string | undefi
     return false
   }
 
-  const html = `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${rows
-    .filter(([, v]) => v)
-    .map(([k, v]) => `<tr><td style="color:#666">${k}</td><td>${escapeHtml(v!)}</td></tr>`)
-    .join('')}</table>
-<p style="font-family:sans-serif;font-size:14px"><a href="https://wa.me/91${phone}">Reply on WhatsApp</a></p>`
+  const html = emailHtml(rows, phone)
 
   try {
     const resend = new Resend(key)

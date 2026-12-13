@@ -19,7 +19,7 @@ import { services } from '@/content/site-content'
 const REASONS = [
   { title: 'Premium stages, fair price', body: 'Every model runs RO with Copper, Alkaline and Zinc stages. We choose models that match the big names on what matters and cost less.' },
   { title: 'Fitted and serviced by us', body: 'Our technicians check your water TDS, fit the purifier and come back for the service visits. One shop to call.' },
-  { title: 'Buy, rent or cover it', body: 'Buy outright, rent from ₹500 a month, or put any purifier on the ₹3,000 annual plan with parts.' },
+  { title: 'Buy, rent or cover it', body: 'Buy outright, rent from ₹499 a month, or put any purifier on the ₹2,999 annual plan with parts.' },
 ]
 
 export default function HomePage() {
@@ -35,7 +35,7 @@ export default function HomePage() {
               Pure water, built like a premium purifier
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              Seven RO purifiers with up to 9 stages and Copper, Alkaline and Zinc: the stages and features of a premium purifier, without the big-brand price. Buy, or rent from ₹500 a month, and we fit and service it.
+              Seven RO purifiers with up to 9 stages and Copper, Alkaline and Zinc: the stages and features of a premium purifier, without the big-brand price. Buy, or rent from ₹499 a month, and we fit and service it.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="lg">Ask price on WhatsApp</EnquireButton>

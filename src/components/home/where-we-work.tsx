@@ -50,13 +50,14 @@ export function WhereWeWork() {
                 value={city}
                 onChange={e => { setCity(e.target.value); if (error) setError(false) }}
                 aria-invalid={error}
+                aria-describedby={error ? `${id}-city-error` : undefined}
                 className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-[15px] outline-none transition-colors placeholder:text-muted-foreground focus:border-ring"
               />
               <Button type="submit" size="lg" className="shrink-0">
                 <MessageCircle strokeWidth={1.5} /> Check on WhatsApp
               </Button>
             </div>
-            {error && <p className="text-xs text-destructive">Enter your city</p>}
+            {error && <p id={`${id}-city-error`} className="text-xs text-destructive">Enter your city</p>}
             <p className="text-sm text-soft-foreground">We tell you before you pay whether a technician can reach you.</p>
           </form>
 

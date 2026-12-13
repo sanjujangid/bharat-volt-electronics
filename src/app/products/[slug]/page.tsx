@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div className="mt-8 space-y-3 rounded-xl border bg-card p-6">
                 <h3 className="text-lg">Filter life and plans</h3>
                 <p className="text-sm text-soft-foreground">
-                  Sediment and carbon filters last about 4,500–6,000 litres (6–12 months), the RO membrane about 6,000–9,000 litres (1–2 years), depending on your water. The ₹3,000 annual plan covers the yearly filter change; or rent this purifier from ₹500 a month.
+                  Sediment and carbon filters last about 4,500–6,000 litres (6–12 months), the RO membrane about 6,000–9,000 litres (1–2 years), depending on your water. The ₹2,999 annual plan covers the yearly filter change; or rent this purifier from ₹499 a month.
                 </p>
                 <Link href="/pricing#ro" className="tap inline-flex text-sm text-primary hover:underline">See RO pricing</Link>
               </div>

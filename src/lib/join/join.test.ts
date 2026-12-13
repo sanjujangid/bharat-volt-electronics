@@ -61,3 +61,7 @@ test('joinSubject names the role and city on one line', () => {
   assert.equal(joinSubject({ name: 'Ravi', phone: '9829012345', city: 'Navi\nMumbai', role: 'Service partner', skills: [] }),
     'Partner application: Service partner, Navi Mumbai')
 })
+
+test('a filled honeypot is spam even when other fields are junk, so bots learn nothing', () => {
+  assert.deepEqual(parseJoin({ website: 'http://spam.example', role: 'Astronaut', skills: ['Flying'] }), { ok: false, spam: true })
+})

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: '%s | Bharat Volt',
   },
   description:
-    'RO water purifiers to buy or rent from ₹500 a month, RO service plans for every brand, and Aerixa kitchen appliances, fitted and serviced at home. Ask the price on WhatsApp.',
+    'RO water purifiers to buy or rent from ₹499 a month, RO service plans for every brand, and Aerixa kitchen appliances, fitted and serviced at home. Ask the price on WhatsApp.',
   openGraph: { type: 'website', locale: 'en_IN', siteName: site.name },
   robots: { index: true, follow: true },
 }

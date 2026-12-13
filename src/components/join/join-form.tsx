@@ -147,14 +147,15 @@ export function JoinForm({ className }: { className?: string }) {
 
 /** A group of radios or checkboxes under one legend, laid out like Field */
 function Choices({ legend, hint, error, children }: { legend: string; hint?: string; error?: string; children: React.ReactNode }) {
+  const errorId = useId()
   return (
-    <fieldset className="min-w-0">
+    <fieldset className="min-w-0" aria-describedby={error ? errorId : undefined}>
       <legend className="flex w-full items-baseline justify-between text-sm font-medium">
         {legend}
         {hint && <span className="text-xs font-normal text-muted-foreground">{hint}</span>}
       </legend>
       <div className="mt-1.5 flex flex-wrap gap-2">{children}</div>
-      {error && <p className="mt-1.5 text-xs text-destructive">{error}</p>}
+      {error && <p id={errorId} className="mt-1.5 text-xs text-destructive">{error}</p>}
     </fieldset>
   )
 }

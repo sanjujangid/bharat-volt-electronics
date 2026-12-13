@@ -38,3 +38,15 @@ const RETIRED = ['Our own technicians', 'From customers in Jaipur', 'homes we ha
 test('copy retired by the pan-India change is gone', () => {
   for (const [file, text] of sources()) for (const r of RETIRED) assert.ok(!text.includes(r), `${r} in ${file}`)
 })
+
+test('no coverage claim counts cities or technicians', () => {
+  for (const [file, text] of sources()) for (const r of [/technicians in \d+ cities/i, /\b\d+\+? cities\b/i]) {
+    assert.ok(!r.test(text), `${r} in ${file}`)
+  }
+})
+
+test('the old plan prices are gone (now ₹499, ₹1,999 and ₹2,999)', () => {
+  for (const [file, text] of sources()) for (const r of [/₹500(?![\d,])/, /₹2,000(?![\d,])/, /₹3,000(?![\d,])/]) {
+    assert.ok(!r.test(text), `${r} in ${file}`)
+  }
+})

@@ -37,7 +37,7 @@ export const faqs = [
   },
   {
     q: 'How does the RO rental work?',
-    a: '₹500 a month with a ₹2,000 refundable security deposit and a minimum of 3 months. Service and filter changes are included while you rent, and the deposit comes back when the purifier is returned.',
+    a: '₹499 a month with a ₹1,999 refundable security deposit and a minimum of 3 months. Service and filter changes are included while you rent, and the deposit comes back when the purifier is returned.',
   },
   {
     q: 'Which cities do you cover?',

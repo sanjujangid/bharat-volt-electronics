@@ -4,8 +4,8 @@ import { PLANS, pickPlans } from './plans.ts'
 
 test('three plans with the owner prices', () => {
   assert.deepEqual(PLANS.map(p => [p.slug, p.price, p.period]),
-    [['ro-rental', '₹500', '/month'], ['ro-annual', '₹3,000', '/year'], ['aerixa-annual', '₹3,000', '/year']])
-  assert.match(PLANS[0].note!, /₹2,000 refundable/)
+    [['ro-rental', '₹499', '/month'], ['ro-annual', '₹2,999', '/year'], ['aerixa-annual', '₹2,999', '/year']])
+  assert.match(PLANS[0].note!, /₹1,999 refundable/)
 })
 
 test('annual RO plan names what it excludes', () => {

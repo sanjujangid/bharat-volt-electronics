@@ -1,12 +1,14 @@
 /** Pure helpers for the RO pages, kept out of client components so they can be tested */
 import type { Colour, Product } from '@/content/products'
 import type { Plan } from '@/content/plans'
+import { getProduct } from '../content/products.ts'
 
 /** Colours that have a photo, so a swatch can swap to it */
 export const switchableColours = (p: Product): Colour[] => p.colours?.filter(c => c.image) ?? []
 
-/** Colours the model comes in but that we have no photo of, listed as text */
-export const otherColours = (p: Product): string[] => p.colours?.filter(c => !c.image).map(c => c.label) ?? []
+/** Colours the model comes in but that we have no photo of, listed as text; an out-of-stock one says so */
+export const otherColours = (p: Product): string[] =>
+  p.colours?.filter(c => !c.image).map(c => (c.status === 'out-of-stock' ? `${c.label} (out of stock)` : c.label)) ?? []
 
 /** Product name for the WhatsApp message; names the colour only when the visitor had a choice */
 export function enquiryLabel(p: Product, colour?: Colour): string {
@@ -47,3 +49,10 @@ export const specStats = (): { value: string; unit: string; label: string }[] =>
   { value: '1', unit: 'year', label: 'Comprehensive warranty' },
 ]
 
+
+/** The Home hero's three models (back left, back right, front), each on its default colour photo */
+export const heroModels = (): { slug: string; name: string; image: string }[] =>
+  ['aquatica', 'atlas', 'brio'].map(slug => {
+    const p = getProduct(slug)!
+    return { slug, name: p.name, image: p.image }
+  })

@@ -127,12 +127,34 @@ try {
   }
 
   {
+    // /api/join refuses junk and sends no email; a made-up client address per case keeps the limiter out of the way
+    const ipBase = `198.51.${Date.now() % 250}.`
+    const post = (body, ip) => fetch(base + '/api/join', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ipBase + ip }, body })
+    check((await post('not json', 1)).status === 400, '/api/join: non-JSON gets 400')
+    const big = await post(JSON.stringify({ message: 'क'.repeat(1400) }), 2)
+    check(big.status === 413, `/api/join: a body over 4,000 bytes gets 413 (${big.status})`)
+    const bad = await post(JSON.stringify({ name: 'Ravi', phone: '9829012345', city: 'Pune', role: 'Astronaut', skills: ['Flying'] }), 3)
+    check(bad.status === 422, `/api/join: a made-up role or skill gets 422 (${bad.status})`)
+    const pot = await post(JSON.stringify({ website: 'http://spam.example', role: 'Astronaut' }), 4)
+    check(pot.status === 200 && (await pot.json()).ok === true, `/api/join: a filled honeypot gets a fake success (${pot.status})`)
+    let last = 0
+    for (let k = 0; k < 6; k++) last = (await post('not json', 5)).status
+    check(last === 429, `/api/join: a sixth quick try from one address gets 429 (${last})`)
+  }
+
+  {
     // without JavaScript the Home link to /pricing must still be visible (not inside a Reveal at opacity 0)
     const ctx = await browser.newContext({ viewport: DESK, javaScriptEnabled: false })
     const page = await ctx.newPage()
     await page.goto(base + '/', { waitUntil: 'load' })
     const op = await page.locator('a[href="/pricing"]', { hasText: 'All pricing' }).evaluate(el => { let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o })
     check(op > 0.99, `/ without JS: "All pricing" is visible (opacity ${op})`)
+    // page headlines are visible before JS too
+    for (const path of ['/join', '/pricing']) {
+      await page.goto(base + path, { waitUntil: 'load' })
+      const h = await page.locator('h1').first().evaluate(el => { let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o })
+      check(h > 0.99, `${path} without JS: the h1 is visible (opacity ${h})`)
+    }
     await ctx.close()
   }
 
@@ -201,6 +223,7 @@ try {
       }
       check(await opened() === undefined && posts.length === 0, '/join @390: an empty submit opens and posts nothing')
       check(await page.evaluate(() => document.activeElement?.getAttribute('name')) === 'name', '/join @390: an empty submit focuses Name')
+      check(await page.evaluate(() => { const el = document.querySelector('input[name="role"]')?.closest('fieldset'); const ids = el?.getAttribute('aria-describedby')?.split(' ') ?? []; return ids.some(id => document.getElementById(id)?.textContent?.includes('Choose what you do')) }), '/join @390: the role error is tied to its group (aria-describedby)')
 
       await page.getByLabel('Name', { exact: true }).fill('Ravi')
       await page.getByLabel('WhatsApp number', { exact: true }).fill('98290 12345')
@@ -232,6 +255,7 @@ try {
       check(await page.evaluate(() => window.__opened) === undefined, '/ @390: an empty city check opens nothing')
       check((await page.locator('#where-we-work').innerText()).includes('Enter your city'), '/ @390: an empty city check shows "Enter your city"')
       check(await page.evaluate(() => document.activeElement?.closest('#where-we-work') !== null && document.activeElement?.tagName === 'INPUT'), '/ @390: an empty city check focuses the field')
+      check(await page.evaluate(() => { const el = document.querySelector('#where-we-work input'); const ids = el?.getAttribute('aria-describedby')?.split(' ') ?? []; return ids.some(id => document.getElementById(id)?.textContent?.includes('Enter your city')) }), '/ @390: the city error is tied to the field (aria-describedby)')
       await page.getByLabel('Your city', { exact: true }).fill('Pune')
       await ask.click()
       const want = 'https://wa.me/919649455856?text=Hi%20Bharat%20Volt%2C%20do%20you%20fit%20and%20service%20RO%20purifiers%20in%20Pune%3F'

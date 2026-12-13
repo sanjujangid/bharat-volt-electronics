@@ -36,11 +36,12 @@ export function PageHeader({ title, lead, children }: { title: string; lead?: st
   return (
     <div className="border-b bg-card">
       <div className="container-page py-14 md:py-20">
-        <Reveal className="max-w-2xl space-y-4">
+        {/* no Reveal: the headline is the page's first paint and must not wait for JS */}
+        <div className="max-w-2xl space-y-4">
           <h1 className="text-[36px] tracking-[-0.02em] md:text-[48px]">{title}</h1>
           {lead && <p className="text-[17px] text-soft-foreground md:text-lg">{lead}</p>}
           {children}
-        </Reveal>
+        </div>
       </div>
     </div>
   )

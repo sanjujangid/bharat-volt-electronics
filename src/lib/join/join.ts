@@ -33,6 +33,8 @@ const schema = z.object({
 
 /** Validates a partner application. Unknown fields are dropped; a filled honeypot is flagged as spam. */
 export function parseJoin(input: unknown): { ok: true; data: Application } | { ok: false; spam?: boolean; errors?: Record<string, string> } {
+  // a filled honeypot is spam whatever else is sent, so a bot never sees field errors
+  if (input && typeof input === 'object' && (input as { website?: unknown }).website) return { ok: false, spam: true }
   const r = schema.safeParse(input)
   if (!r.success) {
     const errors: Record<string, string> = {}

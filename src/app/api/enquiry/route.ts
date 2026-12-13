@@ -1,5 +1,6 @@
 import { parseEnquiry } from '@/lib/enquiry/enquiry'
 import { createRateLimiter } from '@/lib/enquiry/rate-limit'
+import { readCapped } from '@/lib/enquiry/body'
 import { sendEnquiryEmail } from '@/lib/email'
 
 const allow = createRateLimiter({ max: 5, windowMs: 10 * 60 * 1000 })
@@ -9,12 +10,12 @@ export async function POST(request: Request) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
   if (!allow(ip)) return Response.json({ ok: false, error: 'Too many enquiries, try again later' }, { status: 429 })
 
-  const raw = await request.text()
-  if (raw.length > MAX_BYTES) return Response.json({ ok: false }, { status: 413 })
+  const read = await readCapped(request, MAX_BYTES)
+  if (!read.ok) return Response.json({ ok: false }, { status: 413 })
 
   let body: unknown
   try {
-    body = JSON.parse(raw)
+    body = JSON.parse(read.raw)
   } catch {
     return Response.json({ ok: false }, { status: 400 })
   }

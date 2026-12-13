@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { defaultColourIndex, enquiryLabel, knowMoreMessage, otherColours, planEnquiryLabel, specStats, stockNotice, switchableColours } from './ro.ts'
+import { defaultColourIndex, enquiryLabel, heroModels, knowMoreMessage, otherColours, planEnquiryLabel, specStats, stockNotice, switchableColours } from './ro.ts'
 import { getProduct, productsIn, type Colour, type Product } from '../content/products.ts'
 import { colourImage, SWATCHES } from '../content/stock.ts'
 import { PLANS } from '../content/plans.ts'
@@ -19,6 +19,16 @@ test('photo-less colours are not switchable', () => {
   assert.deepEqual(otherColours(two), [])
 })
 
+test('a colour without a photo that is out of stock says so in "Also in"', () => {
+  const p = model([c('Grey Black'), c('Black', 'out-of-stock', false), c('Blue', 'in-stock', false)])
+  assert.deepEqual(otherColours(p), ['Black (out of stock)', 'Blue'])
+})
+
+test('the hero shows each model on its default colour photo', () => {
+  assert.deepEqual(heroModels().map(m => m.name), ['Aquatica', 'Atlas', 'Brio'])
+  for (const m of heroModels()) assert.equal(m.image, getProduct(m.slug)!.image, m.slug)
+})
+
 test('an Aerixa product has no colours to switch', () => {
   assert.deepEqual(switchableColours(getProduct('aerixa-kagu-chimney')!), [])
 })
@@ -31,8 +41,8 @@ test('enquiry label names the colour only when there is a choice', () => {
 })
 
 test('plan enquiry label carries price and period', () => {
-  assert.equal(planEnquiryLabel(PLANS[1]), 'RO Annual Service Plan (₹3,000/year)')
-  assert.equal(planEnquiryLabel(PLANS[0]), 'RO Rental Plan (₹500/month)')
+  assert.equal(planEnquiryLabel(PLANS[1]), 'RO Annual Service Plan (₹2,999/year)')
+  assert.equal(planEnquiryLabel(PLANS[0]), 'RO Rental Plan (₹499/month)')
 })
 
 test('spec band stats match the owner specs, hero first', () => {

@@ -102,3 +102,7 @@ test('rate limiter allows the limit then blocks until the window passes', () => 
   now = 1001
   assert.equal(limit('ip1'), true)
 })
+
+test('a filled honeypot is spam even when other fields are junk, so bots learn nothing', () => {
+  assert.deepEqual(parseEnquiry({ website: 'http://spam.example', phone: '12' }), { ok: false, spam: true })
+})
