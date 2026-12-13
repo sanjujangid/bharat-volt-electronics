@@ -21,7 +21,7 @@ const PAIRS: [string, string, number][] = [
   ['muted-foreground', 'background', 4.5], ['muted-foreground', 'card', 4.5], ['muted-foreground', 'secondary', 4.5],
   ['primary-foreground', 'primary', 4.5], ['primary-foreground', 'primary-hover', 4.5],
   ['copper', 'background', 4.5], ['copper', 'card', 4.5],
-  ['copper-light', 'ink', 4.5], ['destructive', 'background', 4.5],
+  ['copper-light', 'ink', 4.5], ['destructive', 'background', 4.5], ['destructive', 'card', 4.5],
   ['ring', 'background', 3], ['input', 'background', 3], ['input', 'card', 3],
 ]
 

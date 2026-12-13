@@ -6,10 +6,12 @@
  * are Aerixa's, used with permission. No prices: price on enquiry.
  */
 
+import { defaultImage, resolveColours, stock, strayStockSlugs } from './stock.ts'
+
 export type CategorySlug = 'ro' | 'chimneys' | 'hobs' | 'induction' | 'geysers' | 'small-appliances'
 
 /** A body colour of one model; colours without a photo are listed as text, never as a swatch that swaps the photo */
-export type Colour = { label: string; swatch: string; image?: string }
+export type Colour = { label: string; swatch: string; image?: string; status: 'in-stock' | 'out-of-stock' }
 
 export type Product = {
   slug: string
@@ -22,10 +24,12 @@ export type Product = {
   description: string
   sizes?: string
   specs: { label: string; value: string }[]
-  /** Photo under /public; for RO it is the first colour's photo */
+  /** Photo under /public; for RO it is the default colour's photo (see defaultImage) */
   image: string
-  /** RO only; the first is the default */
+  /** RO only: the visible colours from stock.json */
   colours?: Colour[]
+  /** From stock.json; products not listed there are in stock */
+  stock: 'in-stock' | 'out-of-stock'
   /** RO only: model highlights, shown large */
   features?: string[]
 }
@@ -73,30 +77,32 @@ export const RO_COMMON_SPECS: { label: string; value: string }[] = [
 
 const common = (label: string) => RO_COMMON_SPECS.find(s => s.label === label)!
 
-const BLACK = 'oklch(0.197 0.004 286)'
-const WHITE = 'oklch(0.957 0.004 106.5)'
-const img = (name: string) => `/products/ro/${name}.webp`
+type ROIn = Pick<Product, 'slug' | 'name' | 'series' | 'tagline' | 'description' | 'features'> & { purification: string }
 
-type ROIn = Pick<Product, 'slug' | 'name' | 'series' | 'tagline' | 'description' | 'features'> & { colours: Colour[]; purification: string }
+const stockOf = (slug: string): Product['stock'] => stock.products[slug] ?? 'in-stock'
 
-const ro = (r: ROIn): Product => ({
-  slug: r.slug,
-  name: r.name,
-  brand: 'RO',
-  series: r.series,
-  category: 'ro',
-  tagline: r.tagline,
-  description: r.description,
-  specs: [
-    { label: 'Purification', value: r.purification },
-    { label: 'Colours', value: r.colours.map(c => c.label).join(', ') },
-    common('Storage'),
-    common('Purification rate'),
-  ],
-  image: r.colours[0].image!,
-  colours: r.colours,
-  features: r.features,
-})
+const ro = (r: ROIn): Product => {
+  const colours = resolveColours(r.slug, stock.ro[r.slug])
+  return {
+    slug: r.slug,
+    name: r.name,
+    brand: 'RO',
+    series: r.series,
+    category: 'ro',
+    tagline: r.tagline,
+    description: r.description,
+    specs: [
+      { label: 'Purification', value: r.purification },
+      { label: 'Colours', value: colours.map(c => c.label).join(', ') },
+      common('Storage'),
+      common('Purification rate'),
+    ],
+    image: defaultImage(colours),
+    colours,
+    features: r.features,
+    stock: stockOf(r.slug),
+  }
+}
 
 type ChimneyIn = {
   slug: string
@@ -117,6 +123,7 @@ const chimney = (c: ChimneyIn): Product => ({
   sizes: c.sizes,
   specs: [['Available sizes', c.sizes], ...c.specs].map(([label, value]) => ({ label, value })),
   image: `/products/${c.slug}.${EXT[c.slug] ?? 'jpeg'}`,
+  stock: stockOf(c.slug),
 })
 
 const aerixa = (
@@ -137,6 +144,7 @@ const aerixa = (
   sizes,
   specs: specs.map(([label, value]) => ({ label, value })),
   image: `/products/${slug}.${EXT[slug] ?? 'jpeg'}`,
+  stock: stockOf(slug),
 })
 
 const EXT: Record<string, string> = {
@@ -156,7 +164,6 @@ export const products: Product[] = [
     tagline: 'Every filter on show under a clear top',
     description: 'Aqua Grand+ puts the whole purification train under a clear cover, so you can see each cartridge at work. A 100 GPD booster pump keeps the flow steady on low-pressure lines, and six stage indicators on the cabinet show RO, UV, UF, TDS, alkaline and copper at a glance.',
     purification: 'RO + UV + UF + TDS + Alkaline + Copper',
-    colours: [{ label: 'Black', swatch: BLACK, image: img('aqua-grand-plus-black') }, { label: 'White', swatch: WHITE }],
     features: ['Clear top cover shows every filter', '100 GPD booster pump', 'Stage indicators: RO, UV, UF, TDS, ALK, Cu', 'Imported mould body'],
   }),
   ro({
@@ -164,7 +171,6 @@ export const products: Product[] = [
     tagline: 'A tank you can lift out and wash',
     description: 'Aqua Veda keeps things simple to live with: the storage tank lifts out for cleaning, LED indicators show what the purifier is doing, and the Zinc, Copper and Alkaline stage finishes the water after RO. It comes in four body colours to suit the kitchen.',
     purification: 'RO + Zinc + Copper + Alkaline',
-    colours: [{ label: 'Black', swatch: BLACK, image: img('aqua-veda-black') }, { label: 'Aqua', swatch: 'oklch(0.762 0.094 198.8)' }, { label: 'White', swatch: WHITE }, { label: 'Blue', swatch: 'oklch(0.698 0.09 259.2)' }],
     features: ['Detachable tank', 'LED indicators', 'Four colours'],
   }),
   ro({
@@ -172,39 +178,34 @@ export const products: Product[] = [
     tagline: 'Touch to start, copper at the tap',
     description: 'Aquatica pairs a sculpted cabinet with an angled window over the filters and a touch-and-start panel. Water runs through RO and UV, then the Alkaline, Copper and Zinc stages, and pours from a copper-finish tap.',
     purification: 'RO + UV + Alkaline + Copper + Zinc',
-    colours: [{ label: 'Black', swatch: BLACK, image: img('aquatica-black') }, { label: 'White', swatch: WHITE, image: img('aquatica-white') }],
     features: ['Touch & Start', 'Copper-finish tap', 'Angled window over the filters', 'Triple Power Technology'],
   }),
   ro({
     slug: 'ai-qua', name: 'Ai Qua', series: 'Organic Series',
     tagline: 'Seven stages, read at a glance',
-    description: 'Ai Qua runs the full train, RO, UV and UF, then Alkaline, Copper and Zinc with a TDS adjuster, and shows its state on a smart LED panel. The copper-finish handle and 100% ABS body make it as easy to live with as it is to look at.',
+    description: 'Ai Qua runs the full train, RO, UV and UF, then Alkaline, Copper and Zinc with a TDS adjuster, and shows its state on a smart LED panel. The copper-finish handle on the black model and the 100% ABS body make it as easy to live with as it is to look at.',
     purification: 'RO + UV + UF + Alkaline + Copper + Zinc + TDS',
-    colours: [{ label: 'Black', swatch: BLACK, image: img('ai-qua-black') }],
-    features: ['Smart LED indicator', 'Copper-finish handle', '100% ABS body'],
+    features: ['Smart LED indicator', 'Copper-finish handle (black)', '100% ABS body'],
   }),
   ro({
     slug: 'multipro', name: 'MultiPro', series: 'Nexus Series',
     tagline: 'TDS controller and pH enhancer built in',
     description: 'MultiPro lets the technician set the TDS to suit your water, and lifts the pH with its alkaline stage. The black model carries a hex-pattern body; the white model shows its filters under a clear top.',
     purification: 'RO + UV + Zinc + Copper + Alkaline',
-    colours: [{ label: 'Black', swatch: BLACK, image: img('multipro-black') }, { label: 'White', swatch: WHITE, image: img('multipro-white') }],
     features: ['TDS controller', 'pH enhancer', 'LED indicators', 'Hex-pattern body'],
   }),
   ro({
     slug: 'brio', name: 'Brio', series: 'Nexus Series',
-    tagline: 'A copper face on a black body',
-    description: 'Brio wraps its control panel in a copper front and shows Power, Purifying and Tank full on an LED strip. Behind it, RO and UV are followed by the Alkaline, Copper and Zinc stages.',
+    tagline: 'A copper or silver face, on a black or white body',
+    description: 'Brio wraps its control panel in a copper or silver front and shows Power, Purifying and Tank full on an LED strip. Behind it, RO and UV are followed by the Alkaline, Copper and Zinc stages.',
     purification: 'RO + UV + Alkaline + Copper + Zinc',
-    colours: [{ label: 'Black', swatch: BLACK, image: img('brio-black') }],
-    features: ['Copper front panel', 'LED panel: Power, Purifying, Tank full', 'Triple Power Technology'],
+    features: ['Copper or silver front panel', 'LED panel: Power, Purifying, Tank full', 'Triple Power Technology'],
   }),
   ro({
     slug: 'atlas', name: 'Atlas', series: 'Atlas',
     tagline: 'Faceted, quiet, minimal',
     description: 'Atlas is the cleanest design in the range: a faceted body, a single vertical LED panel for Power, Purification and Tank full, and a 3-in-1 Zinc, Copper and Alkaline stage after RO.',
     purification: 'RO + Zinc + Copper + Alkaline',
-    colours: [{ label: 'Black', swatch: BLACK, image: img('atlas-black') }, { label: 'White', swatch: WHITE, image: img('atlas-white') }],
     features: ['Faceted body', 'LED panel: Power, Purification, Tank full', '3-in-1 Zinc, Copper, Alkaline'],
   }),
 
@@ -303,6 +304,10 @@ export const products: Product[] = [
     'Fried food with up to 90% less oil. Rapid air circulation gives an even golden crisp, with a digital touch panel and an easy-to-clean non-stick basket.',
     [['Capacity', '5.5 litres'], ['Technology', '360° rapid air circulation'], ['Controls', 'Digital touch panel'], ['Programs', '8 preset cooking modes'], ['Temperature', 'Up to 200°C']]),
 ]
+
+// A slug in stock.json that is not a product fails the build
+const stray = strayStockSlugs(stock, products)
+if (stray.length) throw new Error(`stock.json: not a product: ${stray.join(', ')}`)
 
 export const getProduct = (slug: string) => products.find(p => p.slug === slug)
 export const productsIn = (c: CategorySlug) => products.filter(p => p.category === c)

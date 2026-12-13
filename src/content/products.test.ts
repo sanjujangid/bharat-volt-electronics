@@ -5,6 +5,7 @@ import { brandMeta, cardEyebrow, categories, getProduct, productEyebrow, product
 import { buildWhatsAppMessage } from '../lib/enquiry/enquiry.ts'
 import { site } from '../config/site.ts'
 import { NAV } from '../config/nav.ts'
+import { defaultImage } from './stock.ts'
 
 test('slugs are unique', () => {
   assert.equal(new Set(products.map(p => p.slug)).size, products.length)
@@ -52,9 +53,12 @@ test('RO range is exactly the 7 real models', () => {
 test('every RO model has a series, features and a default colour with a photo', () => {
   for (const p of productsIn('ro')) {
     assert.ok(p.series && p.features?.length, p.slug)
-    assert.ok(p.colours?.[0]?.image, p.slug)
-    assert.equal(p.image, p.colours![0].image, p.slug)
+    assert.equal(p.image, defaultImage(p.colours!), p.slug)
   }
+})
+
+test('every product carries a stock state', () => {
+  for (const p of products) assert.ok(p.stock === 'in-stock' || p.stock === 'out-of-stock', p.slug)
 })
 
 test('every colour image exists under public/', () => {

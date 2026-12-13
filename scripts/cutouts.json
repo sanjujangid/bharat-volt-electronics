@@ -10,7 +10,18 @@
     ]
   },
   {
-    "out": "aqua-veda-black",
+    "out": "aqua-grand-plus-white",
+    "src": "aqua-grand-plus-white.jpg",
+    "crop": [
+      420,
+      490,
+      526,
+      742
+    ],
+    "shape": "M24,62 Q26,20 60,18 L478,18 Q512,22 515,70 L515,392 L512,414 L489,418 L489,700 Q488,715 474,716 L48,716 Q33,715 32,700 L30,418 L24,410 Z"
+  },
+  {
+    "out": "aqua-veda-grey-black",
     "src": "aqua-veda-aqua-black.jpg",
     "crop": [
       424,
@@ -52,6 +63,17 @@
     "shape": "M36,100 Q36,40 90,30 Q264,6 438,30 Q492,40 492,100 L492,770 Q492,796 466,796 L62,796 Q36,796 36,770 Z"
   },
   {
+    "out": "ai-qua-white",
+    "src": "ai-qua-white.jpg",
+    "crop": [
+      0,
+      0,
+      783,
+      1070
+    ],
+    "shape": "M8,95 Q10,40 50,32 L72,32 Q80,9 105,8 L680,8 Q704,9 712,32 L735,32 Q772,40 774,95 L774,560 L768,610 L752,1045 L418,1045 L418,1068 L352,1068 L352,1045 L52,1045 L30,610 L8,560 Z"
+  },
+  {
     "out": "multipro-black",
     "src": "multipro-black.jpg",
     "crop": [
@@ -81,26 +103,102 @@
     ]
   },
   {
-    "out": "brio-black",
-    "src": "brio-black.jpg",
+    "out": "brio-black-copper",
+    "src": "brio-black-copper.png",
     "crop": [
-      148,
-      218,
-      730,
-      952
+      0,
+      0,
+      1600,
+      2117
     ],
+    "alpha": "source",
     "patch": [
       [
-        422,
-        515,
-        140,
-        206
+        462,
+        556,
+        144,
+        224
       ],
       [
-        496,
-        50,
+        541,
+        57,
         62,
-        55
+        58
+      ]
+    ]
+  },
+  {
+    "out": "brio-black-silver",
+    "src": "brio-black-silver.png",
+    "crop": [
+      0,
+      0,
+      1600,
+      2117
+    ],
+    "alpha": "source",
+    "patch": [
+      [
+        462,
+        556,
+        144,
+        224
+      ],
+      [
+        541,
+        57,
+        62,
+        58
+      ]
+    ]
+  },
+  {
+    "out": "brio-white-copper",
+    "src": "brio-white-copper.png",
+    "crop": [
+      0,
+      0,
+      1600,
+      2117
+    ],
+    "alpha": "source",
+    "patch": [
+      [
+        462,
+        556,
+        144,
+        224
+      ],
+      [
+        541,
+        57,
+        62,
+        58
+      ]
+    ]
+  },
+  {
+    "out": "brio-white-silver",
+    "src": "brio-white-silver.png",
+    "crop": [
+      0,
+      0,
+      705,
+      933
+    ],
+    "alpha": "source",
+    "patch": [
+      [
+        430,
+        518,
+        136,
+        210
+      ],
+      [
+        505,
+        53,
+        58,
+        56
       ]
     ]
   },

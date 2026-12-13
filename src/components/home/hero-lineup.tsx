@@ -16,7 +16,7 @@ export function HeroLineup() {
         <Image src="/products/ro/atlas-black.webp" alt="Atlas" fill sizes="(min-width: 1024px) 22vw, 40vw" className="object-contain object-bottom" />
       </div>
       <div className="absolute bottom-[2%] left-1/2 z-10 h-[94%] w-[54%] -translate-x-1/2">
-        <Image src="/products/ro/brio-black.webp" alt="Brio" fill priority sizes="(min-width: 1024px) 30vw, 54vw" className="object-contain object-bottom drop-shadow-[0_24px_40px_rgb(0_0_0/0.45)]" />
+        <Image src="/products/ro/brio-black-copper.webp" alt="Brio" fill priority sizes="(min-width: 1024px) 30vw, 54vw" className="object-contain object-bottom drop-shadow-[0_24px_40px_rgb(0_0_0/0.45)]" />
       </div>
     </div>
   )

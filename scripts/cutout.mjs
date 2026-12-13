@@ -5,13 +5,18 @@
  * then trims, paints over any claim badges (patch: [left, top, width, height]
  * rects in output pixels) and writes public/products/ro/<out>.webp.
  *
+ * Job options besides src, out and crop: "shape" (an SVG path in crop
+ * coordinates, for units the model cannot see), "maskFrom" (reuse another
+ * job's mask), "alpha": "source" (keep the source image's own transparency
+ * and skip background removal, for the makers' transparent PNGs) and "patch".
+ *
  * Supply chain: the background-removal library is fetched from esm.sh at run
  * time, version-pinned but without an integrity hash (esm.sh resolves its
  * dependencies when fetched). It runs only on this machine, inside a sandboxed
  * page, and its output is re-encoded by sharp; nothing from it ships.
  *
  *   npm run cutouts            all entries
- *   npm run cutouts brio-black,atlas-black   some entries (maskFrom sources must be listed first)
+ *   npm run cutouts brio-black-copper,atlas-black   some entries (maskFrom sources must be listed first)
  */
 import { createServer } from 'node:http'
 import { readFileSync, mkdirSync } from 'node:fs'
@@ -109,7 +114,8 @@ try {
     const crop = sharp(`assets/ro-posters/${j.src}`).extract({ left, top, width, height })
     const { data, info } = await crop.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true })
     let alpha
-    if (j.shape) alpha = await shapeAlpha(j.shape, width, height)
+    if (j.alpha === 'source') alpha = Uint8Array.from({ length: width * height }, (_, i) => data[i * 4 + 3])
+    else if (j.shape) alpha = await shapeAlpha(j.shape, width, height)
     else if (j.maskFrom) alpha = masks[j.maskFrom] ?? (() => { throw new Error(`${j.out}: run ${j.maskFrom} first`) })()
     else alpha = await cleanAlpha(Buffer.from(await removeBg(page, await crop.clone().png().toBuffer()), 'base64'))
     masks[j.out] = alpha

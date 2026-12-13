@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { productsIn, type Colour, type Product } from '@/content/products'
 import { ColourPhoto } from '@/components/ro/colour-photo'
 import { EnquireButton } from '@/components/enquiry/enquiry'
-import { enquiryLabel } from '@/lib/ro'
+import { defaultColourIndex, enquiryLabel, switchableColours } from '@/lib/ro'
 
 const MODELS = productsIn('ro')
 
@@ -23,7 +23,7 @@ export function Lineup() {
 }
 
 function Tile({ p }: { p: Product }) {
-  const [colour, setColour] = useState<Colour | undefined>(p.colours?.[0])
+  const [colour, setColour] = useState<Colour | undefined>(() => switchableColours(p)[defaultColourIndex(p)])
   return (
     <li className="group flex w-[78%] shrink-0 snap-start flex-col rounded-2xl border bg-card p-4 transition-colors duration-150 hover:border-input sm:w-[46%] lg:w-auto">
       <ColourPhoto

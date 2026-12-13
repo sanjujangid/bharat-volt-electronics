@@ -1,15 +1,22 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { enquiryLabel, knowMoreMessage, otherColours, planEnquiryLabel, specStats, switchableColours } from './ro.ts'
-import { getProduct } from '../content/products.ts'
+import { defaultColourIndex, enquiryLabel, knowMoreMessage, otherColours, planEnquiryLabel, specStats, stockNotice, switchableColours } from './ro.ts'
+import { getProduct, productsIn, type Colour, type Product } from '../content/products.ts'
+import { colourImage, SWATCHES } from '../content/stock.ts'
 import { PLANS } from '../content/plans.ts'
 
+// Fixtures, not live stock: the owner edits stock.json, and a legitimate edit must not fail these tests
+const c = (label: string, status: Colour['status'] = 'in-stock', photo = true): Colour =>
+  ({ label, swatch: SWATCHES[label], status, ...(photo ? { image: colourImage('atlas', label) } : {}) })
+const model = (colours: Colour[], stock: Product['stock'] = 'in-stock'): Product => ({ ...getProduct('atlas')!, colours, stock })
+
 test('photo-less colours are not switchable', () => {
-  const veda = getProduct('aqua-veda')!
-  assert.deepEqual(switchableColours(veda).map(c => c.label), ['Black'])
-  assert.deepEqual(otherColours(veda), ['Aqua', 'White', 'Blue'])
-  assert.deepEqual(switchableColours(getProduct('atlas')!).map(c => c.label), ['Black', 'White'])
-  assert.deepEqual(otherColours(getProduct('atlas')!), [])
+  const p = model([c('Grey Black'), c('Black', 'in-stock', false), c('Blue', 'in-stock', false)])
+  assert.deepEqual(switchableColours(p).map(x => x.label), ['Grey Black'])
+  assert.deepEqual(otherColours(p), ['Black', 'Blue'])
+  const two = model([c('Black'), c('White')])
+  assert.deepEqual(switchableColours(two).map(x => x.label), ['Black', 'White'])
+  assert.deepEqual(otherColours(two), [])
 })
 
 test('an Aerixa product has no colours to switch', () => {
@@ -17,10 +24,10 @@ test('an Aerixa product has no colours to switch', () => {
 })
 
 test('enquiry label names the colour only when there is a choice', () => {
-  const brio = getProduct('brio')!, atlas = getProduct('atlas')!
-  assert.equal(enquiryLabel(brio, brio.colours![0]), 'Brio')
-  assert.equal(enquiryLabel(atlas, atlas.colours![1]), 'Atlas (White)')
-  assert.equal(enquiryLabel(atlas), 'Atlas')
+  const one = model([c('Black')]), two = model([c('Black'), c('White')])
+  assert.equal(enquiryLabel(one, one.colours![0]), 'Atlas')
+  assert.equal(enquiryLabel(two, two.colours![1]), 'Atlas (White)')
+  assert.equal(enquiryLabel(two), 'Atlas')
 })
 
 test('plan enquiry label carries price and period', () => {
@@ -40,7 +47,27 @@ test('spec band stats match the owner specs, hero first', () => {
 })
 
 test('know-more message carries the chosen colour', () => {
-  const atlas = getProduct('atlas')!
-  assert.equal(knowMoreMessage(atlas, atlas.colours![1]), 'Hi Bharat Volt, I would like to know the price and details of the Atlas (White).')
-  assert.equal(knowMoreMessage(getProduct('brio')!), 'Hi Bharat Volt, I would like to know the price and details of the Brio.')
+  const two = model([c('Black'), c('White')])
+  assert.equal(knowMoreMessage(two, two.colours![1]), 'Hi Bharat Volt, I would like to know the price and details of the Atlas (White).')
+  assert.equal(knowMoreMessage(model([c('Black')])), 'Hi Bharat Volt, I would like to know the price and details of the Atlas.')
+})
+
+test('a product out of stock says so, whatever the colour', () => {
+  const p = model([c('Black'), c('White')], 'out-of-stock')
+  assert.deepEqual(stockNotice(p, p.colours![0]), { label: 'Out of stock right now', button: "Ask when it's back", message: 'Hi Bharat Volt, please tell me when the Atlas is back in stock.' })
+})
+
+test('an out-of-stock colour names itself', () => {
+  const p = model([c('Black'), c('White', 'out-of-stock')])
+  assert.deepEqual(stockNotice(p, p.colours![1]), { label: 'White is out of stock right now', button: 'Ask when White is back', message: 'Hi Bharat Volt, please tell me when the Atlas (White) is back in stock.' })
+  assert.equal(stockNotice(p, p.colours![0]), null)
+})
+
+test('default colour: the first in stock, else the first with a photo', () => {
+  assert.equal(defaultColourIndex(model([c('Black', 'out-of-stock'), c('White')])), 1)
+  assert.equal(defaultColourIndex(model([c('Black', 'out-of-stock'), c('White', 'out-of-stock')])), 0)
+})
+
+test('server and client agree on the default colour', () => {
+  for (const p of productsIn('ro')) assert.equal(switchableColours(p)[defaultColourIndex(p)].image, p.image, p.slug)
 })

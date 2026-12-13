@@ -14,7 +14,7 @@ test('patchRows fills a rect by blending each row between the pixels either side
 
 test('shipped photos have every claim badge painted over', async () => {
   const jobs = JSON.parse(readFileSync('scripts/cutouts.json', 'utf8')).filter(j => j.patch)
-  assert.ok(jobs.length >= 2, 'brio-black and multipro-black carry patches')
+  assert.ok(jobs.length >= 2, 'brio-black-copper and multipro-black carry patches')
   for (const j of jobs) {
     const { data, info } = await sharp(`public/products/ro/${j.out}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
     for (const r of j.patch) {

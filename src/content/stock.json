@@ -1,0 +1,37 @@
+{
+  "ro": {
+    "aqua-grand-plus": [
+      { "colour": "Black", "status": "in-stock", "photo": "real" },
+      { "colour": "White", "status": "in-stock", "photo": "real" }
+    ],
+    "aqua-veda": [
+      { "colour": "Grey Black", "status": "in-stock", "photo": "real" },
+      { "colour": "Black", "status": "in-stock", "photo": "none" },
+      { "colour": "Sea Green", "status": "in-stock", "photo": "none" },
+      { "colour": "Blue", "status": "in-stock", "photo": "none" }
+    ],
+    "aquatica": [
+      { "colour": "Black", "status": "in-stock", "photo": "real" },
+      { "colour": "White", "status": "in-stock", "photo": "real" }
+    ],
+    "ai-qua": [
+      { "colour": "Black", "status": "in-stock", "photo": "real" },
+      { "colour": "White", "status": "in-stock", "photo": "real" }
+    ],
+    "multipro": [
+      { "colour": "Black", "status": "in-stock", "photo": "real" },
+      { "colour": "White", "status": "in-stock", "photo": "real" }
+    ],
+    "brio": [
+      { "colour": "Black & Copper", "status": "in-stock", "photo": "real" },
+      { "colour": "Black & Silver", "status": "in-stock", "photo": "real" },
+      { "colour": "White & Copper", "status": "in-stock", "photo": "real" },
+      { "colour": "White & Silver", "status": "in-stock", "photo": "real" }
+    ],
+    "atlas": [
+      { "colour": "Black", "status": "in-stock", "photo": "real" },
+      { "colour": "White", "status": "in-stock", "photo": "real" }
+    ]
+  },
+  "products": {}
+}

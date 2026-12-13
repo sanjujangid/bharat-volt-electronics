@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { Colour, Product } from '@/content/products'
-import { otherColours, switchableColours } from '@/lib/ro'
+import { defaultColourIndex, otherColours, switchableColours } from '@/lib/ro'
 import { radioKeyIndex } from '@/lib/radio'
 import { cn } from '@/lib/utils'
 
@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
  * A model's cut-out photo with colour swatches. Only photographed colours get
  * a swatch; the rest are listed as "Also in …" so no swatch leads to a blank.
  * With href, the photo links there (the swatches stay outside the link).
+ * With showName, the chosen colour's name follows the swatches.
  */
 export function ColourPhoto({
   p,
@@ -22,6 +23,7 @@ export function ColourPhoto({
   imageClassName,
   onChange,
   href,
+  showName,
 }: {
   p: Product
   sizes: string
@@ -30,10 +32,11 @@ export function ColourPhoto({
   imageClassName?: string
   onChange?: (c: Colour) => void
   href?: string
+  showName?: boolean
 }) {
   const colours = switchableColours(p)
   const others = otherColours(p)
-  const [i, setI] = useState(0)
+  const [i, setI] = useState(() => defaultColourIndex(p))
   const reduce = useReducedMotion()
   const current = colours[i]
   const src = current?.image ?? p.image
@@ -70,9 +73,9 @@ export function ColourPhoto({
       ) : (
         <div className="relative min-h-0 flex-1">{photo}</div>
       )}
-      {(colours.length > 1 || others.length > 0) && (
+      {colours.length + others.length > 1 && (
         <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1">
-          {colours.length > 1 && (
+          {colours.length > 0 && (
             <div role="radiogroup" aria-label={`${p.name} colour`} className="flex" onKeyDown={onKey}>
               {colours.map((c, k) => (
                 <button
@@ -95,6 +98,7 @@ export function ColourPhoto({
               ))}
             </div>
           )}
+          {showName && current && <span className="text-sm font-medium">{current.label}</span>}
           {others.length > 0 && <p className="text-xs text-muted-foreground">Also in {others.join(', ')}</p>}
         </div>
       )}

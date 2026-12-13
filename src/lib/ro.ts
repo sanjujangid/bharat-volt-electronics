@@ -17,6 +17,24 @@ export function enquiryLabel(p: Product, colour?: Colour): string {
 export const knowMoreMessage = (p: Product, colour?: Colour): string =>
   `Hi Bharat Volt, I would like to know the price and details of the ${enquiryLabel(p, colour)}.`
 
+/** Index within switchableColours of the colour a page opens on: the first in stock, else 0. Matches defaultImage in stock.ts. */
+export function defaultColourIndex(p: Product): number {
+  const i = switchableColours(p).findIndex(c => c.status === 'in-stock')
+  return i < 0 ? 0 : i
+}
+
+/** The stock label and back-in-stock button for the product page, or null when the chosen colour can be bought */
+export function stockNotice(p: Product, colour?: Colour): { label: string; button: string; message: string } | null {
+  if (p.stock === 'out-of-stock') {
+    return { label: 'Out of stock right now', button: "Ask when it's back", message: `Hi Bharat Volt, please tell me when the ${p.name} is back in stock.` }
+  }
+  if (colour?.status === 'out-of-stock') {
+    const c = colour.label
+    return { label: `${c} is out of stock right now`, button: `Ask when ${c} is back`, message: `Hi Bharat Volt, please tell me when the ${p.name} (${c}) is back in stock.` }
+  }
+  return null
+}
+
 export const planEnquiryLabel = (plan: Plan): string => `${plan.name} (${plan.price}${plan.period})`
 
 /** The spec band's stats, from the owner's common specs; index 0 is the hero stat */
