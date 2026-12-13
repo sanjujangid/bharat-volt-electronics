@@ -9,3 +9,9 @@ export function countAt(value: string, t: number): string {
     return m.includes(',') ? n.toLocaleString('en-US') : String(n)
   })
 }
+
+/** A reading mid-count: from one value to the next at t, clamped to [0, 1] and rounded */
+export function countBetween(from: number, to: number, t: number): number {
+  const k = Math.min(Math.max(t, 0), 1)
+  return Math.round(from + (to - from) * k)
+}

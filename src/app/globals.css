@@ -31,6 +31,7 @@
   --accent: oklch(0.955 0.008 225);
   --accent-foreground: oklch(0.22 0.02 225);
   --tint: oklch(0.95 0.03 200);
+  --water-murky: oklch(0.6 0.04 70 / 0.35);
   --destructive: oklch(0.55 0.2 27);
   --border: oklch(0.22 0.02 225 / 0.1);
   --input: oklch(0.22 0.02 225 / 0.5);     /* nudged for WCAG 1.4.11: was rgb(20 20 22 / 0.16), 1.4:1 */
@@ -77,6 +78,7 @@
   --accent: oklch(0.25 0.018 225);
   --accent-foreground: oklch(0.95 0.008 225);
   --tint: oklch(0.76 0.11 200 / 0.14);
+  --water-murky: oklch(0.6 0.04 70 / 0.35);
   --destructive: oklch(0.68 0.19 25);
   --border: oklch(0.95 0.008 225 / 0.09);
   --input: oklch(0.95 0.008 225 / 0.4);    /* nudged for WCAG 1.4.11: was rgb(241 239 236 / 0.14) */
@@ -177,3 +179,14 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Journey parallax: scroll-driven, transform only, off without support or with reduced motion */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #inside { view-timeline-name: --inside; }
+    .journey-drift { animation: journey-drift linear both; animation-timeline: --inside; }
+    .journey-lift { animation: journey-lift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes journey-drift { from { transform: translateY(4px); } to { transform: translateY(-4px); } }
+@keyframes journey-lift { from { transform: translateY(6px); } to { transform: translateY(-6px); } }

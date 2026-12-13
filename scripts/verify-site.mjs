@@ -3,7 +3,9 @@
  *   0. no page in the sitemap, nor the manifest, has a title or description
  *      that frames the business as two cities (fetch only, before the browser);
  *   1. no 3D: no WebGLRenderer in any JS after a full scroll, no canvas, and
- *      "Inside the purifier" is at most two screens tall with nothing sticky inside;
+ *      "Inside the purifier" is at most 2.5 screens tall at 390 px with nothing sticky,
+ *      at most 3 at 1366 px with a sticky glass that follows the stops, and still
+ *      under reduced motion; server HTML of / carries every stop and reading;
  *      server HTML of / carries the Inside cards and the final spec numbers;
  *   2. no page scrolls sideways at 390 or 1366 px, and the compare table
  *      scrolls inside its own box with the model column pinned;
@@ -69,10 +71,11 @@ for (const [path, has, hasNot] of PLAN_PAGES) {
 const browser = await chromium.launch({ executablePath: exe, args: ['--ignore-gpu-blocklist'] })
 try {
   const html = await (await fetch(base + '/')).text()
-  for (const text of ['Catches the dirt', 'Alkaline and Zinc', '2,500', '12–15']) check(html.includes(text), `/: server HTML contains "${text}"`)
+  for (const text of ['Catches the dirt', 'Alkaline and Zinc', '2,500', '12–15', 'Your tap water', 'Clean, tested water', 'TDS 900 ppm (example)', 'TDS 110 ppm, tested', 'Example readings. Your water is different, and your technician tests yours.']) check(html.includes(text), `/: server HTML contains "${text}"`)
   for (const text of ['Started in Jaipur. Growing across India.', 'We tell you before you pay whether a technician can reach you.', 'href="/join"']) check(html.includes(text), `/: server HTML contains ${text}`)
   check(!html.includes('Visit the showroom'), '/: no "Visit the showroom" section')
-  const inside = html.slice(html.indexOf('id="inside"'), html.indexOf('</section>', html.indexOf('id="inside"')))
+  // glass layers are meant to sit at opacity 0, so the markup checks skip the glass SVGs
+  const inside = html.slice(html.indexOf('id="inside"'), html.indexOf('</section>', html.indexOf('id="inside"'))).replace(/<svg[^>]*data-glass[\s\S]*?<\/svg>/g, '')
   check(!/opacity:\s*0[.,;"]/.test(inside), '/: server HTML shows the Inside chips (no opacity 0)')
   check(!inside.includes('stroke-dasharray="0 1"'), '/: server HTML draws the Inside water line')
 
@@ -97,8 +100,52 @@ try {
       }
     })
     check(r.canvases === 0, `${path}: no canvas (${r.canvases})`)
-    check(r.ratio <= 2, `${path} @390: #inside is at most 2 screens (${r.ratio.toFixed(2)})`)
+    check(r.ratio <= 2.5, `${path} @390: #inside is at most 2.5 screens (${r.ratio.toFixed(2)})`)
     check(!r.sticky, `${path}: nothing sticky inside #inside`)
+    await page.close()
+  }
+
+  for (const path of ['/', '/ro']) {
+    const page = await browser.newPage({ viewport: DESK })
+    await page.goto(base + path, { waitUntil: 'networkidle' })
+    const d = await page.evaluate(() => {
+      const inside = document.getElementById('inside')
+      return { ratio: inside.getBoundingClientRect().height / innerHeight, sticky: [...inside.querySelectorAll('*')].some(el => getComputedStyle(el).position === 'sticky') }
+    })
+    check(d.ratio <= 3, `${path} @1366: #inside is at most 3 screens (${d.ratio.toFixed(2)})`)
+    check(d.sticky, `${path} @1366: the glass column is sticky`)
+    const stop = page.locator('[data-stop="2"]')
+    if (await stop.count()) {
+      // dev hydrates the home page after networkidle; the glass can only follow once React is attached
+      await page.waitForFunction(() => Object.keys(document.querySelector('[data-stop="2"]')).some(k => k.startsWith('__react')), null, { timeout: 15000 }).catch(() => {})
+      await stop.evaluate(el => el.scrollIntoView({ block: 'center' }))
+      await page.waitForTimeout(900)
+    }
+    const state = await page.evaluate(() => document.querySelector('[data-glass="lg"]')?.getAttribute('data-state'))
+    check(state === '2', `${path} @1366: stop 02 in the middle sets the glass to state 2 (${state})`)
+    await page.close()
+  }
+
+  for (const vp of [PHONE, DESK]) {
+    const ctx = await browser.newContext({ viewport: vp, reducedMotion: 'reduce' })
+    const page = await ctx.newPage()
+    await page.goto(base + '/', { waitUntil: 'networkidle' })
+    const h = await page.evaluate(() => document.body.scrollHeight)
+    for (let y = 0; y < h; y += 500) { await page.evaluate(v => scrollTo(0, v), y); await page.waitForTimeout(60) }
+    await page.evaluate(() => document.getElementById('inside').scrollIntoView())
+    await page.waitForTimeout(700)
+    const running = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect?.target && document.getElementById('inside').contains(a.effect.target)).length)
+    check(running === 0, `/ @${vp.width} reduced motion: nothing animates in #inside (${running} running)`)
+    await ctx.close()
+  }
+
+  {
+    const page = await browser.newPage({ viewport: PHONE })
+    await page.goto(base + '/', { waitUntil: 'networkidle' })
+    await page.evaluate(() => document.getElementById('inside').scrollIntoView())
+    await page.waitForTimeout(400)
+    const lift = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect?.target?.classList?.contains('journey-lift')).length)
+    check(lift > 0, `/ @390: the phone glasses lift with the scroll (${lift} running)`)
     await page.close()
   }
 
