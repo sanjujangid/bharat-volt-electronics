@@ -23,14 +23,18 @@ export default function PricingPage() {
         <p className="text-sm text-muted-foreground">{`The same plan prices in ${coverageList}.`}</p>
       </PageHeader>
 
-      <Section id="ro" className="scroll-mt-16">
-        <h2 className="mb-8 text-[28px] md:text-[34px]">RO purifiers</h2>
-        <PlanCards slugs={['ro-rental', 'ro-annual']} />
-      </Section>
-
-      <Section id="aerixa" className="scroll-mt-16 pt-0 md:pt-0">
-        <h2 className="mb-8 text-[28px] md:text-[34px]">Aerixa kitchen appliances</h2>
-        <PlanCards slugs={['aerixa-annual']} />
+      <Section>
+        {/* from lg the three plans share one row: headings on row 1, cards on row 2 (subgrid keeps both level) */}
+        <div className="grid gap-x-4 gap-y-12 lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:gap-y-0">
+          <div id="ro" className="scroll-mt-16 lg:col-span-2 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
+            <h2 className="mb-8 text-[28px] md:text-[34px] lg:self-end">RO purifiers</h2>
+            <PlanCards slugs={['ro-rental', 'ro-annual']} />
+          </div>
+          <div id="aerixa" className="scroll-mt-16 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
+            <h2 className="mb-8 text-[28px] md:text-[34px] lg:self-end">Aerixa kitchen appliances</h2>
+            <PlanCards slugs={['aerixa-annual']} />
+          </div>
+        </div>
         <div className="mt-10 flex flex-wrap gap-2">
           <EnquireButton size="lg" product="RO purifier price">Ask today&apos;s purifier price</EnquireButton>
         </div>

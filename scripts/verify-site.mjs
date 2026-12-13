@@ -105,6 +105,16 @@ try {
     await page.close()
   }
 
+  {
+    // /pricing on desktop: the three plan cards sit in one row, top and bottom level
+    const page = await browser.newPage({ viewport: DESK })
+    await page.goto(base + '/pricing', { waitUntil: 'networkidle' })
+    const cards = await page.evaluate(() => [...document.querySelectorAll('h3')].filter(h => / Plan$/.test(h.textContent)).map(h => { const r = h.closest('li').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)] }))
+    const level = cards.length === 3 && cards.every(([t, b]) => Math.abs(t - cards[0][0]) <= 2 && Math.abs(b - cards[0][1]) <= 2)
+    check(level, `/pricing @1366: the three plan cards are in one row (${JSON.stringify(cards)})`)
+    await page.close()
+  }
+
   for (const path of ['/', '/ro']) {
     const page = await browser.newPage({ viewport: DESK })
     await page.goto(base + path, { waitUntil: 'networkidle' })
