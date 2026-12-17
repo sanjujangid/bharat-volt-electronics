@@ -26,8 +26,10 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b bg-card">
-        <div className="container-page grid items-center gap-10 pb-16 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:py-12">
+      <section className="relative overflow-hidden border-b bg-card">
+        {/* soft light behind the purifiers, for the glass pill to blur */}
+        <div aria-hidden="true" className="pointer-events-none absolute right-[-10%] top-1/2 aspect-square w-[70%] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--copper)_16%,transparent),transparent)] max-lg:top-auto max-lg:bottom-0 max-lg:w-[140%] max-lg:translate-y-1/4" />
+        <div className="container-page relative grid items-center gap-10 pb-16 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:py-12">
           {/* no Reveal above the fold: hidden-until-hydrated copy holds back LCP */}
           <div className="space-y-6">
             <p className="font-mono text-sm text-muted-foreground">RO purifiers · Rental · Service at home</p>
@@ -35,12 +37,12 @@ export default function HomePage() {
               Pure water, built like a premium purifier
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              Seven RO purifiers with up to 9 stages and Copper, Alkaline and Zinc: the stages and features of a premium purifier, without the big-brand price. Buy, or rent from ₹499 a month, and we fit and service it.
+              RO purifiers with up to 9 stages and Copper, Alkaline and Zinc, without the big-brand price. Buy, or rent from ₹499 a month, and we fit and service it.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <EnquireButton size="lg">Ask price on WhatsApp</EnquireButton>
-              <Button asChild size="lg" variant="outline">
-                <Link href="#lineup">See all 7 models</Link>
+              <EnquireButton size="pill">Ask price on WhatsApp</EnquireButton>
+              <Button asChild size="pill" variant="glass">
+                <Link href="#lineup">See the range</Link>
               </Button>
             </div>
           </div>

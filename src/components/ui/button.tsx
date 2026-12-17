@@ -16,12 +16,14 @@ const buttonVariants = cva(
         ghost: "text-soft-foreground hover:bg-secondary hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         ink: "bg-foreground text-background hover:bg-foreground/85",
+        glass: "glass-pill text-foreground",
       },
       size: {
         default: "h-10 px-4",
         sm: "h-9 px-3",
         lg: "h-12 px-5 text-[15px]",
         icon: "h-10 w-10",
+        pill: "h-12 rounded-full px-6 text-[15px]",
       },
     },
     defaultVariants: {

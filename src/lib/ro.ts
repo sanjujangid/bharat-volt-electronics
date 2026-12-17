@@ -56,3 +56,13 @@ export const heroModels = (): { slug: string; name: string; image: string }[] =>
     const p = getProduct(slug)!
     return { slug, name: p.name, image: p.image }
   })
+
+/** Hero order is [left, right, front]: the picked model comes to the front and the old front takes its place */
+export function rotateHero<T>(order: T[], front: T): T[] {
+  const i = order.indexOf(front)
+  const last = order.length - 1
+  if (i < 0 || i === last) return order
+  const next = [...order]
+  ;[next[i], next[last]] = [next[last], next[i]]
+  return next
+}

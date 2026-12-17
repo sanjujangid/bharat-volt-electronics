@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { defaultColourIndex, enquiryLabel, heroModels, knowMoreMessage, otherColours, planEnquiryLabel, specStats, stockNotice, switchableColours } from './ro.ts'
+import { defaultColourIndex, enquiryLabel, heroModels, rotateHero, knowMoreMessage, otherColours, planEnquiryLabel, specStats, stockNotice, switchableColours } from './ro.ts'
 import { getProduct, productsIn, type Colour, type Product } from '../content/products.ts'
 import { colourImage, SWATCHES } from '../content/stock.ts'
 import { PLANS } from '../content/plans.ts'
@@ -27,6 +27,13 @@ test('a colour without a photo that is out of stock says so in "Also in"', () =>
 test('the hero shows each model on its default colour photo', () => {
   assert.deepEqual(heroModels().map(m => m.name), ['Aquatica', 'Atlas', 'Brio'])
   for (const m of heroModels()) assert.equal(m.image, getProduct(m.slug)!.image, m.slug)
+})
+
+test('the picked hero model comes to the front and the old front takes its place', () => {
+  assert.deepEqual(rotateHero(['a', 'b', 'c'], 'a'), ['c', 'b', 'a'])
+  assert.deepEqual(rotateHero(['a', 'b', 'c'], 'b'), ['a', 'c', 'b'])
+  assert.deepEqual(rotateHero(['a', 'b', 'c'], 'c'), ['a', 'b', 'c'])
+  assert.deepEqual(rotateHero(['a', 'b', 'c'], 'x'), ['a', 'b', 'c'])
 })
 
 test('an Aerixa product has no colours to switch', () => {
