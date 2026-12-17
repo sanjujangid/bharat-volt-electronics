@@ -103,7 +103,7 @@ export function CtaBand({ title, lead }: { title: string; lead: string }) {
         <div className="flex flex-wrap gap-2">
           <EnquireButton size="lg" />
           <Button asChild size="lg" variant="ghost" className="text-white/80 hover:bg-white/10 hover:text-white">
-            <a href={`tel:${site.phone.replace(/\s/g, '')}`}><Phone strokeWidth={1.5} /> Call the shop</a>
+            <a href={`tel:${site.phone.replace(/\s/g, '')}`}><Phone strokeWidth={1.5} aria-hidden="true" /> Call the shop</a>
           </Button>
         </div>
       </div>

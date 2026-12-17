@@ -36,7 +36,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
                 href={f.slug ? `/products?category=${f.slug}` : '/products'}
                 aria-current={on ? 'page' : undefined}
                 className={cn(
-                  'inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm transition-colors duration-150',
+                  'inline-flex h-11 items-center gap-2 rounded-lg border px-4 text-sm transition-colors duration-150',
                   on ? 'border-foreground bg-foreground text-background' : 'bg-card text-soft-foreground hover:text-foreground',
                 )}
               >

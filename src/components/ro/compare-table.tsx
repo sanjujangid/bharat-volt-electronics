@@ -9,7 +9,7 @@ export function CompareTable() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-soft-foreground">All models: {shared}.</p>
-      <div className="overflow-x-auto rounded-2xl border bg-card" data-compare>
+      <div className="overflow-x-auto rounded-2xl border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring" data-compare tabIndex={0} role="region" aria-label="Compare models">
         <table className="w-full min-w-[760px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b text-muted-foreground">

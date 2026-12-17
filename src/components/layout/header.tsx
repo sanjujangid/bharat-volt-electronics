@@ -92,7 +92,7 @@ export default function Header() {
             href={`tel:${site.phone.replace(/\s/g, '')}`}
             className="hidden items-center gap-2 whitespace-nowrap px-2 font-mono text-sm text-soft-foreground transition-colors hover:text-foreground xl:inline-flex"
           >
-            <Phone className="size-4" strokeWidth={1.5} /> {site.phone}
+            <Phone className="size-4" strokeWidth={1.5} aria-hidden="true" /> {site.phone}
           </a>
           <ThemeToggle />
           <EnquireButton size="sm" className="hidden sm:inline-flex" />
@@ -100,10 +100,10 @@ export default function Header() {
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
-                <Menu className="size-5" strokeWidth={1.5} />
+                <Menu className="size-5" strokeWidth={1.5} aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[280px] touch-pan-y overflow-y-auto p-0" {...swipe}>
+            <SheetContent side="right" className="w-[280px] touch-pan-y overflow-y-auto p-0 pb-[env(safe-area-inset-bottom)] pr-[env(safe-area-inset-right)]" {...swipe}>
               <SheetTitle className="border-b px-5 py-4 text-base font-medium">Menu</SheetTitle>
               <nav className="flex flex-col p-2" aria-label="Mobile">
                 {MENU.map(l => (
@@ -124,7 +124,7 @@ export default function Header() {
               <div className="space-y-2 border-t p-4">
                 <EnquireButton className="min-h-12 w-full" onClickCapture={() => setMenuOpen(false)} />
                 <Button asChild variant="outline" className="min-h-12 w-full">
-                  <a href={`tel:${site.phone.replace(/\s/g, '')}`}><Phone strokeWidth={1.5} /> Call the shop</a>
+                  <a href={`tel:${site.phone.replace(/\s/g, '')}`}><Phone strokeWidth={1.5} aria-hidden="true" /> Call the shop</a>
                 </Button>
               </div>
             </SheetContent>

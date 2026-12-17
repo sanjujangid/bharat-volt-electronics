@@ -46,15 +46,15 @@ export function WhereWeWork() {
                 ref={field}
                 id={`${id}-city`}
                 autoComplete="address-level2"
-                placeholder="Your city"
+                placeholder="Pune…"
                 value={city}
                 onChange={e => { setCity(e.target.value); if (error) setError(false) }}
                 aria-invalid={error}
                 aria-describedby={error ? `${id}-city-error` : undefined}
-                className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-[15px] outline-none transition-colors placeholder:text-muted-foreground focus:border-ring"
+                className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
               />
               <Button type="submit" size="lg" className="shrink-0">
-                <MessageCircle strokeWidth={1.5} /> Check on WhatsApp
+                <MessageCircle strokeWidth={1.5} aria-hidden="true" /> Check on WhatsApp
               </Button>
             </div>
             {error && <p id={`${id}-city-error`} className="text-xs text-destructive">Enter your city</p>}

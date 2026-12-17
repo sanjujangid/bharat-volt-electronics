@@ -33,7 +33,7 @@ export function ProductViewer({ p, info, note }: { p: Product; info: ReactNode; 
           {notice ? (
             <Button asChild size="lg" className="sm:flex-1">
               <a href={whatsappUrl(site.whatsapp, notice.message)} target="_blank" rel="noopener noreferrer">
-                <MessageCircle strokeWidth={1.5} /> {notice.button}
+                <MessageCircle strokeWidth={1.5} aria-hidden="true" /> {notice.button}
               </a>
             </Button>
           ) : (
@@ -41,7 +41,7 @@ export function ProductViewer({ p, info, note }: { p: Product; info: ReactNode; 
           )}
           <Button asChild size="lg" variant="outline" className="sm:flex-1">
             <a href={whatsappUrl(site.whatsapp, knowMoreMessage(p, colour))} target="_blank" rel="noopener noreferrer">
-              <MessageCircle strokeWidth={1.5} /> Know more on WhatsApp
+              <MessageCircle strokeWidth={1.5} aria-hidden="true" /> Know more on WhatsApp
             </a>
           </Button>
         </div>

@@ -6,7 +6,7 @@ import Footer from '@/components/layout/footer'
 import { EnquiryProvider } from '@/components/enquiry/enquiry'
 import { FloatingEnquire } from '@/components/whatsapp/widget'
 import { site } from '@/config/site'
-import { themeScript } from '@/lib/theme'
+import { THEME_COLORS, themeScript } from '@/lib/theme'
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', weight: ['400', '500', '600'], display: 'swap' })
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono', weight: ['400', '500'], display: 'swap' })
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 // hex, not oklch: some browsers ignore oklch in the theme-color meta. Values are --background per theme.
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f7f9' },
-    { media: '(prefers-color-scheme: dark)', color: '#071115' },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark },
   ],
   width: 'device-width',
   initialScale: 1,

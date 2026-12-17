@@ -21,7 +21,8 @@ export function ProductMedia({ p, className, priority }: { p: Product; className
 export function ProductCard({ p }: { p: Product }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-colors duration-150 hover:border-input">
-      <Link href={`/products/${p.slug}`} className="block" aria-label={p.name}>
+      {/* the name below is the accessible link; this copy is for pointer and touch only */}
+      <Link href={`/products/${p.slug}`} className="block" tabIndex={-1} aria-hidden="true">
         <ProductMedia p={p} />
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
@@ -29,7 +30,7 @@ export function ProductCard({ p }: { p: Product }) {
           <p className="font-mono text-xs text-muted-foreground">{cardEyebrow(p)}</p>
           <Link href={`/products/${p.slug}`} className="tap inline-flex items-center gap-1 text-base font-medium hover:text-primary">
             {p.name}
-            <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-primary" strokeWidth={1.5} />
+            <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-primary" strokeWidth={1.5} aria-hidden="true" />
           </Link>
           <p className="text-sm text-soft-foreground">{p.tagline}</p>
         </div>

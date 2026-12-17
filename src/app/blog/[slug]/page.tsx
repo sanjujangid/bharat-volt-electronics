@@ -32,7 +32,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </Link>
             <h1 className="text-[34px] tracking-[-0.02em] md:text-[44px]">{p.title}</h1>
             <p className="mt-4 text-lg text-soft-foreground">{p.summary}</p>
-            <p className="mt-6 font-mono text-xs text-muted-foreground">{fmtDate(p.date)} · {p.readMinutes} min read</p>
+            <p className="mt-6 font-mono text-xs text-muted-foreground"><time dateTime={p.date}>{fmtDate(p.date)}</time> · {p.readMinutes} min read</p>
           </div>
         </header>
         <Section>

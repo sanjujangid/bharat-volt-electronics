@@ -68,7 +68,7 @@ export function JoinForm({ className }: { className?: string }) {
     return (
       <div ref={done} tabIndex={-1} className={cn('flex flex-col items-start gap-4 px-6 py-8 outline-none', className)}>
         <span className="grid size-10 place-items-center rounded-full bg-tint text-primary">
-          <Check className="size-5" strokeWidth={1.5} />
+          <Check className="size-5" strokeWidth={1.5} aria-hidden="true" />
         </span>
         <p className="text-soft-foreground">
           WhatsApp opened in a new tab with your application. Press send there and we will call you.
@@ -80,20 +80,20 @@ export function JoinForm({ className }: { className?: string }) {
     )
   }
 
-  const input = 'h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none transition-colors placeholder:text-muted-foreground focus:border-ring'
+  const input = 'h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-ring focus-visible:ring-2 focus-visible:ring-ring/40'
   const choice = 'flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-input bg-card px-3 py-2 text-[15px] transition-colors has-checked:border-primary has-checked:bg-tint has-focus-visible:border-ring'
   const box = 'size-4 shrink-0 accent-primary'
 
   return (
     <form onSubmit={submit} noValidate className={cn('flex flex-col gap-5 px-6 py-6', className)}>
       <Field id={`${id}-name`} label="Name" error={errors.name ? 'Enter your name' : undefined}>
-        <input id={`${id}-name`} name="name" autoComplete="name" maxLength={60} value={f.name} onChange={e => update('name', e.target.value)} className={input} aria-invalid={!!errors.name} />
+        <input id={`${id}-name`} name="name" autoComplete="name" maxLength={60} value={f.name} onChange={e => update('name', e.target.value)} className={input} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name-error` : undefined} />
       </Field>
       <Field id={`${id}-phone`} label="WhatsApp number" error={errors.phone ? 'Enter a 10-digit mobile number' : undefined}>
-        <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98290 12345" maxLength={20} value={f.phone} onChange={e => update('phone', e.target.value)} className={cn(input, 'font-mono tabular')} aria-invalid={!!errors.phone} />
+        <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98290 12345…" maxLength={20} value={f.phone} onChange={e => update('phone', e.target.value)} className={cn(input, 'font-mono tabular')} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id}-phone-error` : undefined} />
       </Field>
       <Field id={`${id}-city`} label="City" error={errors.city ? 'Enter your city' : undefined}>
-        <input id={`${id}-city`} name="city" autoComplete="address-level2" maxLength={60} value={f.city} onChange={e => update('city', e.target.value)} className={input} aria-invalid={!!errors.city} />
+        <input id={`${id}-city`} name="city" autoComplete="address-level2" maxLength={60} value={f.city} onChange={e => update('city', e.target.value)} className={input} aria-invalid={!!errors.city} aria-describedby={errors.city ? `${id}-city-error` : undefined} />
       </Field>
 
       <Choices legend="I am a" error={errors.role ? 'Choose what you do' : undefined}>
@@ -135,7 +135,7 @@ export function JoinForm({ className }: { className?: string }) {
       <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={e => update('website', e.target.value)} className="hidden" name="website" />
 
       <Button type="submit" size="lg" className="w-full">
-        <MessageCircle strokeWidth={1.5} /> Send on WhatsApp
+        <MessageCircle strokeWidth={1.5} aria-hidden="true" /> Send on WhatsApp
       </Button>
       <p className="text-xs text-muted-foreground">
         We use these details only to contact you about working with us.{' '}

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Logo from './logo'
+import { Year } from './year'
 import { SITE_LINKS } from '@/config/nav'
 import { site, addressOneLine, mapsUrl, branchOneLine, branchMapsUrl } from '@/config/site'
 import { RegistrationBadges } from '@/components/registration-badges'
@@ -45,7 +46,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.legalName}</p>
+          <p>© <Year /> {site.legalName}</p>
           <div className="flex gap-4">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>

@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="border-b bg-card">
         <div className="container-page pb-16 pt-6 md:pb-20">
           <Link href={`/products?category=${p.category}`} className="tap mb-8 inline-flex items-center gap-1 text-sm text-soft-foreground hover:text-foreground">
-            <ChevronLeft className="size-4" strokeWidth={1.5} /> {category.name}
+            <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden="true" /> {category.name}
           </Link>
 
           <ProductViewer

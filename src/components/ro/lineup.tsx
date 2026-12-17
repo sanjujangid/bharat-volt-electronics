@@ -39,7 +39,7 @@ function Tile({ p }: { p: Product }) {
           <p className="font-mono text-xs text-muted-foreground">{p.series}</p>
           <Link href={`/products/${p.slug}`} className="tap inline-flex items-center gap-1 text-lg font-medium hover:text-primary">
             {p.name}
-            <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-primary" strokeWidth={1.5} />
+            <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-primary" strokeWidth={1.5} aria-hidden="true" />
           </Link>
           <p className="text-sm text-soft-foreground">{p.tagline}</p>
         </div>

@@ -27,8 +27,8 @@ export default function BlogPage() {
                   <p className="text-soft-foreground">{p.summary}</p>
                 </div>
                 <div className="flex items-center gap-4 font-mono text-xs text-muted-foreground">
-                  <span>{fmtDate(p.date)} · {p.readMinutes} min</span>
-                  <ArrowRight className="size-4 transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-primary" strokeWidth={1.5} />
+                  <span><time dateTime={p.date}>{fmtDate(p.date)}</time> · {p.readMinutes} min</span>
+                  <ArrowRight className="size-4 transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-primary" strokeWidth={1.5} aria-hidden="true" />
                 </div>
               </Link>
             </Reveal>

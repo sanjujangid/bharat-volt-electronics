@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { heroModels, rotateHero } from '@/lib/ro'
@@ -11,8 +11,8 @@ type Slug = string
 
 /** Slot boxes in the 5:4 stage, in order [left, right, front] */
 const SLOTS = [
-  'bottom-[3%] left-0 h-[74%] w-[40%] brightness-[0.72]',
-  'bottom-[3%] left-[62%] h-[74%] w-[38%] brightness-[0.72]',
+  'bottom-[3%] left-0 h-[74%] w-[40%] brightness-[0.72] hover:brightness-[0.85]',
+  'bottom-[3%] left-[62%] h-[74%] w-[38%] brightness-[0.72] hover:brightness-[0.85]',
   'z-10 bottom-[2%] left-[23%] h-[94%] w-[54%]',
 ]
 
@@ -25,6 +25,14 @@ export function HeroLineup() {
   const reduce = useReducedMotion()
   const [order, setOrder] = useState<Slug[]>(() => MODELS.map(m => m.slug))
   const bring = (slug: Slug) => setOrder(o => rotateHero(o, slug))
+
+  // the pressed button leaves with its model; focus follows to the old front, now in that slot
+  const buttons = useRef<Record<Slug, HTMLButtonElement | null>>({})
+  const focusNext = useRef<Slug | null>(null)
+  useEffect(() => {
+    if (focusNext.current) buttons.current[focusNext.current]?.focus()
+    focusNext.current = null
+  }, [order])
 
   // touch and pen only; touch-action: pan-y keeps vertical scrolling native
   const from = useRef<number | null>(null)
@@ -66,7 +74,8 @@ export function HeroLineup() {
               <button
                 type="button"
                 aria-label={`Bring ${m.name} to the front`}
-                onClick={() => bring(m.slug)}
+                ref={el => { buttons.current[m.slug] = el }}
+                onClick={() => { focusNext.current = order[2]; bring(m.slug) }}
                 className="absolute inset-0 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             )}
