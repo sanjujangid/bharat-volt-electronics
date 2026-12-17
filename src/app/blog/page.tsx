@@ -5,7 +5,7 @@ import { PageHeader, Section } from '@/components/section'
 import { Reveal } from '@/components/motion/reveal'
 import { posts } from '@/content/site-content'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/blog' },
   title: 'Buying guides',
   description: 'Short guides on choosing a kitchen chimney size, BLDC motors and gas stove tops.',
 }

@@ -17,6 +17,8 @@ export function PlanCards({ slugs }: { slugs: Plan['slug'][] }) {
               <span className="text-[44px] font-medium leading-none tracking-[-0.03em] tabular">{p.price}</span>
               <span className="text-soft-foreground">{p.period}</span>
             </p>
+            {p.commitment && <Commitment c={p.commitment} />}
+            {p.gstIncluded && <p className="text-xs text-muted-foreground">Including GST</p>}
             {p.note && <p className="font-mono text-xs text-copper">{p.note}</p>}
           </div>
           <p className="text-[15px] text-soft-foreground">{p.bestFor ? `Best for ${p.bestFor.charAt(0).toLowerCase()}${p.bestFor.slice(1)}.` : p.line}</p>
@@ -40,6 +42,15 @@ export function PlanCards({ slugs }: { slugs: Plan['slug'][] }) {
   )
 }
 
+/** "or ₹399/month on a 12-month plan" */
+function Commitment({ c }: { c: NonNullable<Plan['commitment']> }) {
+  return (
+    <p className="text-[15px] text-soft-foreground">
+      or <span className="font-medium tabular text-foreground">{c.price}</span>{c.period} {c.term}
+    </p>
+  )
+}
+
 /** One plan in brief: name, price with period, note and "Start this plan" */
 export function PlanCompact({ slug }: { slug: Plan['slug'] }) {
   const [p] = pickPlans([slug])
@@ -51,6 +62,8 @@ export function PlanCompact({ slug }: { slug: Plan['slug'] }) {
           <span className="text-[28px] font-medium leading-none tracking-[-0.02em] tabular text-foreground">{p.price}</span>
           <span className="text-soft-foreground">{p.period}</span>
         </p>
+        {p.commitment && <Commitment c={p.commitment} />}
+        {p.gstIncluded && <p className="text-xs text-muted-foreground">Including GST</p>}
         {p.note && <p className="font-mono text-xs text-copper">{p.note}</p>}
       </div>
       <EnquireButton product={planEnquiryLabel(p)} variant="outline">Start this plan</EnquireButton>

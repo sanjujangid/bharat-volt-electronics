@@ -11,6 +11,7 @@ import { brandMeta, categories, getProduct, productEyebrow, products, RO_COMMON_
 import { site } from '@/config/site'
 import { missingColourImages } from '@/content/stock-files'
 import { productJsonLd } from '@/lib/product-jsonld'
+import { breadcrumbJsonLd, jsonLdHtml } from '@/lib/seo'
 import { PlanCompact } from '@/components/ro/plan-cards'
 
 export function generateStaticParams() {
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {}
   return {
     title: p.name,
+    alternates: { canonical: `/products/${p.slug}` },
     description: `${p.name}: ${p.tagline}. ${brandMeta[p.brand]} Ask the price on WhatsApp.`,
   }
 }
@@ -38,11 +40,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const isRO = p.brand === 'RO'
   const specRows = [...p.specs, ...(isRO ? RO_COMMON_SPECS.filter(c => !p.specs.some(s => s.label === c.label)) : [])]
 
-  const jsonLd = productJsonLd(p, site.url)
+  const jsonLd = [
+    productJsonLd(p, site.url),
+    breadcrumbJsonLd(site.url, [
+      { name: 'Home', path: '' },
+      isRO ? { name: 'RO purifiers', path: '/ro' } : { name: 'Products', path: '/products' },
+      { name: p.name, path: `/products/${p.slug}` },
+    ]),
+  ]
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="border-b bg-card">
         <div className="container-page pb-16 pt-6 md:pb-20">
           <Link href={`/products?category=${p.category}`} className="tap mb-8 inline-flex items-center gap-1 text-sm text-soft-foreground hover:text-foreground">
@@ -100,7 +109,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div className="mt-8 space-y-3 rounded-xl border bg-card p-6">
                 <h3 className="text-lg">Filter life and plans</h3>
                 <p className="text-sm text-soft-foreground">
-                  Sediment and carbon filters last about 4,500–6,000 litres (6–12 months), the RO membrane about 6,000–9,000 litres (1–2 years), depending on your water. The ₹2,999 annual plan covers the yearly filter change; or rent this purifier from ₹499 a month.
+                  Sediment and carbon filters last about 4,500–6,000 litres (6–12 months), the RO membrane about 6,000–9,000 litres (1–2 years), depending on your water. The ₹2,999 annual plan covers the yearly filter change; or rent this purifier from ₹399 a month.
                 </p>
                 <Link href="/pricing#ro" className="tap inline-flex text-sm text-primary hover:underline">See RO pricing</Link>
               </div>

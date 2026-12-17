@@ -1,5 +1,6 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CalendarClock, Droplets, Wrench } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { HeroLineup } from '@/components/home/hero-lineup'
@@ -16,10 +17,24 @@ import { WhereWeWork } from '@/components/home/where-we-work'
 import { showroomRange } from '@/content/products'
 import { services } from '@/content/site-content'
 
+export const metadata: Metadata = {
+  title: { absolute: 'RO purifier on rent from ₹399/month | Bharat Volt' },
+  description:
+    'RO water purifiers to rent from ₹399 a month or buy, with up to 9 stages including Copper, Alkaline and Zinc. Fitted and serviced at home by our technicians. Ask the price on WhatsApp.',
+  alternates: { canonical: '/' },
+}
+
+/** The hero's three ways in, each to where it is explained */
+const HERO_LINKS = [
+  { href: '#lineup', label: 'RO purifiers', Icon: Droplets },
+  { href: '#plans', label: 'Rent from ₹399', Icon: CalendarClock },
+  { href: '/services', label: 'Service at home', Icon: Wrench },
+]
+
 const REASONS = [
   { title: 'Full stages, fair price', body: 'Every model runs RO with Copper, Alkaline and Zinc stages, 7 to 9 in all. You get the price on WhatsApp before you choose.' },
   { title: 'Fitted and serviced by us', body: 'Our technicians check your water TDS, fit the purifier and come back for the service visits. One shop to call.' },
-  { title: 'Buy, rent or cover it', body: 'Buy outright, rent from ₹499 a month, or put any purifier on the ₹2,999 annual plan with parts.' },
+  { title: 'Buy, rent or cover it', body: 'Buy outright, rent from ₹399 a month, or put any purifier on the ₹2,999 annual plan with parts.' },
 ]
 
 export default function HomePage() {
@@ -32,12 +47,23 @@ export default function HomePage() {
         <div className="container-page relative grid items-center gap-10 pb-16 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:py-12">
           {/* no Reveal above the fold: hidden-until-hydrated copy holds back LCP */}
           <div className="space-y-6">
-            <p className="font-mono text-sm text-muted-foreground">RO purifiers · Rental · Service at home</p>
+            <nav aria-label="What we do">
+              <ul className="glass-pill inline-flex items-center gap-0.5 rounded-full p-1 text-[13px] sm:text-sm">
+                {HERO_LINKS.map(({ href, label, Icon }) => (
+                  <li key={href}>
+                    <Link href={href} className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-soft-foreground transition-colors duration-150 hover:bg-foreground/[0.06] hover:text-foreground">
+                      <Icon className="hidden size-4 text-copper sm:block" strokeWidth={1.5} aria-hidden="true" />
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             <h1 className="text-[36px] leading-[1.05] tracking-[-0.03em] sm:text-[52px] lg:text-[62px]">
-              Pure water at home, fitted and serviced by us
+              RO purifiers to buy or rent, fitted and serviced by us
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              RO purifiers with up to 9 stages, including Copper, Alkaline and Zinc. Buy one, or rent from ₹499 a month.
+              Up to 9 stages, including Copper, Alkaline and Zinc. Rent from ₹399 a month on a 12‑month plan, or ₹499 a month with a 3‑month minimum.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="pill">Ask price on WhatsApp</EnquireButton>

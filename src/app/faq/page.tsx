@@ -2,22 +2,18 @@ import type { Metadata } from 'next'
 import { PageHeader, Section } from '@/components/section'
 import { CtaBand, FaqList } from '@/components/blocks'
 import { faqs } from '@/content/site-content'
+import { faqJsonLd, jsonLdHtml } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/faq' },
   title: 'Questions',
-  description: 'How buying, delivery, fitting and warranty work at Bharat Volt.',
+  description: 'RO rental prices, rent or buy, RO service cost, delivery, fitting and warranty at Bharat Volt.',
 }
 
 export default function FaqPage() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  }
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <PageHeader title="Questions" lead="How buying, delivery, fitting and warranty work" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(faqs)) }} />
+      <PageHeader title="Questions" lead="How buying, renting, fitting and warranty work" />
       <Section>
         <div className="max-w-3xl"><FaqList /></div>
       </Section>

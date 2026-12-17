@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PageHeader, Prose, Section } from '@/components/section'
 import { site } from '@/config/site'
 
-export const metadata: Metadata = { title: 'Terms', description: 'Terms for using the Bharat Volt website.' }
+export const metadata: Metadata = { alternates: { canonical: '/terms' }, title: 'Terms', description: 'Terms for using the Bharat Volt website.' }
 
 export default function TermsPage() {
   return (

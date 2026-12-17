@@ -10,9 +10,9 @@ import { InsidePurifier } from '@/components/inside/inside-purifier'
 import { getProduct } from '@/content/products'
 import { roServices } from '@/content/site-content'
 
-export const metadata: Metadata = {
-  title: 'RO water purifiers: buy, rent or service',
-  description: 'Seven RO purifiers with Copper, Alkaline and Zinc stages to buy or rent from ₹499 a month, a ₹2,999 annual service plan with parts, and RO service for every brand.',
+export const metadata: Metadata = { alternates: { canonical: '/ro' },
+  title: 'RO purifier on rent, sale and service',
+  description: 'Seven RO purifiers with Copper, Alkaline and Zinc stages to buy or rent from ₹399 a month, a ₹2,999 annual service plan with parts, and RO service for every brand.',
 }
 
 const STEPS = [
@@ -34,7 +34,7 @@ export default function ROPage() {
               Clean water at home, and someone to call when it changes
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              Seven purifiers with 7 to 9 stages, including Copper, Alkaline and Zinc. Buy one, rent one from ₹499 a month, or put any RO on our ₹2,999 annual plan.
+              Seven purifiers with 7 to 9 stages, including Copper, Alkaline and Zinc. Buy one, rent one from ₹399 a month, or put any RO on our ₹2,999 annual plan.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="lg" product="RO purifier">Ask purifier prices</EnquireButton>

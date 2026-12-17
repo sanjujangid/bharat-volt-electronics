@@ -4,23 +4,35 @@ import { PlanCards } from '@/components/ro/plan-cards'
 import { EnquireButton } from '@/components/enquiry/enquiry'
 import { FaqList } from '@/components/blocks'
 import { faqsByQuestion } from '@/content/site-content'
-import { coverageList } from '@/config/site'
+import { site } from '@/config/site'
+import { faqJsonLd, jsonLdHtml, rentalJsonLd } from '@/lib/seo'
+import { cityPages } from '@/lib/cities'
+import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'Pricing: RO rental and service plans',
-  description: 'RO rental at ₹499 a month, RO annual service with parts at ₹2,999 a year, and the Aerixa service plan at ₹2,999 a year. Purifier prices on WhatsApp the same day you ask.',
+export const metadata: Metadata = { alternates: { canonical: '/pricing' },
+  title: 'RO rental price: from ₹399 a month, ₹1,999 deposit',
+  description: 'RO rental at ₹399 a month on a 12-month plan or ₹499 a month with a 3-month minimum, ₹1,999 refundable deposit, RO annual service with parts at ₹2,999 a year, and the Aerixa service plan at ₹2,999 a year, all including GST. Purifier prices on WhatsApp the same day you ask.',
 }
 
-const PLAN_QUESTIONS = faqsByQuestion(['Why are purifier prices not shown?', 'How does the RO rental work?'])
+const PLAN_QUESTIONS = faqsByQuestion(['How does the RO rental work?', 'Should I rent or buy an RO purifier?', 'How much does RO service cost?', 'Why are purifier prices not shown?'])
 
 export default function PricingPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml([rentalJsonLd(site.url), faqJsonLd(PLAN_QUESTIONS)]) }} />
       <PageHeader
         title="Pricing"
         lead="Our plans have fixed prices. Purifier prices change with stock and offers, so we send today's price on WhatsApp, the same day you ask."
       >
-        <p className="text-sm text-muted-foreground">{`The same plan prices in ${coverageList}.`}</p>
+        <p className="text-sm text-muted-foreground">
+          {'The same plan prices in '}
+          {cityPages().map((c, i, all) => (
+            <span key={c.slug}>
+              <Link href={`/ro-on-rent/${c.slug}`} className="underline decoration-foreground/20 underline-offset-4 hover:text-foreground hover:decoration-foreground">{c.name}</Link>
+              {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '.'}
+            </span>
+          ))}
+        </p>
       </PageHeader>
 
       <Section>

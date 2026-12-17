@@ -37,7 +37,15 @@ export const faqs = [
   },
   {
     q: 'How does the RO rental work?',
-    a: '₹499 a month with a ₹1,999 refundable security deposit and a minimum of 3 months. Service and filter changes are included while you rent, and the deposit comes back when the purifier is returned.',
+    a: '₹499 a month with a minimum of 3 months, or ₹399 a month on a 12-month plan, both including GST. Both have a ₹1,999 refundable security deposit. Service and filter changes are included while you rent, and the deposit comes back when the purifier is returned.',
+  },
+  {
+    q: 'Should I rent or buy an RO purifier?',
+    a: "Rent if you may move within a year or two, or would rather not pay upfront: ₹399 a month on the 12-month plan comes to ₹4,788 a year including GST, with service and filters included. Buy if you are staying put: you pay once, then ₹2,999 a year including GST on our annual plan with parts. Ask on WhatsApp and we send today's purchase price so you can compare.",
+  },
+  {
+    q: 'How much does RO service cost?',
+    a: '₹2,999 a year including GST on our RO annual service plan, for any brand: 3 service visits, and the sediment, pre-carbon, post-carbon and Copper, Alkaline and Zinc filters changed once a year. The membrane, pump, adaptor, UV lamp and solenoid valve are charged separately if they need replacing.',
   },
   {
     q: 'Which cities do you cover?',

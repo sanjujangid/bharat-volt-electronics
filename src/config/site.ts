@@ -33,9 +33,11 @@ export const site = {
   coverage: ['Jaipur', 'Mumbai', 'Thane', 'Navi Mumbai', 'Vasai-Virar'],
   // TODO: confirm opening hours
   hours: [
-    { days: 'Monday to Saturday', time: '10:00 am to 8:30 pm' },
-    { days: 'Sunday', time: '11:00 am to 5:00 pm' },
+    { days: 'Monday to Saturday', time: '10:00 am to 8:30 pm', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '10:00', closes: '20:30' },
+    { days: 'Sunday', time: '11:00 am to 5:00 pm', dayOfWeek: ['Sunday'], opens: '11:00', closes: '17:00' },
   ],
+  /** Public profile links (Google Business Profile, Instagram, YouTube…). Empty until they exist. */
+  social: [] as string[],
 } as const
 
 /** "a, b and c". One item stands alone; an empty list gives ''. */

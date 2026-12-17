@@ -6,7 +6,7 @@ import { EnquireButton } from '@/components/enquiry/enquiry'
 import { categories, products, showroomRange, type CategorySlug } from '@/content/products'
 import { cn } from '@/lib/utils'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/products' },
   title: 'Products',
   description: 'Seven RO purifiers to buy or rent, and the full Aerixa range: chimneys, hobs, induction, geysers and air fryer. Ask the price on WhatsApp.',
 }

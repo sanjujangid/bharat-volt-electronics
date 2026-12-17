@@ -7,6 +7,7 @@ import { EnquiryProvider } from '@/components/enquiry/enquiry'
 import { FloatingEnquire } from '@/components/whatsapp/widget'
 import { site } from '@/config/site'
 import { THEME_COLORS, themeScript } from '@/lib/theme'
+import { businessJsonLd, jsonLdHtml } from '@/lib/seo'
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', weight: ['400', '500', '600'], display: 'swap' })
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono', weight: ['400', '500'], display: 'swap' })
@@ -18,9 +19,15 @@ export const metadata: Metadata = {
     template: '%s | Bharat Volt',
   },
   description:
-    'RO water purifiers to buy or rent from ₹499 a month, RO service plans for every brand, and Aerixa kitchen appliances, fitted and serviced at home. Ask the price on WhatsApp.',
+    'RO water purifiers to buy or rent from ₹399 a month, RO service plans for every brand, and Aerixa kitchen appliances, fitted and serviced at home. Ask the price on WhatsApp.',
   openGraph: { type: 'website', locale: 'en_IN', siteName: site.name },
+  twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
+  // set in the host's env once Search Console and Bing Webmaster Tools give the codes
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION && { google: process.env.GOOGLE_SITE_VERIFICATION }),
+    ...(process.env.BING_SITE_VERIFICATION && { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } }),
+  },
 }
 
 // hex, not oklch: some browsers ignore oklch in the theme-color meta. Values are --background per theme.
@@ -42,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(businessJsonLd(site.url)) }} />
         <EnquiryProvider>
           <a
             href="#main"

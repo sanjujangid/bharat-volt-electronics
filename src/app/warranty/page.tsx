@@ -4,7 +4,7 @@ import { PageHeader, Prose, Section } from '@/components/section'
 import { CtaBand } from '@/components/blocks'
 import { categories, products } from '@/content/products'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/warranty' },
   title: 'Warranty',
   description: 'Warranty on Aerixa appliances and RO purifiers sold by Bharat Volt, and how to make a claim.',
 }

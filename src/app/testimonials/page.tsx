@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PageHeader, Section } from '@/components/section'
 import { CtaBand, TestimonialGrid } from '@/components/blocks'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/testimonials' },
   title: 'Customer stories',
   description: 'What customers say about buying and fitting at Bharat Volt.',
 }

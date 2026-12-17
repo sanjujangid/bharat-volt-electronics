@@ -7,9 +7,9 @@ import { CtaBand } from '@/components/blocks'
 import { services } from '@/content/site-content'
 import { Button } from '@/components/ui/button'
 
-export const metadata: Metadata = {
-  title: 'Fitting and service',
-  description: 'Aerixa and RO service plans at ₹2,999 a year, RO rental from ₹499 a month, chimney installation and cleaning, RO installation and service, cooler repair and electrical fittings at home.',
+export const metadata: Metadata = { alternates: { canonical: '/services' },
+  title: 'RO service and chimney fitting at home',
+  description: 'Aerixa and RO service plans at ₹2,999 a year, RO rental from ₹399 a month, chimney installation and cleaning, RO installation and service, cooler repair and electrical fittings at home.',
 }
 
 const STEPS = [

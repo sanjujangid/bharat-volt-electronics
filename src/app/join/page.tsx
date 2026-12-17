@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PageHeader, Section } from '@/components/section'
 import { JoinForm } from '@/components/join/join-form'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/join' },
   title: 'Work with us',
   description: 'RO and appliance technicians, service partners and freelancers: work with Bharat Volt in your city. Apply on WhatsApp.',
 }

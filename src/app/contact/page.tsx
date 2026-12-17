@@ -4,7 +4,7 @@ import { VisitCard } from '@/components/blocks'
 import { EnquiryForm } from '@/components/enquiry/enquiry'
 import { coverageList } from '@/config/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/contact' },
   title: 'Contact',
   description: 'Visit Bharat Volt at Nangal Puliya, Jhotwara, Jaipur, or in Vasai-Virar, Maharashtra, or send an enquiry on WhatsApp.',
 }

@@ -5,7 +5,7 @@ import { Reveal } from '@/components/motion/reveal'
 import { RegistrationBadges } from '@/components/registration-badges'
 import { coverageList } from '@/config/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/about' },
   title: 'About',
   description: 'Bharat Volt sells, fits and services RO purifiers, started in Jaipur and now in the Mumbai area too, and is an authorised Aerixa dealer. GST and MSME (Udyam) registered.',
 }
