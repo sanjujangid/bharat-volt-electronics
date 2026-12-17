@@ -1,9 +1,10 @@
 import { site } from '../config/site.ts'
 import { PLANS } from '../content/plans.ts'
+import type { Product } from '../content/products.ts'
 
 /** Structured data for search engines and AI answers. Every value comes from site config or the plans. */
 
-type Json = Record<string, unknown>
+export type Json = Record<string, unknown>
 
 /** "₹1,999" → "1999" */
 export const amount = (price: string): string => price.replace(/\D/g, '')
@@ -93,6 +94,22 @@ export function faqJsonLd(items: { q: string; a: string }[]): Json {
     '@type': 'FAQPage',
     mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   }
+}
+
+/**
+ * schema.org Product for a model page. RO series names are not brands, so RO
+ * models carry no brand; prices are on enquiry, so there is no Offer (one
+ * without a price is flagged invalid by search engines).
+ */
+export function productJsonLd(p: Product, siteUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    ...(p.brand === 'RO' ? {} : { brand: { '@type': 'Brand', name: p.brand } }),
+    image: `${siteUrl}${p.image}`,
+    description: p.description,
+  } as { [k: string]: unknown; brand?: { '@type': 'Brand'; name: string }; offers?: unknown }
 }
 
 /** Safe to put inside a <script> tag */

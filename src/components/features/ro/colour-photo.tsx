@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { Colour, Product } from '@/content/products'
-import { defaultColourIndex, otherColours, switchableColours } from '@/lib/ro'
+import { defaultColourIndex, otherColours, switchableColours } from '@/domain/ro'
 import { radioKeyIndex } from '@/lib/radio'
 import { cn } from '@/lib/utils'
 

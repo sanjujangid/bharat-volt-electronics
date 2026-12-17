@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import { normalizePhone } from '../enquiry/enquiry.ts'
+import type { ParseResult } from './parse-result.ts'
+import { normalizePhone } from './enquiry.ts'
 
 export const ROLES = ['RO technician', 'Appliance technician', 'Service partner', 'Freelancer'] as const
 export const SKILLS = ['RO', 'Chimney', 'Hob', 'Geyser', 'Electrical', 'Cooler'] as const
@@ -32,7 +33,7 @@ const schema = z.object({
 })
 
 /** Validates a partner application. Unknown fields are dropped; a filled honeypot is flagged as spam. */
-export function parseJoin(input: unknown): { ok: true; data: Application } | { ok: false; spam?: boolean; errors?: Record<string, string> } {
+export function parseJoin(input: unknown): ParseResult<Application> {
   // a filled honeypot is spam whatever else is sent, so a bot never sees field errors
   if (input && typeof input === 'object' && (input as { website?: unknown }).website) return { ok: false, spam: true }
   const r = schema.safeParse(input)

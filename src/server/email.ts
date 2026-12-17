@@ -1,6 +1,8 @@
 import { Resend } from 'resend'
-import { escapeHtml, type Enquiry } from './enquiry/enquiry.ts'
-import { experienceText, joinSubject, type Application } from './join/join.ts'
+import { readServerEnv } from '../config/env.ts'
+import type { Enquiry } from '../domain/enquiry.ts'
+import { escapeHtml } from '../lib/html.ts'
+import { experienceText, joinSubject, type Application } from '../domain/join.ts'
 
 /**
  * Emails a form to ENQUIRY_EMAIL_TO via Resend, as a table of the given rows.
@@ -18,10 +20,11 @@ export function emailHtml(rows: [string, string | undefined][], phone: string): 
 }
 
 async function send(tag: string, subject: string, rows: [string, string | undefined][], phone: string): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY
-  const to = process.env.ENQUIRY_EMAIL_TO
+  const env = readServerEnv()
+  const key = env.resendApiKey
+  const to = env.enquiryEmailTo
   if (!key || !to) {
-    if (process.env.NODE_ENV !== 'production') {
+    if (!env.isProduction) {
       console.info(`${tag} received (email not configured, nothing sent)`)
       return true
     }
@@ -34,7 +37,7 @@ async function send(tag: string, subject: string, rows: [string, string | undefi
   try {
     const resend = new Resend(key)
     const { error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM ?? 'Bharat Volt <enquiry@bharatvolt.com>',
+      from: env.emailFrom,
       to,
       subject,
       html,

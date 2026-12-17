@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import { PageHeader, Section } from '@/components/section'
-import { CtaBand, TestimonialGrid } from '@/components/blocks'
+import { PageHeader, Section } from '@/components/shared/section'
+import { CtaBand } from '@/components/shared/cta-band'
+import { TestimonialGrid } from '@/components/shared/testimonial-grid'
 
 export const metadata: Metadata = { alternates: { canonical: '/testimonials' },
   title: 'Customer stories',

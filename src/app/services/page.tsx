@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PageHeader, Section, SectionHeader } from '@/components/section'
-import { EnquireButton } from '@/components/enquiry/enquiry'
-import { Reveal } from '@/components/motion/reveal'
-import { CtaBand } from '@/components/blocks'
+import { PageHeader, Section, SectionHeader } from '@/components/shared/section'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
+import { Reveal } from '@/components/shared/reveal'
+import { CtaBand } from '@/components/shared/cta-band'
 import { services } from '@/content/site-content'
 import { Button } from '@/components/ui/button'
 

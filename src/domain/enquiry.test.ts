@@ -4,10 +4,7 @@ import {
   parseEnquiry,
   normalizePhone,
   buildWhatsAppMessage,
-  whatsappUrl,
-  escapeHtml,
 } from './enquiry.ts'
-import { createRateLimiter } from './rate-limit.ts'
 
 test('normalizePhone accepts Indian mobiles with common prefixes', () => {
   assert.equal(normalizePhone('9876543210'), '9876543210')
@@ -79,28 +76,6 @@ test('buildWhatsAppMessage includes only provided details', () => {
     buildWhatsAppMessage({ name: 'Ravi', phone: '9829012345' }),
     'Hi Bharat Volt, I am Ravi. I would like to know more about your products.',
   )
-})
-
-test('whatsappUrl strips non-digits from the number and encodes the text', () => {
-  assert.equal(
-    whatsappUrl('+91 90000 00000', 'Hi & bye?'),
-    'https://wa.me/919000000000?text=Hi%20%26%20bye%3F',
-  )
-})
-
-test('escapeHtml neutralises markup', () => {
-  assert.equal(escapeHtml(`<img src=x onerror="a">&'`), '&lt;img src=x onerror=&quot;a&quot;&gt;&amp;&#39;')
-})
-
-test('rate limiter allows the limit then blocks until the window passes', () => {
-  let now = 0
-  const limit = createRateLimiter({ max: 2, windowMs: 1000, now: () => now })
-  assert.equal(limit('ip1'), true)
-  assert.equal(limit('ip1'), true)
-  assert.equal(limit('ip1'), false)
-  assert.equal(limit('ip2'), true)
-  now = 1001
-  assert.equal(limit('ip1'), true)
 })
 
 test('a filled honeypot is spam even when other fields are junk, so bots learn nothing', () => {

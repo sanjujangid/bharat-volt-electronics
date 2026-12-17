@@ -1,28 +1,49 @@
 # Bharat Volt
 
-Brand and enquiry website for Bharat Volt, Jhotwara, Jaipur. Next.js 16, Tailwind 4, shadcn/ui, framer-motion. No database: content lives in typed files and enquiries are emailed and opened on WhatsApp.
+Website for Bharat Volt Electronics: RO water purifiers to buy, rent (₹399 or ₹499 a month) or have serviced, plus Aerixa kitchen appliances as an authorised dealer. Stores in Jaipur and Vasai-Virar; technicians in Jaipur, Mumbai, Thane, Navi Mumbai and Vasai-Virar.
+
+There is no database and no checkout. Content lives in typed files. Enquiries open WhatsApp with the message already typed, and a copy is emailed to the shop.
+
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, Radix primitives (shadcn/ui), framer-motion, zod, Resend. Hosted on Vercel.
 
 ## Run
 
 ```bash
 npm install
-npm run dev        # next dev --webpack
-npm test           # node:test, enquiry validation and rate limit
+npm run dev          # next dev --webpack, http://localhost:3000
+npm test             # node:test: business rules, content, SEO markup, API routes
 npm run typecheck
 npm run lint
+npm run indexnow     # after a deploy: tell Bing and Yandex every sitemap URL changed
 ```
 
-On this dev machine Smart App Control blocks the native SWC binary, so build locally with `npx next build --webpack`. Vercel builds normally.
+On the owner's Windows machine Smart App Control blocks Turbopack's native binary, so dev and local builds use webpack: `npx next build --webpack`. Vercel builds normally.
+
+## Environment
+
+All variables are read and checked in [`src/config/env.ts`](src/config/env.ts). A bad value stops the build or request with the variable's name. Copy `.env.example` to `.env.local` for local work.
+
+| Variable | Needed for | Without it |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap, structured data | `https://bharatvolt.com` |
+| `RESEND_API_KEY`, `ENQUIRY_EMAIL_TO` | Emailing enquiries and applications | WhatsApp still works; in production the API answers 502 |
+| `EMAIL_FROM` | Sender of those emails | `Bharat Volt <enquiry@bharatvolt.com>` |
+| `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | Search Console and Bing Webmaster ownership | No verification tag |
+| `INDEXNOW_KEY` | `/indexnow-key.txt` and `npm run indexnow` | The key file answers 404 |
 
 ## Edit content
 
 | What | File |
 |---|---|
-| Phone, WhatsApp, email, address, hours | `src/config/site.ts` (TODO placeholders marked) |
-| Products, prices, specs, photos | `src/content/products.ts` |
-| Services, testimonials, FAQ, guides | `src/content/site-content.ts` |
-| Brand colours and type | `src/app/globals.css`, explained in `docs/brand-guidelines.md` |
+| Phone, WhatsApp, addresses, hours, cities covered, profile links | `src/config/site.ts` |
+| Rental and service plans (the only fixed prices) | `src/content/plans.ts` |
+| Products, specs, photos | `src/content/products.ts`, `src/content/stock.json` |
+| Services, testimonials, FAQ, buying guides | `src/content/site-content.ts` |
+| Colours and type | `src/app/globals.css`, explained in `docs/brand-guidelines.md` |
+| Copy voice | `docs/brand-guidelines.md` (Voice) |
 
-## Enquiries
+A new city in `site.coverage` gets its `/ro-on-rent/<city>` page, sitemap entry and structured data automatically.
 
-The form validates on the client, posts to `/api/enquiry` (validated again, honeypot, 5 per 10 minutes per IP per instance) and opens WhatsApp with the prefilled message. The API emails the lead through Resend. Set `RESEND_API_KEY`, `ENQUIRY_EMAIL_TO` and `EMAIL_FROM` (see `.env.example`) in Vercel.
+## How the code is organised
+
+See [`docs/architecture.md`](docs/architecture.md): the layers, what may import what, and how to add a form, a page or a plan.

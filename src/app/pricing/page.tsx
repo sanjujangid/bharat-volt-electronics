@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
-import { PageHeader, Section } from '@/components/section'
-import { PlanCards } from '@/components/ro/plan-cards'
-import { EnquireButton } from '@/components/enquiry/enquiry'
-import { FaqList } from '@/components/blocks'
+import { PageHeader, Section } from '@/components/shared/section'
+import { PlanCards } from '@/components/features/ro/plan-cards'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
+import { FaqList } from '@/components/shared/faq-list'
 import { faqsByQuestion } from '@/content/site-content'
 import { site } from '@/config/site'
-import { faqJsonLd, jsonLdHtml, rentalJsonLd } from '@/lib/seo'
-import { cityPages } from '@/lib/cities'
-import Link from 'next/link'
+import { faqJsonLd, rentalJsonLd } from '@/domain/seo'
+import { cityPages } from '@/domain/cities'
+import { JsonLd } from '@/components/shared/json-ld'
+import { TextLink } from '@/components/shared/text-link'
 
 export const metadata: Metadata = { alternates: { canonical: '/pricing' },
   title: 'RO rental price: from ₹399 a month, ₹1,999 deposit',
@@ -19,7 +20,7 @@ const PLAN_QUESTIONS = faqsByQuestion(['How does the RO rental work?', 'Should I
 export default function PricingPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml([rentalJsonLd(site.url), faqJsonLd(PLAN_QUESTIONS)]) }} />
+      <JsonLd data={[rentalJsonLd(site.url), faqJsonLd(PLAN_QUESTIONS)]} />
       <PageHeader
         title="Pricing"
         lead="Our plans have fixed prices. Purifier prices change with stock and offers, so we send today's price on WhatsApp, the same day you ask."
@@ -28,7 +29,7 @@ export default function PricingPage() {
           {'The same plan prices in '}
           {cityPages().map((c, i, all) => (
             <span key={c.slug}>
-              <Link href={`/ro-on-rent/${c.slug}`} className="underline decoration-foreground/20 underline-offset-4 hover:text-foreground hover:decoration-foreground">{c.name}</Link>
+              <TextLink href={`/ro-on-rent/${c.slug}`}>{c.name}</TextLink>
               {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '.'}
             </span>
           ))}

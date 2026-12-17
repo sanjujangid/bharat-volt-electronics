@@ -3,11 +3,11 @@
 import { useState, type ReactNode } from 'react'
 import { MessageCircle } from 'lucide-react'
 import type { Colour, Product } from '@/content/products'
-import { ColourPhoto } from '@/components/ro/colour-photo'
-import { EnquireButton } from '@/components/enquiry/enquiry'
+import { ColourPhoto } from '@/components/features/ro/colour-photo'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
 import { Button } from '@/components/ui/button'
-import { defaultColourIndex, enquiryLabel, knowMoreMessage, stockNotice, switchableColours } from '@/lib/ro'
-import { whatsappUrl } from '@/lib/enquiry/enquiry'
+import { defaultColourIndex, enquiryLabel, knowMoreMessage, stockNotice, switchableColours } from '@/domain/ro'
+import { whatsappUrl } from '@/lib/whatsapp'
 import { site } from '@/config/site'
 
 /**

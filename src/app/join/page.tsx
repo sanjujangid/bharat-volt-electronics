@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { PageHeader, Section } from '@/components/section'
-import { JoinForm } from '@/components/join/join-form'
+import { PageHeader, Section } from '@/components/shared/section'
+import { JoinForm } from '@/components/features/join/join-form'
 
 export const metadata: Metadata = { alternates: { canonical: '/join' },
   title: 'Work with us',

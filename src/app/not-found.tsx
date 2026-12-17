@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { EnquireButton } from '@/components/enquiry/enquiry'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
 
 export default function NotFound() {
   return (

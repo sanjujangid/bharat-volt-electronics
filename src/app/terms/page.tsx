@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PageHeader, Prose, Section } from '@/components/section'
+import { PageHeader, Prose, Section } from '@/components/shared/section'
 import { site } from '@/config/site'
 
 export const metadata: Metadata = { alternates: { canonical: '/terms' }, title: 'Terms', description: 'Terms for using the Bharat Volt website.' }

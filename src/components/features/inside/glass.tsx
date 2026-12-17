@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
-import { GLASS_STATES } from '@/lib/stages'
+import { GLASS_STATES } from '@/domain/stages'
 
 /**
  * A glass of water at one stop of the journey. Each layer fades (opacity only) to

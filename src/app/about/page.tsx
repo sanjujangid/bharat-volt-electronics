@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { PageHeader, Section, SectionHeader } from '@/components/section'
-import { CtaBand, VisitCard } from '@/components/blocks'
-import { Reveal } from '@/components/motion/reveal'
-import { RegistrationBadges } from '@/components/registration-badges'
+import { PageHeader, Section, SectionHeader } from '@/components/shared/section'
+import { CtaBand } from '@/components/shared/cta-band'
+import { VisitCard } from '@/components/shared/visit-card'
+import { Reveal } from '@/components/shared/reveal'
+import { RegistrationBadges } from '@/components/shared/registration-badges'
 import { coverageList } from '@/config/site'
 
 export const metadata: Metadata = { alternates: { canonical: '/about' },

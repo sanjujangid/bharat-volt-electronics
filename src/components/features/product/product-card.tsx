@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { cardEyebrow, type Product } from '@/content/products'
-import { EnquireButton } from '@/components/enquiry/enquiry'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
 
 export function PriceOnEnquiry({ className }: { className?: string }) {
   return <p className={className ?? 'text-sm text-soft-foreground'}>Price on enquiry</p>

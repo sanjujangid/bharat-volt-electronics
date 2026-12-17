@@ -1,32 +1,6 @@
-import { parseJoin } from '@/lib/join/join'
-import { createRateLimiter } from '@/lib/enquiry/rate-limit'
-import { readCapped } from '@/lib/enquiry/body'
-import { sendJoinEmail } from '@/lib/email'
+import { parseJoin } from '@/domain/join'
+import { sendJoinEmail } from '@/server/email'
+import { createFormRoute } from '@/server/http/form-route'
 
-const allow = createRateLimiter({ max: 5, windowMs: 10 * 60 * 1000 })
-const MAX_BYTES = 4_000
-
-export async function POST(request: Request) {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
-  if (!allow(ip)) return Response.json({ ok: false, error: 'Too many applications, try again later' }, { status: 429 })
-
-  const read = await readCapped(request, MAX_BYTES)
-  if (!read.ok) return Response.json({ ok: false }, { status: 413 })
-
-  let body: unknown
-  try {
-    body = JSON.parse(read.raw)
-  } catch {
-    return Response.json({ ok: false }, { status: 400 })
-  }
-
-  const result = parseJoin(body)
-  if (!result.ok) {
-    // Pretend success to bots so they don't retry with variations
-    if (result.spam) return Response.json({ ok: true })
-    return Response.json({ ok: false, errors: result.errors }, { status: 422 })
-  }
-
-  const sent = await sendJoinEmail(result.data)
-  return Response.json({ ok: sent }, { status: sent ? 200 : 502 })
-}
+/** A partner application from /join, emailed to the shop */
+export const POST = createFormRoute({ parse: parseJoin, send: sendJoinEmail, tooMany: 'Too many applications, try again later' })

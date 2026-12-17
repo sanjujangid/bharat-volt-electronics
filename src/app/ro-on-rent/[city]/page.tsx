@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MapPin } from 'lucide-react'
-import { PageHeader, Section } from '@/components/section'
-import { PlanCards } from '@/components/ro/plan-cards'
-import { FaqList } from '@/components/blocks'
-import { EnquireButton } from '@/components/enquiry/enquiry'
+import { PageHeader, Section } from '@/components/shared/section'
+import { PlanCards } from '@/components/features/ro/plan-cards'
+import { FaqList } from '@/components/shared/faq-list'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
 import { site, addressOneLine, mapsUrl, branchOneLine, branchMapsUrl } from '@/config/site'
 import { PLANS } from '@/content/plans'
 import { faqsByQuestion } from '@/content/site-content'
-import { cityBySlug, cityPages, type CityPage } from '@/lib/cities'
-import { breadcrumbJsonLd, faqJsonLd, jsonLdHtml, rentalJsonLd } from '@/lib/seo'
+import { cityBySlug, cityPages, type CityPage } from '@/domain/cities'
+import { breadcrumbJsonLd, faqJsonLd, rentalJsonLd } from '@/domain/seo'
+import { JsonLd } from '@/components/shared/json-ld'
+import { TextLink } from '@/components/shared/text-link'
 
 export const dynamicParams = false
 
@@ -67,7 +68,7 @@ export default async function CityRentalPage({ params }: { params: Promise<{ cit
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <PageHeader
         title={`RO on rent in ${c.name}`}
         lead={`${low}, or ${high}. Our technicians fit the purifier, service it and change the filters while you rent.`}
@@ -103,7 +104,7 @@ export default async function CityRentalPage({ params }: { params: Promise<{ cit
           {'RO on rent in other cities: '}
           {others.map((o, i) => (
             <span key={o.slug}>
-              <Link href={`/ro-on-rent/${o.slug}`} className="underline decoration-foreground/20 underline-offset-4 hover:text-foreground hover:decoration-foreground">{o.name}</Link>
+              <TextLink href={`/ro-on-rent/${o.slug}`}>{o.name}</TextLink>
               {i < others.length - 1 ? ', ' : ''}
             </span>
           ))}

@@ -4,9 +4,9 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { productsIn, type Colour, type Product } from '@/content/products'
-import { ColourPhoto } from '@/components/ro/colour-photo'
-import { EnquireButton } from '@/components/enquiry/enquiry'
-import { defaultColourIndex, enquiryLabel, switchableColours } from '@/lib/ro'
+import { ColourPhoto } from '@/components/features/ro/colour-photo'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
+import { defaultColourIndex, enquiryLabel, switchableColours } from '@/domain/ro'
 
 const MODELS = productsIn('ro')
 

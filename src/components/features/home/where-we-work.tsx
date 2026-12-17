@@ -4,9 +4,9 @@ import { useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Section } from '@/components/section'
-import { whatsappUrl } from '@/lib/enquiry/enquiry'
-import { cityCheckMessage } from '@/lib/coverage'
+import { Section } from '@/components/shared/section'
+import { whatsappUrl } from '@/lib/whatsapp'
+import { cityCheckMessage } from '@/domain/coverage'
 import { site, coverageList, mapsUrl, branchMapsUrl } from '@/config/site'
 
 /** Home: where technicians work today, a WhatsApp check for any other city, and a way in for technicians */

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PageHeader, Prose, Section } from '@/components/section'
-import { CtaBand } from '@/components/blocks'
+import { PageHeader, Prose, Section } from '@/components/shared/section'
+import { CtaBand } from '@/components/shared/cta-band'
 import { categories, products } from '@/content/products'
 
 export const metadata: Metadata = { alternates: { canonical: '/warranty' },

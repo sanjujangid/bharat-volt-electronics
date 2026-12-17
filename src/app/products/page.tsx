@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PageHeader, Section } from '@/components/section'
-import { ProductCard } from '@/components/product/product-card'
-import { EnquireButton } from '@/components/enquiry/enquiry'
+import { PageHeader, Section } from '@/components/shared/section'
+import { ProductCard } from '@/components/features/product/product-card'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
 import { categories, products, showroomRange, type CategorySlug } from '@/content/products'
 import { cn } from '@/lib/utils'
 

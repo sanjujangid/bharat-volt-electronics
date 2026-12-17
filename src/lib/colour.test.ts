@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { contrast, parseOklch, readTokens } from './color.ts'
+import { contrast, parseOklch, readTokens } from './colour.ts'
 
 const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8')
 

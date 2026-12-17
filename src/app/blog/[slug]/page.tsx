@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ChevronLeft } from 'lucide-react'
-import { Section } from '@/components/section'
-import { CtaBand } from '@/components/blocks'
+import { Section } from '@/components/shared/section'
+import { CtaBand } from '@/components/shared/cta-band'
 import { getPost, posts } from '@/content/site-content'
 
 const fmtDate = (iso: string) =>

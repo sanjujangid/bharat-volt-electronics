@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { site } from '@/config/site'
 import { products } from '@/content/products'
 import { posts } from '@/content/site-content'
-import { cityPages } from '@/lib/cities'
+import { cityPages } from '@/domain/cities'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ['', '/ro', '/products', '/services', '/pricing', '/about', '/contact', '/join', '/faq', '/testimonials', '/blog', '/warranty', '/privacy', '/terms']

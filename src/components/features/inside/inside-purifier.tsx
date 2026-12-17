@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useReducedMotion, type Variants } from 'framer-motion'
-import { JOURNEY } from '@/lib/stages'
+import { JOURNEY } from '@/domain/stages'
 import { countBetween } from '@/lib/count'
 import { Glass } from './glass'
 

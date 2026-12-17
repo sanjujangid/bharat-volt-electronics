@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, useInView, useReducedMotion } from 'framer-motion'
 import { Cylinder, Droplets, Gauge, ShieldCheck, Zap, type LucideIcon } from 'lucide-react'
-import { specStats } from '@/lib/ro'
+import { specStats } from '@/domain/ro'
 import { countAt } from '@/lib/count'
 import { cn } from '@/lib/utils'
 

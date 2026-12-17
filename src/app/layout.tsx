@@ -3,11 +3,15 @@ import { Manrope, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/header'
 import Footer from '@/components/layout/footer'
-import { EnquiryProvider } from '@/components/enquiry/enquiry'
-import { FloatingEnquire } from '@/components/whatsapp/widget'
+import { EnquiryProvider } from '@/components/features/enquiry/enquiry'
+import { FloatingEnquire } from '@/components/features/enquiry/floating-enquire'
 import { site } from '@/config/site'
 import { THEME_COLORS, themeScript } from '@/lib/theme'
-import { businessJsonLd, jsonLdHtml } from '@/lib/seo'
+import { businessJsonLd } from '@/domain/seo'
+import { readServerEnv } from '@/config/env'
+import { JsonLd } from '@/components/shared/json-ld'
+
+const env = readServerEnv()
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', weight: ['400', '500', '600'], display: 'swap' })
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-plex-mono', weight: ['400', '500'], display: 'swap' })
@@ -25,8 +29,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   // set in the host's env once Search Console and Bing Webmaster Tools give the codes
   verification: {
-    ...(process.env.GOOGLE_SITE_VERIFICATION && { google: process.env.GOOGLE_SITE_VERIFICATION }),
-    ...(process.env.BING_SITE_VERIFICATION && { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } }),
+    ...(env.googleVerification && { google: env.googleVerification }),
+    ...(env.bingVerification && { other: { 'msvalidate.01': env.bingVerification } }),
   },
 }
 
@@ -49,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(businessJsonLd(site.url)) }} />
+        <JsonLd data={businessJsonLd(site.url)} />
         <EnquiryProvider>
           <a
             href="#main"

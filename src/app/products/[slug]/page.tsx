@@ -3,16 +3,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ChevronLeft } from 'lucide-react'
-import { Section, SectionHeader } from '@/components/section'
-import { Reveal } from '@/components/motion/reveal'
-import { PriceOnEnquiry, ProductCard } from '@/components/product/product-card'
-import { ProductViewer } from '@/components/product/product-viewer'
+import { Section, SectionHeader } from '@/components/shared/section'
+import { Reveal } from '@/components/shared/reveal'
+import { PriceOnEnquiry, ProductCard } from '@/components/features/product/product-card'
+import { ProductViewer } from '@/components/features/product/product-viewer'
 import { brandMeta, categories, getProduct, productEyebrow, products, RO_COMMON_SPECS } from '@/content/products'
 import { site } from '@/config/site'
 import { missingColourImages } from '@/content/stock-files'
-import { productJsonLd } from '@/lib/product-jsonld'
-import { breadcrumbJsonLd, jsonLdHtml } from '@/lib/seo'
-import { PlanCompact } from '@/components/ro/plan-cards'
+import { breadcrumbJsonLd, productJsonLd } from '@/domain/seo'
+import { PlanCompact } from '@/components/features/ro/plan-cards'
+import { JsonLd } from '@/components/shared/json-ld'
 
 export function generateStaticParams() {
   // a colour marked "real" in stock.json without its photo fails the build
@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <div className="border-b bg-card">
         <div className="container-page pb-16 pt-6 md:pb-20">
           <Link href={`/products?category=${p.category}`} className="tap mb-8 inline-flex items-center gap-1 text-sm text-soft-foreground hover:text-foreground">

@@ -19,6 +19,7 @@
   --primary: oklch(0.5 0.1 200);           /* teal, 5.6:1 with white */
   --primary-hover: oklch(0.44 0.09 200);
   --primary-foreground: oklch(1 0 0);
+  /* --copper* keep their first name but hold the teal brand accent; renaming would touch ~60 classes */
   --copper: oklch(0.48 0.1 200);           /* accent as text, 5.6:1 on background */
   --copper-deep: oklch(0.4 0.09 200);
   --copper-light: oklch(0.8 0.1 200);      /* accent on the ink band */

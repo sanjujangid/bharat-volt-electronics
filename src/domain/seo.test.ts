@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- reads nested JSON-LD in assertions */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { amount, businessJsonLd, rentalJsonLd, breadcrumbJsonLd, faqJsonLd } from './seo.ts'
+import { amount, businessJsonLd, rentalJsonLd, breadcrumbJsonLd, faqJsonLd, productJsonLd } from './seo.ts'
+import { getProduct, products } from '../content/products.ts'
 
 const URL = 'https://example.in'
 
@@ -49,4 +50,20 @@ test('faq markup carries every question and answer', () => {
   const f = faqJsonLd([{ q: 'A?', a: 'B' }]) as Record<string, any>
   assert.equal(f.mainEntity[0].name, 'A?')
   assert.equal(f.mainEntity[0].acceptedAnswer.text, 'B')
+})
+
+test('RO models publish no brand, since the series is not a brand', () => {
+  const ld = productJsonLd(getProduct('atlas')!, 'https://example.com')
+  assert.equal(ld.brand, undefined)
+  assert.equal(ld.name, 'Atlas')
+  assert.equal(ld.image, `https://example.com${getProduct('atlas')!.image}`)
+})
+
+test('Aerixa products publish Aerixa as the brand', () => {
+  const ld = productJsonLd(products.find(p => p.brand === 'Aerixa')!, 'https://example.com')
+  assert.deepEqual(ld.brand, { '@type': 'Brand', name: 'Aerixa' })
+})
+
+test('no price-less Offer, which search engines flag as invalid', () => {
+  assert.equal(productJsonLd(getProduct('brio')!, 'https://example.com').offers, undefined)
 })

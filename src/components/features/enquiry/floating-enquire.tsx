@@ -1,7 +1,7 @@
 'use client'
 
 import { MessageCircle } from 'lucide-react'
-import { useEnquiry } from '@/components/enquiry/enquiry'
+import { useEnquiry } from '@/components/features/enquiry/enquiry'
 
 /** Floating enquiry button for small screens, where the header button is hidden: a teal glass pill clear of the home indicator. */
 export function FloatingEnquire() {

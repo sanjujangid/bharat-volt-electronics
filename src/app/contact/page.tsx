@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { PageHeader, Section } from '@/components/section'
-import { VisitCard } from '@/components/blocks'
-import { EnquiryForm } from '@/components/enquiry/enquiry'
+import { PageHeader, Section } from '@/components/shared/section'
+import { VisitCard } from '@/components/shared/visit-card'
+import { EnquiryForm } from '@/components/features/enquiry/enquiry'
 import { coverageList } from '@/config/site'
 
 export const metadata: Metadata = { alternates: { canonical: '/contact' },

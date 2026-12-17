@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { PageHeader, Section } from '@/components/section'
-import { Reveal } from '@/components/motion/reveal'
+import { PageHeader, Section } from '@/components/shared/section'
+import { Reveal } from '@/components/shared/reveal'
 import { posts } from '@/content/site-content'
 
 export const metadata: Metadata = { alternates: { canonical: '/blog' },

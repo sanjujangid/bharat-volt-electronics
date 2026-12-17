@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
-import { heroModels, rotateHero } from '@/lib/ro'
+import { heroModels, rotateHero } from '@/domain/ro'
 import { cn } from '@/lib/utils'
 
 const MODELS = heroModels()

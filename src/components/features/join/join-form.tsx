@@ -1,13 +1,13 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId } from 'react'
 import Link from 'next/link'
-import { Check, MessageCircle } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/enquiry/enquiry'
-import { whatsappUrl } from '@/lib/enquiry/enquiry'
-import { EXPERIENCE, ROLES, SKILLS, buildJoinMessage, parseJoin } from '@/lib/join/join'
-import { site } from '@/config/site'
+import { Field, inputClass } from '@/components/shared/form-field'
+import { SentPanel } from '@/components/shared/sent-panel'
+import { useWhatsAppForm } from '@/hooks/use-whatsapp-form'
+import { EXPERIENCE, ROLES, SKILLS, buildJoinMessage, parseJoin, type Application } from '@/domain/join'
 import { cn } from '@/lib/utils'
 
 type Fields = {
@@ -26,74 +26,31 @@ const ORDER = ['name', 'phone', 'city', 'role'] as const
 
 export function JoinForm({ className }: { className?: string }) {
   const id = useId()
-  const [f, setF] = useState<Fields>({
-    name: '', phone: '', city: '', role: '', skills: [], experience: '', message: '', website: '',
+  const { fields: f, update, errors, sentUrl, doneRef, submit } = useWhatsAppForm<Fields, Application>({
+    initial: { name: '', phone: '', city: '', role: '', skills: [], experience: '', message: '', website: '' },
+    parse: parseJoin,
+    endpoint: '/api/join',
+    message: buildJoinMessage,
+    order: ORDER,
   })
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [sentUrl, setSentUrl] = useState<string | null>(null)
-  const done = useRef<HTMLDivElement>(null)
-
-  // The form is two screens tall on a phone: bring the after-sending text into view
-  useEffect(() => { if (sentUrl) done.current?.focus() }, [sentUrl])
-
-  function update<K extends keyof Fields>(k: K, v: Fields[K]) {
-    setF(prev => ({ ...prev, [k]: v }))
-    if (errors[k]) setErrors(prev => ({ ...prev, [k]: '' }))
-  }
-
-  function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const r = parseJoin(f)
-    if (!r.ok) {
-      if (r.spam) return
-      const errs = r.errors ?? {}
-      setErrors(errs)
-      const first = ORDER.find(k => errs[k])
-      if (first) e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
-      return
-    }
-    // Email a copy without delaying WhatsApp; keepalive survives navigation
-    fetch('/api/join', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(f),
-      keepalive: true,
-    }).catch(() => {})
-    const url = whatsappUrl(site.whatsapp, buildJoinMessage(r.data))
-    window.open(url, '_blank', 'noopener,noreferrer')
-    setSentUrl(url)
-  }
 
   if (sentUrl) {
-    return (
-      <div ref={done} tabIndex={-1} className={cn('flex flex-col items-start gap-4 px-6 py-8 outline-none', className)}>
-        <span className="grid size-10 place-items-center rounded-full bg-tint text-primary">
-          <Check className="size-5" strokeWidth={1.5} aria-hidden="true" />
-        </span>
-        <p className="text-soft-foreground">
-          WhatsApp opened in a new tab with your application. Press send there and we will call you.
-        </p>
-        <Button asChild variant="outline">
-          <a href={sentUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>
-        </Button>
-      </div>
-    )
+    return <SentPanel ref={doneRef} url={sentUrl} text="WhatsApp opened in a new tab with your application. Press send there and we will call you." className={className} />
   }
 
-  const input = 'h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-ring focus-visible:ring-2 focus-visible:ring-ring/40'
   const choice = 'flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-input bg-card px-3 py-2 text-[15px] transition-colors has-checked:border-primary has-checked:bg-tint has-focus-visible:border-ring'
   const box = 'size-4 shrink-0 accent-primary'
 
   return (
     <form onSubmit={submit} noValidate className={cn('flex flex-col gap-5 px-6 py-6', className)}>
       <Field id={`${id}-name`} label="Name" error={errors.name ? 'Enter your name' : undefined}>
-        <input id={`${id}-name`} name="name" autoComplete="name" maxLength={60} value={f.name} onChange={e => update('name', e.target.value)} className={input} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name-error` : undefined} />
+        <input id={`${id}-name`} name="name" autoComplete="name" maxLength={60} value={f.name} onChange={e => update('name', e.target.value)} className={inputClass} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name-error` : undefined} />
       </Field>
       <Field id={`${id}-phone`} label="WhatsApp number" error={errors.phone ? 'Enter a 10-digit mobile number' : undefined}>
-        <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98290 12345…" maxLength={20} value={f.phone} onChange={e => update('phone', e.target.value)} className={cn(input, 'font-mono tabular')} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id}-phone-error` : undefined} />
+        <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98290 12345…" maxLength={20} value={f.phone} onChange={e => update('phone', e.target.value)} className={cn(inputClass, 'font-mono tabular')} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id}-phone-error` : undefined} />
       </Field>
       <Field id={`${id}-city`} label="City" error={errors.city ? 'Enter your city' : undefined}>
-        <input id={`${id}-city`} name="city" autoComplete="address-level2" maxLength={60} value={f.city} onChange={e => update('city', e.target.value)} className={input} aria-invalid={!!errors.city} aria-describedby={errors.city ? `${id}-city-error` : undefined} />
+        <input id={`${id}-city`} name="city" autoComplete="address-level2" maxLength={60} value={f.city} onChange={e => update('city', e.target.value)} className={inputClass} aria-invalid={!!errors.city} aria-describedby={errors.city ? `${id}-city-error` : undefined} />
       </Field>
 
       <Choices legend="I am a" error={errors.role ? 'Choose what you do' : undefined}>
@@ -130,7 +87,7 @@ export function JoinForm({ className }: { className?: string }) {
       </Choices>
 
       <Field id={`${id}-message`} label="Message" hint="Optional">
-        <textarea id={`${id}-message`} name="message" rows={3} maxLength={500} value={f.message} onChange={e => update('message', e.target.value)} className={cn(input, 'h-auto py-2.5')} />
+        <textarea id={`${id}-message`} name="message" rows={3} maxLength={500} value={f.message} onChange={e => update('message', e.target.value)} className={cn(inputClass, 'h-auto py-2.5')} />
       </Field>
       <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={e => update('website', e.target.value)} className="hidden" name="website" />
 

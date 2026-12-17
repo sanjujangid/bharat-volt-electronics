@@ -1,8 +1,8 @@
 import { Check, Minus } from 'lucide-react'
 import { pickPlans, type Plan } from '@/content/plans'
 import { cn } from '@/lib/utils'
-import { EnquireButton } from '@/components/enquiry/enquiry'
-import { planEnquiryLabel } from '@/lib/ro'
+import { EnquireButton } from '@/components/features/enquiry/enquiry'
+import { planEnquiryLabel } from '@/domain/ro'
 
 /** The service plans asked for, the only prices on the site. The grid follows the count. */
 export function PlanCards({ slugs }: { slugs: Plan['slug'][] }) {

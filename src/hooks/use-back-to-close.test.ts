@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { backToCloseCore, shouldCloseOnDrag } from './menu-history.ts'
+import { backToCloseCore, shouldCloseOnDrag } from './use-back-to-close.ts'
 
 test('a long drag, or a fast flick of at least 30 px, to the right closes the menu', () => {
   assert.equal(shouldCloseOnDrag(81, 0), true)

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { Reveal } from '@/components/motion/reveal'
+import { Reveal } from '@/components/shared/reveal'
 
 export function Section({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { ParseResult } from './parse-result.ts'
 
 /** Indian mobile: 10 digits starting 6–9, optionally prefixed by +91 / 91 / 0. */
 export function normalizePhone(input: string): string | null {
@@ -32,11 +33,7 @@ export type Enquiry = {
   message?: string
 }
 
-export type ParseResult =
-  | { ok: true; data: Enquiry }
-  | { ok: false; spam?: boolean; errors?: Record<string, string> }
-
-export function parseEnquiry(input: unknown): ParseResult {
+export function parseEnquiry(input: unknown): ParseResult<Enquiry> {
   // a filled honeypot is spam whatever else is sent, so a bot never sees field errors
   if (input && typeof input === 'object' && (input as { website?: unknown }).website) return { ok: false, spam: true }
   const r = schema.safeParse(input)
@@ -63,17 +60,4 @@ export function buildWhatsAppMessage(e: Enquiry): string {
   if (e.area) parts.push(`Area: ${e.area}.`)
   const line = parts.join(' ')
   return e.message ? `${line}\n${e.message}` : line
-}
-
-export function whatsappUrl(number: string, text: string): string {
-  return `https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`
-}
-
-export function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
 }

@@ -3,7 +3,7 @@ import Logo from './logo'
 import { Year } from './year'
 import { SITE_LINKS } from '@/config/nav'
 import { site, addressOneLine, mapsUrl, branchOneLine, branchMapsUrl } from '@/config/site'
-import { RegistrationBadges } from '@/components/registration-badges'
+import { RegistrationBadges } from '@/components/shared/registration-badges'
 import { categories } from '@/content/products'
 
 export default function Footer() {

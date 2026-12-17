@@ -1,3 +1,5 @@
+import { readPublicEnv } from './env.ts'
+
 /**
  * Business details in one place. Values marked TODO are placeholders:
  * replace them before going live.
@@ -5,7 +7,7 @@
 export const site = {
   name: 'Bharat Volt',
   legalName: 'Bharat Volt Electronics',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bharatvolt.com',
+  url: readPublicEnv().siteUrl,
   tagline: 'RO purifiers and Aerixa kitchen appliances, fitted and serviced at home',
 
   whatsapp: '919649455856',
