@@ -34,7 +34,7 @@ export default function ROPage() {
               Clean water at home, and someone to call when it changes
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              Seven purifiers with the stages and features of a premium purifier, without the big-brand price. Buy one, rent one from ₹499 a month, or put any RO on our ₹2,999 annual plan.
+              Seven purifiers with 7 to 9 stages, including Copper, Alkaline and Zinc. Buy one, rent one from ₹499 a month, or put any RO on our ₹2,999 annual plan.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="lg" product="RO purifier">Ask purifier prices</EnquireButton>

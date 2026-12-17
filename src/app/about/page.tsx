@@ -44,7 +44,7 @@ export default function AboutPage() {
         <SectionHeader title="Visit us" />
         <VisitCard />
       </Section>
-      <CtaBand title="Not sure which model fits" lead="Send a photo of your kitchen on WhatsApp and we will suggest two or three options." />
+      <CtaBand title="Not sure which model fits?" lead="Send a photo of your kitchen on WhatsApp and we will suggest two or three options" />
     </>
   )
 }

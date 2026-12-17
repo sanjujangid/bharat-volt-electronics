@@ -60,7 +60,7 @@ export default function WarrantyPage() {
           </Prose>
         </div>
       </Section>
-      <CtaBand title="Problem with a product" lead="Send the details on WhatsApp and we take it from there." />
+      <CtaBand title="Problem with a product" lead="Send the details on WhatsApp and we take it from there" />
     </>
   )
 }

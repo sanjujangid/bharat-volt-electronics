@@ -46,7 +46,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
         </Section>
       </article>
-      <CtaBand title="Want a second opinion" lead="Send your stove size and wall width on WhatsApp and we will suggest a model." />
+      <CtaBand title="Want a second opinion" lead="Send your stove size and wall width on WhatsApp and we will suggest a model" />
     </>
   )
 }

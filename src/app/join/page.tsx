@@ -25,7 +25,7 @@ export default function JoinPage() {
     <>
       <PageHeader
         title="Work with Bharat Volt"
-        lead="We are growing across India and looking for RO and appliance technicians, service partners and freelancers in every city."
+        lead="We are growing across India and looking for RO and appliance technicians, service partners and freelancers in every city"
       />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_440px] lg:gap-16">

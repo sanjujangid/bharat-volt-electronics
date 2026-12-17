@@ -17,7 +17,7 @@ import { showroomRange } from '@/content/products'
 import { services } from '@/content/site-content'
 
 const REASONS = [
-  { title: 'Premium stages, fair price', body: 'Every model runs RO with Copper, Alkaline and Zinc stages. We choose models that match the big names on what matters and cost less.' },
+  { title: 'Full stages, fair price', body: 'Every model runs RO with Copper, Alkaline and Zinc stages, 7 to 9 in all. You get the price on WhatsApp before you choose.' },
   { title: 'Fitted and serviced by us', body: 'Our technicians check your water TDS, fit the purifier and come back for the service visits. One shop to call.' },
   { title: 'Buy, rent or cover it', body: 'Buy outright, rent from ₹499 a month, or put any purifier on the ₹2,999 annual plan with parts.' },
 ]
@@ -34,10 +34,10 @@ export default function HomePage() {
           <div className="space-y-6">
             <p className="font-mono text-sm text-muted-foreground">RO purifiers · Rental · Service at home</p>
             <h1 className="text-[36px] leading-[1.05] tracking-[-0.03em] sm:text-[52px] lg:text-[62px]">
-              Pure water, built like a premium purifier
+              Pure water at home, fitted and serviced by us
             </h1>
             <p className="max-w-[34rem] text-lg text-soft-foreground">
-              RO purifiers with up to 9 stages and Copper, Alkaline and Zinc, without the big-brand price. Buy, or rent from ₹499 a month, and we fit and service it.
+              RO purifiers with up to 9 stages, including Copper, Alkaline and Zinc. Buy one, or rent from ₹499 a month.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <EnquireButton size="pill">Ask price on WhatsApp</EnquireButton>

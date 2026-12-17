@@ -21,7 +21,7 @@ export default function FaqPage() {
       <Section>
         <div className="max-w-3xl"><FaqList /></div>
       </Section>
-      <CtaBand title="Question not here" lead="Ask on WhatsApp and we reply during shop hours." />
+      <CtaBand title="Question not here?" lead="Ask on WhatsApp and we reply during shop hours" />
     </>
   )
 }

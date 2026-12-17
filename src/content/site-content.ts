@@ -74,7 +74,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: 'which-chimney-size',
-    title: 'Which chimney size fits your kitchen',
+    title: 'Which chimney size fits your kitchen?',
     summary: 'Match the hood width to your stove, not your kitchen, and leave room on both sides',
     date: '2026-12-01',
     readMinutes: 3,

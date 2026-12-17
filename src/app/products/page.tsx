@@ -24,7 +24,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     <>
       <PageHeader
         title="Products"
-        lead="Seven RO purifiers we sell, rent and service, and the Aerixa range as an authorised dealer. Prices change with stock, so we share them on WhatsApp"
+        lead="Seven RO purifiers we sell, rent and service, and the Aerixa range as an authorised dealer. Prices change with stock, so we share them on WhatsApp."
       />
       <Section className="pt-10 md:pt-12">
         <nav aria-label="Filter by category" className="mb-8 flex flex-wrap gap-2">

@@ -23,7 +23,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         title="Fitting and service at home"
-        lead="Our technicians install what we sell, and service chimneys, RO purifiers and coolers bought elsewhere too."
+        lead="Our technicians install what we sell, and service chimneys, RO purifiers and coolers bought elsewhere too"
       >
         <div className="pt-2"><EnquireButton size="lg" product="Home service">Book a visit</EnquireButton></div>
       </PageHeader>
@@ -32,7 +32,7 @@ export default function ServicesPage() {
         <SectionHeader
           className="mb-0"
           title="Service plans"
-          lead="Fixed-price plans for RO and Aerixa."
+          lead="Fixed-price plans for RO and Aerixa"
           action={<Button asChild variant="outline"><Link href="/pricing">See pricing</Link></Button>}
         />
       </Section>
@@ -66,7 +66,7 @@ export default function ServicesPage() {
         </ol>
       </Section>
 
-      <CtaBand title="Need a technician this week" lead="Send the product and your area. We reply with the earliest slot." />
+      <CtaBand title="Need a technician this week?" lead="Send the product and your area. We reply with the earliest slot." />
     </>
   )
 }
